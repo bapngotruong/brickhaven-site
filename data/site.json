@@ -1,0 +1,205 @@
+{
+ "site": {
+  "name": "Brickhaven Tales",
+  "slogan": "A blocky town. Strange rules. Big twists.",
+  "rule": "In Brickhaven, every lie you tell becomes a glowing block on your head. Forever.",
+  "url": "",
+  "links": {
+   "youtube": "https://www.youtube.com/channel/UCszmwOU1Zb23XoVX6JGm_Ig",
+   "tiktok": "https://www.tiktok.com/@brickhaventales",
+   "instagram": "https://www.instagram.com/brickhaventales",
+   "threads": "https://www.threads.net/@brickhaventales"
+  },
+  "shop": {
+   "kofi": "",
+   "gumroad": "",
+   "redbubble": ""
+  }
+ },
+ "series": [
+  {
+   "name": "Zero Blocks",
+   "blurb": "Milo, Viv and what a lie is really worth."
+  },
+  {
+   "name": "Strange Rules",
+   "blurb": "Mayor Plumb's new rules, and how they go wrong."
+  },
+  {
+   "name": "Brickhaven Mysteries",
+   "blurb": "Old Gus, a red door and the town's oldest secret."
+  }
+ ],
+ "cast": [
+  {
+   "id": "milo",
+   "name": "Milo",
+   "tag": "The boy who started with zero",
+   "bio": "Quiet, gentle and quietly funny. Everyone in town carries a tower of lies. Milo started with none at all, and there's a reason why.",
+   "series": "Zero Blocks",
+   "debut": 1
+  },
+  {
+   "id": "juno",
+   "name": "Juno",
+   "tag": "The nosy one",
+   "bio": "Sharp, fast and suspicious of everyone, brave when it matters. If there's a secret in Brickhaven, Juno is already digging.",
+   "series": "Every series",
+   "debut": 1
+  },
+  {
+   "id": "rex",
+   "name": "Rex",
+   "tag": "The tallest tower in town",
+   "bio": "Calm, kind, few words, and over 300 blocks. The whole town thinks he's the biggest liar ever. Read his blocks before you decide.",
+   "series": "Strange Rules",
+   "debut": 2
+  },
+  {
+   "id": "viv",
+   "name": "Viv Goldwell",
+   "tag": "The girl with golden lies",
+   "bio": "Confident, competitive, a little bit of a show-off. Her blocks are painted gold so they look like trophies.",
+   "series": "Zero Blocks",
+   "debut": 3
+  },
+  {
+   "id": "mayor",
+   "name": "Mayor Plumb",
+   "tag": "The rule-maker",
+   "bio": "Cheerful, theatrical and in love with announcements. Every new town rule is 'fun'. The town is not always sure.",
+   "series": "Strange Rules",
+   "debut": 4
+  },
+  {
+   "id": "gus",
+   "name": "Old Gus",
+   "tag": "The block sweeper",
+   "bio": "Sweeps the square every dawn and speaks in slow, cryptic one-liners. His beanie never comes off. Well, almost never.",
+   "series": "Brickhaven Mysteries",
+   "debut": 5
+  }
+ ],
+ "episodes": [
+  {
+   "n": 1,
+   "title": "The Boy With Zero Blocks",
+   "series": "Zero Blocks",
+   "date": "2026-12-17",
+   "youtube": "sQWiZ2qQTNM",
+   "logline": "Every kid in Brickhaven carries a tower of lie blocks. Milo carries zero. Juno is sure he's hiding something."
+  },
+  {
+   "n": 2,
+   "title": "The Tallest Liar",
+   "series": "Strange Rules",
+   "date": "2026-12-18",
+   "youtube": "p6TIkV6VlRU",
+   "logline": "Rex carries 312 blocks: the tallest tower in town. Juno is sure he's the biggest liar ever… until she reads what every block says."
+  },
+  {
+   "n": 3,
+   "title": "Golden Lies",
+   "series": "Zero Blocks",
+   "date": "2026-12-21",
+   "youtube": "UipnY8d4cMg",
+   "logline": "Viv's blocks are painted gold, so everyone treats her like royalty, and Milo's plain blocks look cheap. Then the rain comes."
+  },
+  {
+   "n": 4,
+   "title": "The Promise Rule",
+   "series": "Strange Rules",
+   "date": "2026-12-22",
+   "youtube": "q_3wQNm98Rk",
+   "logline": "Mayor Plumb bans anyone with over 100 blocks from the Town Fair, so Rex is out. But the Mayor's own blocks all say the same thing…"
+  },
+  {
+   "n": 5,
+   "title": "Under Gus's Beanie",
+   "series": "Brickhaven Mysteries",
+   "date": "2026-12-23",
+   "youtube": "AdvD6IcuHsA",
+   "logline": "Old Gus the sweeper never takes off his beanie. Then the wind does."
+  },
+  {
+   "n": 6,
+   "title": "Midnight Resolutions",
+   "series": "Strange Rules",
+   "date": "2026-12-24",
+   "youtube": "VYZsXFHmHvM",
+   "logline": "The Mayor makes the whole town shout a New Year's promise at midnight. In Brickhaven, a promise you can't keep is a risky thing to say."
+  },
+  {
+   "n": 7,
+   "title": "It Wasn't Me",
+   "series": "Strange Rules",
+   "date": "2026-12-25",
+   "youtube": "FMK-3jq21N0",
+   "logline": "Every one of Rex's blocks says IT WAS ME. He promised to stop taking the blame. Then a snowball knocks down the Mayor's new sign."
+  },
+  {
+   "n": 8,
+   "title": "The Handmade Gift",
+   "series": "Zero Blocks",
+   "date": "2026-12-26",
+   "youtube": "eV610ry2yr0",
+   "logline": "On New Year's morning Viv gives Milo a shiny gift and says she bought it at the best shop. POP."
+  },
+  {
+   "n": 9,
+   "title": "Never Open the Red Door",
+   "series": "Brickhaven Mysteries",
+   "date": "2026-12-27",
+   "youtube": "CWI3aXFFPlY",
+   "logline": "Behind Old Gus's workshop there's a red door nobody may open. Juno opens it and finds a lie block sitting on a stone, on nobody's head."
+  },
+  {
+   "n": 10,
+   "title": "Say It or Else",
+   "series": "Strange Rules",
+   "date": "2026-12-28",
+   "youtube": "bpR8GKe4khc",
+   "logline": "New rule: everyone must say 'I love the new rule!'. The whole town says it. POP. POP. POP. Then Juno asks the Mayor one question."
+  },
+  {
+   "n": 11,
+   "title": "The Name Under the Block",
+   "series": "Brickhaven Mysteries",
+   "date": "2026-12-29",
+   "youtube": "YAbM1NGSSm8",
+   "logline": "Juno and Milo sneak back through the red door and lift the town's first lie block. Carved underneath is a name."
+  },
+  {
+   "n": 12,
+   "title": "Two Truths and a Lie",
+   "series": "Zero Blocks",
+   "date": "2026-12-30",
+   "youtube": "",
+   "logline": "Viv wants to play Two Truths and a Lie, in a town where every lie shows."
+  },
+  {
+   "n": 13,
+   "title": "The Number Rule",
+   "series": "Strange Rules",
+   "date": "2026-12-31",
+   "youtube": "",
+   "logline": "New rule: everyone wears a sign with their number of blocks. Rex's sign says 313."
+  },
+  {
+   "n": 14,
+   "title": "The Oldest Witness",
+   "series": "Brickhaven Mysteries",
+   "date": "2027-01-01",
+   "youtube": "",
+   "logline": "Juno and Milo ask Old Gus who carved the name under the very first block. He didn't carve it. But he was there…"
+  },
+  {
+   "n": 15,
+   "title": "Just Friends?",
+   "series": "Zero Blocks",
+   "date": "2027-01-02",
+   "youtube": "",
+   "logline": "Viv hides her whole stack under a giant knitted hat. Milo finds her."
+  }
+ ]
+}

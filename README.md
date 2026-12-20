@@ -1,0 +1,29 @@
+# Brickhaven Tales – website
+
+Static website for the animated series **Brickhaven Tales** (a blocky town where every lie becomes a block on your head).
+
+- `data/site.json` – everything the site shows: links, series, characters, episodes (title, date, YouTube ID, one-line logline).
+- `assets/` – stylesheet, fonts (Apache 2.0 and SIL OFL, see assets/fonts/FONTS_LICENSE.md), logo, character portraits (rendered in Blender), episode thumbnails.
+- `build.py` – builds the HTML into `site/`. No dependencies beyond Python 3.
+- `.github/workflows/pages.yml` – builds and deploys to GitHub Pages on every push and every day at 07:05 (GMT+7).
+
+## No spoilers
+An episode appears with its thumbnail, logline and link only once it is public (07:00 GMT+7 on its date, and only if it has a YouTube ID).
+Before that, only its number, title and date are listed under "Coming soon".
+
+## Add an episode
+1. Add an entry to `episodes` in `data/site.json` (leave `youtube` empty until the video is uploaded).
+2. Put its vertical thumbnail at `assets/img/eps/epNN.jpg` (480×853).
+3. Push. The daily build makes it appear when it goes public.
+
+## Preview locally
+```
+python3 build.py --now 2026-12-29T09:00
+python3 -m http.server -d site 8000
+```
+
+## Shop links
+Fill `site.shop.kofi`, `site.shop.gumroad`, `site.shop.redbubble` in `data/site.json` once the stores exist.
+
+## GitHub Pages
+GitHub Pages on a free account needs a public repository. In Settings → Pages, set Source to "GitHub Actions".

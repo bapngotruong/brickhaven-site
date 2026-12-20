@@ -1,0 +1,47 @@
+name: Build and deploy site
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "5 0 * * *"   # 07:05 Vietnam time: picks up the episode that went public at 07:00
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    outputs:
+      pages: ${{ steps.check.outputs.pages }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python3 build.py
+      # Deploy only once GitHub Pages is switched on (Settings -> Pages -> Source: GitHub Actions); until then the build alone is checked.
+      - id: check
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh api "repos/${{ github.repository }}/pages" >/dev/null 2>&1; then echo "pages=true" >> "$GITHUB_OUTPUT"; else echo "pages=false" >> "$GITHUB_OUTPUT"; echo "GitHub Pages is not enabled yet: skipping deploy."; fi
+      - if: steps.check.outputs.pages == 'true'
+        uses: actions/configure-pages@v5
+      - if: steps.check.outputs.pages == 'true'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+  deploy:
+    needs: build
+    if: needs.build.outputs.pages == 'true'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
