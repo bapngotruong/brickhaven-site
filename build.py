@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Build the Brickhaven Tales website into ./site (static HTML, no dependencies).
+English pages at the root, Vietnamese pages in ./site/vi (text from data/vi.json).
 Episodes are only listed as watchable once they are public (07:00 Asia/Ho_Chi_Minh on their date);
 upcoming ones show just the title and date, so the site never spoils an episode early.
 Usage: python3 build.py [--now 2026-12-30T08:00]"""
@@ -8,57 +9,87 @@ from datetime import datetime, timedelta, timezone
 ROOT=os.path.dirname(os.path.abspath(__file__)); OUT=os.path.join(ROOT,'site')
 VN=timezone(timedelta(hours=7))
 D=json.load(open(os.path.join(ROOT,'data','site.json'),encoding='utf-8'))
+VI=json.load(open(os.path.join(ROOT,'data','vi.json'),encoding='utf-8'))
 now=datetime.now(VN)
 if '--now' in sys.argv: now=datetime.fromisoformat(sys.argv[sys.argv.index('--now')+1]).replace(tzinfo=VN)
 def public_at(e): return datetime.fromisoformat(e['date']+'T07:00').replace(tzinfo=VN)
 OUTS=[e for e in D['episodes'] if e['youtube'] and public_at(e)<=now]
 SOON=[e for e in D['episodes'] if e not in OUTS and public_at(e)>now]
 E=html.escape; S=D['site']
-def fmt(d): return datetime.fromisoformat(d).strftime('%-d %b %Y')
 def thumb(n):
     p=f'assets/img/eps/ep{n:02d}.jpg'; return p if os.path.exists(os.path.join(ROOT,p)) else None
-NAV=[('index.html','Home'),('episodes.html','Episodes'),('characters.html','Characters'),('shop.html','Shop'),('about.html','About')]
+PAGES=['index.html','episodes.html','characters.html','shop.html','about.html']
 SOCIAL=[('youtube','YouTube'),('tiktok','TikTok'),('instagram','Instagram'),('threads','Threads')]
-def page(fn,title,body,desc=None):
-    nav=''.join(f'<a href="{h}"{" aria-current=\"page\"" if h==fn else ""}>{t}</a>' for h,t in NAV)
-    soc=''.join(f'<a href="{E(S["links"][k])}" rel="noopener">{t}</a>' for k,t in SOCIAL if S['links'].get(k))
-    desc=desc or S['rule']+' '+S['slogan']
-    return f'''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+EN_UI={'nav':dict(zip(PAGES,['Home','Episodes','Characters','Shop','About'])),'switch_label':'Tiếng Việt','watch':'Watch on YouTube',
+ 'all_eps':'All episodes','latest':'Latest: Episode {n}, {title}','episode':'Episode {n}','meet':'Meet the town','more_chars':'More about the characters →',
+ 'three_kinds':'Three kinds of story','newest':'Newest episodes','soon':'Coming soon','time':'07:00 (GMT+7)','eps_title':'Episodes',
+ 'eps_intro':'New episodes every day at 07:00 (GMT+7) on YouTube Shorts, then on TikTok, Instagram and Threads.','chars_title':'Characters',
+ 'chars_intro':'Everyone in Brickhaven carries their lies on their head. Some carry towers.','shop_title':'Shop',
+ 'shop_soon':'The Brickhaven shop is being built: wallpapers, stickers, colouring pages, a comic book and more. Follow the channel to hear when it opens.',
+ 'about_title':'About Brickhaven Tales','about':[f'Brickhaven Tales is an original animated series of short stories set in Brickhaven, a blocky little town with one strange rule: {S["rule"][len("In Brickhaven, "):]}',
+ 'Every character, story, piece of music and the town itself are made from scratch for this series.','Want to say hello? Send a message on any of our social channels below.'],
+ 'footer':'All characters, stories and the town of Brickhaven are original.','page_titles':dict(zip(PAGES[1:],['Episodes','Characters','Shop','About']))}
+
+def build(lang):
+    vi=lang=='vi'; U=VI['ui'] if vi else EN_UI; P='../' if vi else ''   # P: path back to the site root
+    rule=VI['site']['rule'] if vi else S['rule']; slogan=VI['site']['slogan'] if vi else S['slogan']
+    def fmt(d):
+        x=datetime.fromisoformat(d); return x.strftime('%d/%m/%Y') if vi else x.strftime('%-d %b %Y')
+    def ep(e):   # localised copy of an episode (title, original title, logline)
+        if not vi: return dict(e,orig=None)
+        t=VI['episodes'].get(str(e['n']),{}); return dict(e,title=t.get('title',e['title']),orig=e['title'],logline=t.get('logline',e['logline']))
+    def cast(c): return dict(c,**VI['cast'].get(c['id'],{})) if vi else c
+    def page(fn,title,body):
+        nav=''.join(f'<a href="{h}"{" aria-current=\"page\"" if h==fn else ""}>{U["nav"][h]}</a>' for h in PAGES)
+        other=f'../{fn}' if vi else f'vi/{fn}'; url=S['url'].rstrip('/')+'/'
+        sw=f'<a class="lang" href="{other}" hreflang="{"en" if vi else "vi"}" lang="{"en" if vi else "vi"}">{U["switch_label"]}</a>'
+        soc=''.join(f'<a href="{E(S["links"][k])}" rel="noopener">{t}</a>' for k,t in SOCIAL if S['links'].get(k))
+        desc=rule+' '+slogan
+        return f'''<!DOCTYPE html><html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{E(title)}</title><meta name="description" content="{E(desc)}">
-<meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}"><meta property="og:image" content="assets/img/banner.jpg">
-<link rel="icon" href="assets/img/logo.png"><link rel="stylesheet" href="assets/style.css"></head><body>
-<header class="top"><a class="brand" href="index.html"><img src="assets/img/logo.png" alt="" width="44" height="44"><span>Brickhaven Tales</span></a><nav>{nav}</nav></header>
+<link rel="alternate" hreflang="en" href="{url}{fn}"><link rel="alternate" hreflang="vi" href="{url}vi/{fn}">
+<meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}"><meta property="og:image" content="{P}assets/img/banner.jpg">
+<link rel="icon" href="{P}assets/img/logo.png"><link rel="stylesheet" href="{P}assets/style.css"></head><body>
+<header class="top"><a class="brand" href="index.html"><img src="{P}assets/img/logo.png" alt="" width="44" height="44"><span>Brickhaven Tales</span></a><nav>{nav}{sw}</nav></header>
 <main>{body}</main>
-<footer><div class="soc">{soc}</div><p>All characters, stories and the town of Brickhaven are original. © {now.year} Brickhaven Tales.</p></footer>
+<footer><div class="soc">{soc}</div><p>{E(U["footer"])} © {now.year} Brickhaven Tales.</p></footer>
 </body></html>'''
-def ep_card(e):
-    t=thumb(e['n']); img=f'<img src="{t}" alt="" loading="lazy" width="240" height="427">' if t else '<div class="ph"></div>'
-    return (f'<a class="ep" href="https://www.youtube.com/shorts/{E(e["youtube"])}" rel="noopener">{img}<div class="epb"><span class="num">Episode {e["n"]}</span>'
-            f'<h3>{E(e["title"])}</h3><p>{E(e["logline"])}</p><span class="tag">{E(e["series"])}</span></div></a>')
-def soon_row(e): return f'<li><span class="num">Episode {e["n"]}</span> <b>{E(e["title"])}</b> <span class="date">{fmt(e["date"])}, 07:00 (GMT+7)</span></li>'
-def cast_card(c,full=False):
-    bio=f'<p>{E(c["bio"])}</p>' if full else ''
-    return (f'<div class="cast"><img src="assets/img/cast/{c["id"]}.png" alt="{E(c["name"])}" loading="lazy"><h3>{E(c["name"])}</h3>'
-            f'<p class="tagline">{E(c["tag"])}</p>{bio}{"<span class=tag>"+E(c["series"])+"</span>" if full else ""}</div>')
-latest=OUTS[-1] if OUTS else None
-hero=f'''<section class="hero"><div><h1>{E(S["rule"])}</h1><p class="slogan">{E(S["slogan"])}</p>
-<p><a class="btn" href="{E(S["links"]["youtube"])}" rel="noopener">Watch on YouTube</a> <a class="btn ghost" href="episodes.html">All episodes</a></p></div>
-{'<div class="player"><iframe src="https://www.youtube-nocookie.com/embed/'+E(latest["youtube"])+'" title="'+E(latest["title"])+'" allow="encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe><p>Latest: Episode '+str(latest["n"])+', '+E(latest["title"])+'</p></div>' if latest else ''}</section>'''
-home=hero+f'''<section><h2>Meet the town</h2><div class="castrow">{''.join(cast_card(c) for c in D["cast"])}</div><p class="more"><a href="characters.html">More about the characters →</a></p></section>
-<section><h2>Three kinds of story</h2><div class="series">{''.join(f'<div><h3>{E(s["name"])}</h3><p>{E(s["blurb"])}</p></div>' for s in D["series"])}</div></section>
-<section><h2>Newest episodes</h2><div class="eps">{''.join(ep_card(e) for e in OUTS[::-1][:4])}</div>{('<h3>Coming soon</h3><ul class="soon">'+''.join(soon_row(e) for e in SOON[:3])+'</ul>') if SOON else ''}</section>'''
-eps=f'''<section><h1>Episodes</h1><p>New episodes every day at 07:00 (GMT+7) on YouTube Shorts, then on TikTok, Instagram and Threads.</p>
-<div class="eps">{''.join(ep_card(e) for e in OUTS)}</div>{('<h2>Coming soon</h2><ul class="soon">'+''.join(soon_row(e) for e in SOON)+'</ul>') if SOON else ''}</section>'''
-chars=f'''<section><h1>Characters</h1><p>Everyone in Brickhaven carries their lies on their head. Some carry towers.</p><div class="castgrid">{''.join(cast_card(c,True) for c in D["cast"])}</div></section>'''
-shop_links=[(k,v) for k,v in S['shop'].items() if v]
-shop=('<section><h1>Shop</h1>'+(''.join(f'<p><a class="btn" href="{E(v)}" rel="noopener">{k.title()}</a></p>' for k,v in shop_links) if shop_links else
-      '<p class="note">The Brickhaven shop is being built: wallpapers, stickers, colouring pages, a comic book and more. Follow the channel to hear when it opens.</p>')+'</section>')
-about=f'''<section class="about"><h1>About Brickhaven Tales</h1><p>Brickhaven Tales is an original animated series of short stories set in Brickhaven, a blocky little town with one strange rule: {E(S["rule"][len("In Brickhaven, "):])}</p>
-<p>Every character, story, piece of music and the town itself are made from scratch for this series.</p>
-<p>Want to say hello? Send a message on any of our social channels below.</p></section>'''
+    def ep_card(e):
+        e=ep(e); t=thumb(e['n']); img=f'<img src="{P}{t}" alt="" loading="lazy" width="240" height="427">' if t else '<div class="ph"></div>'
+        orig=f'<p class="orig">{E(e["orig"])}</p>' if e['orig'] else ''
+        return (f'<a class="ep" href="https://www.youtube.com/shorts/{E(e["youtube"])}" rel="noopener">{img}<div class="epb"><span class="num">{U["episode"].format(n=e["n"])}</span>'
+                f'<h3>{E(e["title"])}</h3>{orig}<p>{E(e["logline"])}</p><span class="tag">{E(e["series"])}</span></div></a>')
+    def soon_row(e):   # title + date only: no logline before release
+        e=ep(e); return f'<li><span class="num">{U["episode"].format(n=e["n"])}</span> <b>{E(e["title"])}</b> <span class="date">{fmt(e["date"])}, {U["time"]}</span></li>'
+    def cast_card(c,full=False):
+        c=cast(c); bio=f'<p>{E(c["bio"])}</p>' if full else ''
+        return (f'<div class="cast"><img src="{P}assets/img/cast/{c["id"]}.png" alt="{E(c["name"])}" loading="lazy"><h3>{E(c["name"])}</h3>'
+                f'<p class="tagline">{E(c["tag"])}</p>{bio}{"<span class=tag>"+E(c["series"])+"</span>" if full else ""}</div>')
+    latest=ep(OUTS[-1]) if OUTS else None
+    player=('<div class="player"><iframe src="https://www.youtube-nocookie.com/embed/'+E(latest["youtube"])+'" title="'+E(latest["title"])+'" allow="encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe><p>'
+            +E(U['latest'].format(n=latest['n'],title=latest['title']))+'</p></div>') if latest else ''
+    hero=f'''<section class="hero"><div><h1>{E(rule)}</h1><p class="slogan">{E(slogan)}</p>
+<p><a class="btn" href="{E(S["links"]["youtube"])}" rel="noopener">{U["watch"]}</a> <a class="btn ghost" href="episodes.html">{U["all_eps"]}</a></p></div>
+{player}</section>'''
+    blurb=lambda s: VI['series'].get(s['name'],s['blurb']) if vi else s['blurb']
+    soonlist=lambda xs,h: (f'<{h}>{U["soon"]}</{h}><ul class="soon">'+''.join(soon_row(e) for e in xs)+'</ul>') if xs else ''
+    home=hero+f'''<section><h2>{U["meet"]}</h2><div class="castrow">{''.join(cast_card(c) for c in D["cast"])}</div><p class="more"><a href="characters.html">{U["more_chars"]}</a></p></section>
+<section><h2>{U["three_kinds"]}</h2><div class="series">{''.join(f'<div><h3>{E(s["name"])}</h3><p>{E(blurb(s))}</p></div>' for s in D["series"])}</div></section>
+<section><h2>{U["newest"]}</h2><div class="eps">{''.join(ep_card(e) for e in OUTS[::-1][:4])}</div>{soonlist(SOON[:3],'h3')}</section>'''
+    eps=f'''<section><h1>{U["eps_title"]}</h1><p>{E(U["eps_intro"])}</p>
+<div class="eps">{''.join(ep_card(e) for e in OUTS)}</div>{soonlist(SOON,'h2')}</section>'''
+    chars=f'''<section><h1>{U["chars_title"]}</h1><p>{E(U["chars_intro"])}</p><div class="castgrid">{''.join(cast_card(c,True) for c in D["cast"])}</div></section>'''
+    shop_links=[(k,v) for k,v in S['shop'].items() if v]
+    shop=(f'<section><h1>{U["shop_title"]}</h1>'+(''.join(f'<p><a class="btn" href="{E(v)}" rel="noopener">{k.title()}</a></p>' for k,v in shop_links) if shop_links else
+          f'<p class="note">{E(U["shop_soon"])}</p>')+'</section>')
+    about=f'<section class="about"><h1>{U["about_title"]}</h1>'+''.join(f'<p>{E(p)}</p>' for p in U['about'])+'</section>'
+    d=os.path.join(OUT,'vi') if vi else OUT; os.makedirs(d,exist_ok=True)
+    for fn,body in zip(PAGES,[home,eps,chars,shop,about]):
+        title=S['name']+' – '+slogan if fn=='index.html' else U['page_titles'][fn]+' – '+S['name']
+        open(os.path.join(d,fn),'w',encoding='utf-8').write(page(fn,title,body))
+
 if os.path.exists(OUT): shutil.rmtree(OUT)
 shutil.copytree(os.path.join(ROOT,'assets'),os.path.join(OUT,'assets'))
-for fn,title,body in [('index.html',S['name']+' – '+S['slogan'],home),('episodes.html','Episodes – '+S['name'],eps),('characters.html','Characters – '+S['name'],chars),('shop.html','Shop – '+S['name'],shop),('about.html','About – '+S['name'],about)]:
-    open(os.path.join(OUT,fn),'w',encoding='utf-8').write(page(fn,title,body))
+build('en'); build('vi')
 open(os.path.join(OUT,'.nojekyll'),'w').close()
-print(f'built {OUT}: {len(OUTS)} public episodes, {len(SOON)} upcoming (as of {now:%Y-%m-%d %H:%M} GMT+7)')
+print(f'built {OUT} (en + vi): {len(OUTS)} public episodes, {len(SOON)} upcoming (as of {now:%Y-%m-%d %H:%M} GMT+7)')

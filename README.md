@@ -14,7 +14,12 @@ Before that, only its number, title and date are listed under "Coming soon".
 ## Add an episode
 1. Add an entry to `episodes` in `data/site.json` (leave `youtube` empty until the video is uploaded).
 2. Put its vertical thumbnail at `assets/img/eps/epNN.jpg` (480×853).
-3. Push. The daily build makes it appear when it goes public.
+3. Add its Vietnamese title and logline under `episodes` in `data/vi.json` (missing ones fall back to English).
+4. Push. The daily build makes it appear when it goes public.
+
+## Languages
+English pages are at the site root, Vietnamese pages in `/vi/`; every page links to the other language.
+All Vietnamese text lives in `data/vi.json`. Vietnamese headings use Baloo 2, because Luckiest Guy has no Vietnamese tone marks.
 
 ## Preview locally
 ```

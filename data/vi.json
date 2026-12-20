@@ -1,0 +1,64 @@
+{
+  "site": {
+    "slogan": "Thị trấn khối vuông. Luật lạ. Cú lật lớn.",
+    "rule": "Ở Brickhaven, mỗi lời nói dối sẽ biến thành một khối phát sáng trên đầu bạn. Mãi mãi."
+  },
+  "ui": {
+    "nav": {"index.html": "Trang chủ", "episodes.html": "Các tập", "characters.html": "Nhân vật", "shop.html": "Cửa hàng", "about.html": "Giới thiệu"},
+    "switch_label": "English",
+    "watch": "Xem trên YouTube",
+    "all_eps": "Tất cả các tập",
+    "latest": "Mới nhất: Tập {n}, {title}",
+    "episode": "Tập {n}",
+    "meet": "Làm quen với thị trấn",
+    "more_chars": "Xem thêm về các nhân vật →",
+    "three_kinds": "Ba kiểu chuyện",
+    "newest": "Tập mới nhất",
+    "soon": "Sắp ra",
+    "time": "07:00 (giờ Việt Nam)",
+    "eps_title": "Các tập",
+    "eps_intro": "Mỗi ngày một tập mới lúc 07:00 (giờ Việt Nam) trên YouTube Shorts, sau đó lên TikTok, Instagram và Threads. Phim lồng tiếng Anh, có phụ đề tiếng Việt trên YouTube.",
+    "chars_title": "Nhân vật",
+    "chars_intro": "Ai ở Brickhaven cũng đội lời nói dối của mình trên đầu. Có người đội cả một cái tháp.",
+    "shop_title": "Cửa hàng",
+    "shop_soon": "Cửa hàng Brickhaven đang được làm: hình nền, sticker, tranh tô màu, truyện tranh và vài thứ khác. Theo dõi kênh để biết khi nào mở.",
+    "about_title": "Về Brickhaven Tales",
+    "about": [
+      "Brickhaven Tales là loạt phim hoạt hình ngắn tự sáng tác, lấy bối cảnh Brickhaven, một thị trấn nhỏ toàn khối vuông với đúng một luật lạ: mỗi lời nói dối sẽ biến thành một khối phát sáng trên đầu người nói. Mãi mãi.",
+      "Nhân vật, câu chuyện, nhạc và cả thị trấn đều được làm mới hoàn toàn cho loạt phim này.",
+      "Muốn chào tụi mình? Nhắn tin qua bất kỳ kênh mạng xã hội nào ở cuối trang."
+    ],
+    "footer": "Toàn bộ nhân vật, câu chuyện và thị trấn Brickhaven đều là sáng tác gốc.",
+    "page_titles": {"episodes.html": "Các tập", "characters.html": "Nhân vật", "shop.html": "Cửa hàng", "about.html": "Giới thiệu"}
+  },
+  "series": {
+    "Zero Blocks": "Milo, Viv, và một lời nói dối thật ra đáng giá bao nhiêu.",
+    "Strange Rules": "Những luật mới của Thị trưởng Plumb, và chuyện chúng hỏng ra sao.",
+    "Brickhaven Mysteries": "Ông Gus, một cánh cửa đỏ và bí mật lâu đời nhất thị trấn."
+  },
+  "cast": {
+    "milo": {"name": "Milo", "tag": "Cậu bé bắt đầu với số không", "bio": "Ít nói, hiền, hài một cách lặng lẽ. Ai trong thị trấn cũng đội một tháp lời nói dối. Milo thì ban đầu chẳng có khối nào, và chuyện đó có lý do.", "series": "Zero Blocks"},
+    "juno": {"name": "Juno", "tag": "Cô bé tò mò", "bio": "Lanh, nhanh, nghi ngờ tất cả mọi người, và gan khi cần. Ở Brickhaven mà có bí mật thì Juno đã đang đào rồi.", "series": "Mọi series"},
+    "rex": {"name": "Rex", "tag": "Cái tháp cao nhất thị trấn", "bio": "Điềm tĩnh, tốt bụng, ít lời, và có hơn 300 khối. Cả thị trấn nghĩ cậu là kẻ nói dối nhiều nhất từ trước tới nay. Đọc chữ trên mấy khối đó rồi hẵng kết luận.", "series": "Strange Rules"},
+    "viv": {"name": "Viv Goldwell", "tag": "Cô bé có lời nói dối mạ vàng", "bio": "Tự tin, hiếu thắng, hơi thích khoe. Các khối của cô được sơn vàng cho trông như cúp.", "series": "Zero Blocks"},
+    "mayor": {"name": "Thị trưởng Plumb", "tag": "Người đặt luật", "bio": "Vui vẻ, điệu đà, mê thông báo. Luật mới nào của thị trấn cũng \"vui\". Dân thị trấn thì không chắc lắm.", "series": "Strange Rules"},
+    "gus": {"name": "Ông Gus", "tag": "Người quét khối", "bio": "Sáng nào cũng quét quảng trường, nói chậm, toàn câu khó hiểu. Chiếc mũ len không bao giờ rời đầu ông. À, gần như không bao giờ.", "series": "Brickhaven Mysteries"}
+  },
+  "episodes": {
+    "1": {"title": "Cậu bé không có khối nào", "logline": "Đứa trẻ nào ở Brickhaven cũng đội một tháp khối nói dối. Milo thì không có khối nào. Juno chắc chắn cậu đang giấu gì đó."},
+    "2": {"title": "Kẻ nói dối cao nhất", "logline": "Rex đội 312 khối, cái tháp cao nhất thị trấn. Juno chắc mẩm cậu là kẻ nói dối số một… cho tới khi cô đọc chữ trên từng khối."},
+    "3": {"title": "Lời nói dối mạ vàng", "logline": "Khối của Viv được sơn vàng nên ai cũng đối xử với cô như công chúa, còn khối trơn của Milo trông rẻ tiền. Rồi trời đổ mưa."},
+    "4": {"title": "Luật lời hứa", "logline": "Thị trưởng Plumb cấm ai có hơn 100 khối vào Hội chợ thị trấn, vậy là Rex bị loại. Nhưng các khối của chính Thị trưởng đều ghi cùng một câu…"},
+    "5": {"title": "Dưới chiếc mũ len của ông Gus", "logline": "Ông Gus quét đường chưa bao giờ bỏ mũ len ra. Cho tới khi gió làm thay."},
+    "6": {"title": "Lời hứa lúc nửa đêm", "logline": "Thị trưởng bắt cả thị trấn hét to một lời hứa năm mới lúc nửa đêm. Ở Brickhaven, hứa điều mình không giữ được là chuyện liều."},
+    "7": {"title": "Không phải tôi", "logline": "Khối nào của Rex cũng ghi IT WAS ME (là tôi đó). Cậu đã hứa thôi nhận lỗi thay người khác. Rồi một quả cầu tuyết làm đổ tấm biển mới của Thị trưởng."},
+    "8": {"title": "Món quà tự tay làm", "logline": "Sáng đầu năm mới, Viv tặng Milo một món quà lấp lánh và nói là mua ở cửa hàng xịn nhất. POP."},
+    "9": {"title": "Đừng bao giờ mở cánh cửa đỏ", "logline": "Sau xưởng của ông Gus có một cánh cửa đỏ không ai được mở. Juno mở ra và thấy một khối nói dối nằm trên phiến đá, không thuộc về đầu ai cả."},
+    "10": {"title": "Nói đi, không thì…", "logline": "Luật mới: ai cũng phải nói 'Tôi yêu luật mới!'. Cả thị trấn nói theo. POP. POP. POP. Rồi Juno hỏi Thị trưởng đúng một câu."},
+    "11": {"title": "Cái tên dưới khối đầu tiên", "logline": "Juno và Milo lẻn qua cánh cửa đỏ lần nữa và nhấc khối nói dối đầu tiên của thị trấn lên. Bên dưới có khắc một cái tên."},
+    "12": {"title": "Hai thật một dối", "logline": "Viv muốn chơi trò Hai thật một dối, ở một thị trấn mà lời nói dối nào cũng lộ ra."},
+    "13": {"title": "Luật đeo số", "logline": "Luật mới: ai cũng phải đeo bảng ghi số khối của mình. Bảng của Rex ghi 313."},
+    "14": {"title": "Nhân chứng già nhất", "logline": "Juno và Milo hỏi ông Gus ai đã khắc cái tên dưới khối đầu tiên. Ông không khắc. Nhưng hồi đó ông có mặt…"},
+    "15": {"title": "Chỉ là bạn thôi?", "logline": "Viv giấu cả chồng khối dưới một cái mũ len khổng lồ. Milo tìm ra cô."}
+  }
+}
