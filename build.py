@@ -22,7 +22,7 @@ PAGES=['index.html','episodes.html','characters.html','shop.html','about.html']
 SOCIAL=[('youtube','YouTube'),('tiktok','TikTok'),('instagram','Instagram'),('threads','Threads')]
 EN_UI={'nav':dict(zip(PAGES,['Home','Episodes','Characters','Shop','About'])),'switch_label':'Tiếng Việt','watch':'Watch on YouTube',
  'all_eps':'All episodes','latest':'Latest: Episode {n}, {title}','episode':'Episode {n}','meet':'Meet the town','more_chars':'More about the characters →',
- 'three_kinds':'Three kinds of story','newest':'Newest episodes','soon':'Coming soon','time':'07:00 (GMT+7)','eps_title':'Episodes',
+ 'three_kinds':'Three kinds of story','birthday':'Birthday','newest':'Newest episodes','soon':'Coming soon','time':'07:00 (GMT+7)','eps_title':'Episodes',
  'eps_intro':'New episodes every day at 07:00 (GMT+7) on YouTube Shorts, then on TikTok, Instagram and Threads.','chars_title':'Characters',
  'chars_intro':'Everyone in Brickhaven carries their lies on their head. Some carry towers.','shop_title':'Shop',
  'shop_soon':'The Brickhaven shop is being built: wallpapers, stickers, colouring pages, a comic book and more. Follow the channel to hear when it opens.',
@@ -63,6 +63,9 @@ def build(lang):
         e=ep(e); return f'<li><span class="num">{U["episode"].format(n=e["n"])}</span> <b>{E(e["title"])}</b> <span class="date">{fmt(e["date"])}, {U["time"]}</span></li>'
     def cast_card(c,full=False):
         c=cast(c); bio=f'<p>{E(c["bio"])}</p>' if full else ''
+        if full and c.get('birthday'):   # day and month only: birth years would spoil the 1966 flashback
+            b=datetime.fromisoformat('2024-'+c['birthday']); bd=b.strftime('%d/%m') if vi else b.strftime('%-d %B')
+            bio+=f'<p class="bday">{U["birthday"]}: {bd}</p>'
         return (f'<div class="cast"><img src="{P}assets/img/cast/{c["id"]}.png" alt="{E(c["name"])}" loading="lazy"><h3>{E(c["name"])}</h3>'
                 f'<p class="tagline">{E(c["tag"])}</p>{bio}{"<span class=tag>"+E(c["series"])+"</span>" if full else ""}</div>')
     latest=ep(OUTS[-1]) if OUTS else None

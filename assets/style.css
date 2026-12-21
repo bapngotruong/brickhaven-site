@@ -32,6 +32,7 @@ section:last-child{border-bottom:0}
 .castgrid .cast img{height:280px}
 .cast h3{margin:.2em 0 .1em}.tagline{color:var(--muted);font-weight:700;margin:0 0 .5em;font-size:.95rem}
 .cast p{text-align:left;font-size:.98rem}
+.cast p.bday{font-weight:700;margin:.2em 0 .6em}
 .tag{display:inline-block;background:var(--sky2);border:2px solid var(--ink);border-radius:999px;font-size:.8rem;font-weight:800;padding:2px 10px}
 .more{text-align:right;font-weight:800}
 .series{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}

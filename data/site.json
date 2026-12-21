@@ -37,7 +37,8 @@
    "tag": "The boy who started with zero",
    "bio": "Quiet, gentle and quietly funny. Everyone in town carries a tower of lies. Milo started with none at all, and there's a reason why.",
    "series": "Zero Blocks",
-   "debut": 1
+   "debut": 1,
+   "birthday": "12-17"
   },
   {
    "id": "juno",
@@ -45,7 +46,8 @@
    "tag": "The nosy one",
    "bio": "Sharp, fast and suspicious of everyone, brave when it matters. If there's a secret in Brickhaven, Juno is already digging.",
    "series": "Every series",
-   "debut": 1
+   "debut": 1,
+   "birthday": "04-01"
   },
   {
    "id": "rex",
@@ -53,7 +55,8 @@
    "tag": "The tallest tower in town",
    "bio": "Calm, kind, few words, and over 300 blocks. The whole town thinks he's the biggest liar ever. Read his blocks before you decide.",
    "series": "Strange Rules",
-   "debut": 2
+   "debut": 2,
+   "birthday": "03-13"
   },
   {
    "id": "viv",
@@ -61,7 +64,8 @@
    "tag": "The girl with golden lies",
    "bio": "Confident, competitive, a little bit of a show-off. Her blocks are painted gold so they look like trophies.",
    "series": "Zero Blocks",
-   "debut": 3
+   "debut": 3,
+   "birthday": "10-18"
   },
   {
    "id": "mayor",
@@ -69,7 +73,8 @@
    "tag": "The rule-maker",
    "bio": "Cheerful, theatrical and in love with announcements. Every new town rule is 'fun'. The town is not always sure.",
    "series": "Strange Rules",
-   "debut": 4
+   "debut": 4,
+   "birthday": "03-24"
   },
   {
    "id": "gus",
@@ -77,7 +82,8 @@
    "tag": "The block sweeper",
    "bio": "Sweeps the square every dawn and speaks in slow, cryptic one-liners. His beanie never comes off. Well, almost never.",
    "series": "Brickhaven Mysteries",
-   "debut": 5
+   "debut": 5,
+   "birthday": "02-29"
   }
  ],
  "episodes": [
