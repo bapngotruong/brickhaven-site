@@ -60,3 +60,4 @@ footer a{color:var(--amber);font-weight:800;margin:0 10px}footer p{opacity:.8;fo
 html[lang="vi"] h1,html[lang="vi"] h2,html[lang="vi"] h3{font-family:"Baloo 2","Nunito",sans-serif;font-weight:800;letter-spacing:0;line-height:1.2}
 .lang{border:2px solid var(--ink);border-radius:999px;padding:2px 12px;font-weight:800}
 .ep .orig{font-size:.8rem;opacity:.7;margin:-.4em 0 .4em;font-style:italic}
+.eps.wide{grid-template-columns:repeat(auto-fill,minmax(320px,1fr))}.ep.wide img,.ep.wide .ph{aspect-ratio:16/9}

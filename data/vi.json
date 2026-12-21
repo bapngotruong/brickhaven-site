@@ -14,11 +14,11 @@
     "more_chars": "Xem thêm về các nhân vật →",
     "three_kinds": "Ba kiểu chuyện",
     "newest": "Tập mới nhất",
-    "soon": "Sắp ra",
+    "soon": "Sắp ra", "long_title": "Video dài", "long_label": "Video dài · {len}",
     "birthday": "Sinh nhật",
     "time": "07:00 (giờ Việt Nam)",
     "eps_title": "Các tập",
-    "eps_intro": "Mỗi ngày một tập mới lúc 07:00 (giờ Việt Nam) trên YouTube Shorts, sau đó lên TikTok, Instagram và Threads. Phim lồng tiếng Anh, có phụ đề tiếng Việt trên YouTube.",
+    "eps_intro": "Mỗi ngày một tập mới lúc 07:00 (giờ Việt Nam) trên YouTube Shorts, sau đó lên TikTok, Instagram và Threads. Phim lồng tiếng Anh, có phụ đề tiếng Việt, Anh, Filipino, Indonesia, Hindi và Bồ Đào Nha trên YouTube.",
     "chars_title": "Nhân vật",
     "chars_intro": "Ai ở Brickhaven cũng đội lời nói dối của mình trên đầu. Có người đội cả một cái tháp.",
     "shop_title": "Cửa hàng",
@@ -61,5 +61,9 @@
     "13": {"title": "Luật đeo số", "logline": "Luật mới: ai cũng phải đeo bảng ghi số khối của mình. Bảng của Rex ghi 313."},
     "14": {"title": "Nhân chứng già nhất", "logline": "Juno và Milo hỏi ông Gus ai đã khắc cái tên dưới khối đầu tiên. Ông không khắc. Nhưng hồi đó ông có mặt…"},
     "15": {"title": "Chỉ là bạn thôi?", "logline": "Viv giấu cả chồng khối dưới một cái mũ len khổng lồ. Milo tìm ra cô."}
+  },
+  "specials": {
+    "compilation-1-15": {"title": "Mỗi lời nói dối thành một khối (Tập 1–15)", "logline": "Trọn 15 tập trong một video, đúng thứ tự: Milo, Rex, Viv, ông Gus, những luật lạ của Thị trưởng Plumb và cái tên dưới lời nói dối đầu tiên."},
+    "the-first-lie": {"title": "Lời nói dối đầu tiên ở Brickhaven", "logline": "Sáu mươi năm trước, ở Brickhaven chẳng ai nhìn thấy lời nói dối. Ông Gus kể lại chuyện xảy ra vào ngày khối đầu tiên xuất hiện."}
   }
 }

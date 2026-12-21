@@ -207,5 +207,23 @@
    "youtube": "cUjW_s3cSwc",
    "logline": "Viv hides her whole stack under a giant knitted hat. Milo finds her."
   }
+ ],
+ "specials": [
+  {
+   "id": "compilation-1-15",
+   "title": "Every Lie Becomes a Block (Episodes 1–15)",
+   "date": "2027-01-03",
+   "length": "8:24",
+   "youtube": "OYHrvJOtt4M",
+   "logline": "All 15 episodes in one go, in order: Milo, Rex, Viv, Old Gus, Mayor Plumb's rules and the name under the very first lie."
+  },
+  {
+   "id": "the-first-lie",
+   "title": "The First Lie in Brickhaven",
+   "date": "2027-01-09",
+   "length": "8:10",
+   "youtube": "",
+   "logline": "Sixty years ago, nobody in Brickhaven could see a lie. Old Gus finally tells what happened on the day the first block appeared."
+  }
  ]
 }

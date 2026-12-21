@@ -4,6 +4,7 @@ Static website for the animated series **Brickhaven Tales** (a blocky town where
 
 - `data/site.json` – everything the site shows: links, series, characters, episodes (title, date, YouTube ID, one-line logline).
 - Character `birthday` is `MM-DD` from the series bible (`bible/birthdays.md`). Only day and month are shown: birth years would spoil the 1966 flashback.
+- `specials` lists long videos (16:9, linked with `watch?v=`), thumbnails in `assets/img/specials/<id>.jpg`. Same rule as episodes: before 07:00 on its date only title and date are shown; a long video with no `youtube` ID yet is hidden after its date until the ID is added.
 - `assets/` – stylesheet, fonts (Apache 2.0 and SIL OFL, see assets/fonts/FONTS_LICENSE.md), logo, character portraits (rendered in Blender), episode thumbnails.
 - `build.py` – builds the HTML into `site/`. No dependencies beyond Python 3.
 - `.github/workflows/pages.yml` – builds and deploys to GitHub Pages on every push and every day at 07:05 (GMT+7).
