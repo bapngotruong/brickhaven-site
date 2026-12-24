@@ -298,3 +298,6 @@ html{overflow-x:clip}
 .cz-t i{display:block;margin-top:.15em}
 @media (max-width:900px){.cz-title{left:0;max-width:none}}
 @media (max-width:700px){.cz-on .cz-stage{height:390px}}
+/* dots: 12px to look at, 24px+ to tap */
+.cz-dots button{position:relative}
+.cz-dots button::before{content:"";position:absolute;inset:-8px -6px}
