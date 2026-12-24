@@ -16,8 +16,7 @@
 .cattile h3{margin:.5em 0 .2em}.cattile p{font-size:.92rem;margin:0;color:var(--muted)}
 .sechead{display:flex;justify-content:space-between;align-items:baseline;gap:12px}.sechead a{font-weight:800}
 .pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px}
-.pcard{display:flex;flex-direction:column;background:#fff;border:3px solid var(--ink);border-radius:var(--radius);box-shadow:4px 4px 0 var(--ink);overflow:hidden;text-decoration:none;color:var(--ink);transition:transform .08s}
-.pcard:hover{transform:translate(-2px,-2px)}
+.pcard{display:flex;flex-direction:column;background:#fff;border:3px solid var(--ink);border-radius:var(--radius);box-shadow:4px 4px 0 var(--ink);overflow:hidden;text-decoration:none;color:var(--ink);}
 .pcard img{aspect-ratio:1;object-fit:cover;width:100%;border-bottom:3px solid var(--ink);background:var(--sky2)}
 .pcb{padding:12px 14px;display:flex;flex-direction:column;flex:1}.pcb h3{margin:.3em 0 .2em}.pcb p{font-size:.93rem;margin:0 0 .6em;color:var(--muted)}
 .store{font-size:.78rem;font-weight:900;text-transform:uppercase;letter-spacing:.05em;color:var(--plum)}
@@ -94,3 +93,4 @@ button.btn{font:inherit;font-weight:900;cursor:pointer}
 .shoplegal{margin-top:32px;font-size:.9rem;color:var(--muted)}.shoplegal a{color:var(--muted)}
 .legal{max-width:760px}.legal h2{margin-top:1.4em}
 .hint{font-size:.92rem;color:var(--muted);margin:.4em 0}
+@media (max-width:700px){.shopnav{mask-image:linear-gradient(90deg,transparent,#000 14px,#000 calc(100% - 14px),transparent);padding-inline:10px}}

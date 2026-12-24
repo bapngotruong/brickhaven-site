@@ -62,3 +62,50 @@ html[lang="vi"] h1,html[lang="vi"] h2,html[lang="vi"] h3{font-family:"Baloo 2","
 .ep .orig{font-size:.8rem;opacity:.7;margin:-.4em 0 .4em;font-style:italic}
 .eps.wide{grid-template-columns:repeat(auto-fill,minmax(320px,1fr))}.ep.wide img,.ep.wide .ph{aspect-ratio:16/9}
 @media (max-width:520px){nav{gap:2px;justify-content:center}nav a{padding:5px 7px;font-size:.92rem}.lang{padding:1px 8px}}
+
+/* ---- Polish layer (24/12/2026): same blocky look, finer feel ----
+   One press language for everything you can click: it lifts on hover (pointer devices only)
+   and sinks into its own shadow when pressed. Fast ease-out, no animation on keyboard focus. */
+:root{--ease-out:cubic-bezier(.23,1,.32,1);--ease-in-out:cubic-bezier(.77,0,.175,1);--press:160ms;--focus:3px solid var(--plum)}
+html{-webkit-text-size-adjust:100%;scrollbar-color:var(--ink) var(--paper);text-rendering:optimizeLegibility}
+::selection{background:var(--amber);color:var(--ink)}
+input,textarea{caret-color:var(--plum)}
+a{text-underline-offset:.18em;text-decoration-thickness:.08em}
+h1,h2,h3{text-wrap:balance}
+p,li{text-wrap:pretty}
+.date,.price,.cartcount,.vnd,.lp{font-variant-numeric:tabular-nums}
+:focus-visible{outline:var(--focus);outline-offset:3px;border-radius:6px}
+.btn:focus-visible,.ep:focus-visible,.pcard:focus-visible,.cattile:focus-visible{border-radius:var(--radius)}
+nav a:focus-visible,.lang:focus-visible,.shopnav a:focus-visible{border-radius:999px}
+nav a,.lang,.shopnav a{transition:background-color 150ms ease,transform var(--press) var(--ease-out)}
+nav a:active,.lang:active,.shopnav a:active{transform:scale(.96)}
+
+/* Hero: the sky runs edge to edge on wide screens too */
+.hero{margin-inline:calc(50% - 50vw);padding-inline:max(clamp(16px,4vw,48px),calc(50vw - 590px + clamp(16px,4vw,48px)))}
+
+.slogan{max-width:40ch}
+
+/* Buttons and cards: lift on hover, sink on press */
+.btn,.ep,.pcard,.cattile{transition:transform var(--press) var(--ease-out),box-shadow var(--press) var(--ease-out)}
+.btn:hover,.ep:hover,.pcard:hover{transform:none;box-shadow:4px 4px 0 var(--ink)}
+@media (hover:hover) and (pointer:fine){
+ .btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink)}
+ .ep:hover,.pcard:hover,.cattile:hover{transform:translate(-3px,-3px);box-shadow:7px 7px 0 var(--ink)}
+ nav a:hover,.shopnav a:hover{background:var(--sky2)}
+}
+.btn:active,.ep:active,.pcard:active,.cattile:active{transform:translate(4px,4px);box-shadow:0 0 0 var(--ink);transition-duration:80ms}
+button.btn:disabled,.btn[aria-disabled=true]{opacity:.55;cursor:not-allowed;transform:none;box-shadow:4px 4px 0 var(--ink)}
+
+/* Reading width and rhythm */
+.about p,section>p{max-width:68ch}
+section h2,section h3{margin-top:.9em}
+section>h1:first-child,section>h2:first-child{margin-top:0}
+.ep img,.cast img,.pcard img{background:var(--sky2)}
+
+/* One authored moment: the opening settles in once, on page load */
+@media (prefers-reduced-motion:no-preference){
+ .hero h1,.hero .slogan,.hero p:has(.btn),.player{transition:opacity 600ms var(--ease-out),transform 600ms var(--ease-out),filter 600ms var(--ease-out)}
+ @starting-style{.hero h1,.hero .slogan,.hero p:has(.btn),.player{opacity:0;transform:translateY(14px);filter:blur(4px)}}
+ .hero .slogan{transition-delay:80ms}.hero p:has(.btn){transition-delay:140ms}.player{transition-delay:200ms}
+}
+@media (prefers-reduced-motion:reduce){.btn:active,.ep:active,.pcard:active,.cattile:active{transform:none}}
