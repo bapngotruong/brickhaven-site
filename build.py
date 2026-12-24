@@ -20,6 +20,8 @@ def _cast_now(c):   # before 07:00 on their debut day a new character shows as a
     if 'from' not in c or public_at({'date':c['from']})<=now: return c
     return dict(id=c['id'],img='mystery',name='???',tag='',bio='',series=c['series'],mystery=c['from'])
 CAST=[_cast_now(c) for c in D['cast']]
+CAST_COLORS={'milo':'#ffe27a','juno':'#d2b3f5','rex':'#97e0b0','viv':'#ffc1dc','mayor':'#eab0dd','gus':'#9fdbe6','truong':'#a9cdff','mystery':'#3a3670'}   # card colour per character (from their clothes)
+CAST_HEAD={'milo':19,'juno':26,'rex':31,'viv':33,'mayor':14,'gus':6,'truong':4,'mystery':4}   # % from the top of each render where the head starts: the list thumbnails centre on the face
 SP_SOON=[e for e in D.get('specials',[]) if e not in SP_OUT]
 E=html.escape; S=D['site']
 def thumb(n):
@@ -130,7 +132,32 @@ def build(lang):
     if SP_OUT or SP_SOON:
         eps+=(f'<section><h2>{U["long_title"]}</h2>'+(f'<div class="eps wide">{"".join(sp_card(e) for e in SP_OUT)}</div>' if SP_OUT else '')
               +(f'<h3>{U["soon"]}</h3><ul class="soon">'+''.join(sp_soon_row(e) for e in SP_SOON)+'</ul>' if SP_SOON else '')+'</section>')
-    chars=f'''<section><h1>{U["chars_title"]}</h1><p>{E(U["chars_intro"])}</p><div class="castgrid">{''.join(cast_card(c,True) for c in CAST)}</div></section>'''
+    def cz_parts(c,i):   # one character in the characters carousel: card picture, info block, list row
+        col=CAST_COLORS.get('mystery' if c.get('mystery') else c['id'],'#ffd76a')
+        if c.get('mystery'):
+            d=fmt(c['mystery']); name='???'; tag=(f'Ra mắt {d}' if vi else f'Arrives {d}'); img='mystery'; alt='???'
+            body='<p>'+E('Một nhân vật mới sắp tới Brickhaven.' if vi else 'Someone new is coming to Brickhaven.')+'</p>'
+        else:
+            c=cast(c); name=c['name']; tag=c['tag']; img=c['id']; alt=name; body=f'<p>{E(c["bio"])}</p>'
+            if c.get('birthday'):   # day and month only: birth years would spoil the 1966 flashback
+                b=datetime.fromisoformat('2024-'+c['birthday']); body+=f'<p class="bday">{U["birthday"]}: {b.strftime("%d/%m") if vi else b.strftime("%-d %B")}</p>'
+            body+=f'<span class="tag">{E(c["series"])}</span>'
+        src=f'{P}assets/img/cast/{img}.png'; slug='c-'+(c['id'] if not c.get('mystery') else 'new')
+        card=f'<button type="button" class="cz-card" data-i="{i}" style="--c:{col}" aria-label="{E(name)}" tabindex="-1"><img src="{src}" alt="" draggable="false"{"" if i<2 else " loading=lazy"}></button>'
+        info=(f'<article class="cz-info" data-i="{i}" id="{slug}" style="--c:{col}"><img class="cz-mini" src="{src}" alt="{E(alt)}" loading="lazy">'
+              f'<p class="cz-count">{i+1:02d} / {len(CAST):02d}</p><h2 class="cz-name">{E(name)}</h2><p class="tagline">{E(tag)}</p>{body}</article>')
+        fy=min(100,max(0,round((CAST_HEAD.get(img,10)+11)*1.2-8)))
+        row=f'<li><button type="button" data-i="{i}" style="--c:{col};--fy:{fy}%"><img src="{src}" alt="" loading="lazy"><span><b>{E(name)}</b><small>{E(tag)}</small></span></button></li>'
+        return card,info,row
+    P3=[cz_parts(c,i) for i,c in enumerate(CAST)]
+    prev,nxt=('Nhân vật trước','Nhân vật sau') if vi else ('Previous character','Next character')
+    chars=f'''<section class="chars"><h1>{U["chars_title"]}</h1><p>{E(U["chars_intro"])}</p>
+<div class="cz" aria-roledescription="carousel" aria-label="{E(U["chars_title"])}">
+<div class="cz-stage" aria-hidden="true"><span class="cz-deco d1"></span><span class="cz-deco d2"></span><span class="cz-deco d3"></span>{''.join(x[0] for x in P3)}</div>
+<div class="cz-ctrl"><button type="button" class="cz-prev" aria-label="{prev}">←</button><div class="cz-dots">{''.join(f'<button type="button" data-i="{i}" aria-label="{i+1}"></button>' for i in range(len(CAST)))}</div><button type="button" class="cz-next" aria-label="{nxt}">→</button></div>
+<div class="cz-body"><div class="cz-infos" aria-live="polite">{''.join(x[1] for x in P3)}</div>
+<aside class="cz-list"><h2>{"Cả thị trấn" if vi else "The whole town"}</h2><ul>{''.join(x[2] for x in P3)}</ul></aside></div></div>
+<script src="{P}assets/chars.js" defer></script></section>'''
     G=S.get('game',{}); itch=G.get('itch','')
     game=(f'<section class="about"><h1>{E(U["game_title"])}</h1>'+''.join(f'<p>{E(p)}</p>' for p in U['game_intro'])
           +(f'<p><a class="btn" href="{E(itch)}" rel="noopener">{E(U["game_itch"])}</a></p>' if itch else f'<p class="note">{E(U["game_soon"])}</p>')+'</section>')
