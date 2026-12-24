@@ -21,10 +21,10 @@ E=html.escape; S=D['site']
 def thumb(n):
     p=f'assets/img/eps/ep{n:02d}.jpg'; return p if os.path.exists(os.path.join(ROOT,p)) else None
 SHOP_ON=bool(S.get('shop_enabled',False))   # shop paused until 500 subscribers: shop.html then only redirects home
-PAGES=['index.html','episodes.html','characters.html','shop.html','about.html']
+PAGES=['index.html','episodes.html','characters.html','game.html','shop.html','about.html']
 NAV=[p for p in PAGES if SHOP_ON or p!='shop.html']
 SOCIAL=[('youtube','YouTube'),('tiktok','TikTok'),('instagram','Instagram'),('threads','Threads')]
-EN_UI={'nav':dict(zip(PAGES,['Home','Episodes','Characters','Shop','About'])),'switch_label':'Tiếng Việt','watch':'Watch on YouTube',
+EN_UI={'nav':dict(zip(PAGES,['Home','Episodes','Characters','Game','Shop','About'])),'switch_label':'Tiếng Việt','watch':'Watch on YouTube',
  'all_eps':'All episodes','latest':'Latest: Episode {n}, {title}','episode':'Episode {n}','meet':'Meet the town','more_chars':'More about the characters →',
  'three_kinds':'Three kinds of story','long_title':'Long videos','long_label':'Long video · {len}','birthday':'Birthday','newest':'Newest episodes','soon':'Coming soon','time':'07:00 (GMT+7)','eps_title':'Episodes',
  'eps_intro':'New episodes every day at 07:00 (GMT+7) on YouTube Shorts, then on TikTok, Instagram and Threads. On YouTube, subtitles in English, Vietnamese, Filipino, Indonesian, Hindi and Portuguese.','chars_title':'Characters',
@@ -32,7 +32,11 @@ EN_UI={'nav':dict(zip(PAGES,['Home','Episodes','Characters','Shop','About'])),'s
  'shop_soon':'The Brickhaven shop is being built: wallpapers, stickers, colouring pages, a comic book and more. Follow the channel to hear when it opens.',
  'about_title':'About Brickhaven Tales','about':[f'Brickhaven Tales is an original animated series of short stories set in Brickhaven, a blocky little town with one strange rule: {S["rule"][len("In Brickhaven, "):]}',
  'Every character, story, piece of music and the town itself are made from scratch for this series.','Want to say hello? Send a message on any of our social channels below.'],
- 'footer':'All characters, stories and the town of Brickhaven are original.','page_titles':dict(zip(PAGES[1:],['Episodes','Characters','Shop','About'])),'redirect':'The shop is closed for now. Taking you to the home page…'}
+ 'footer':'All characters, stories and the town of Brickhaven are original.','page_titles':dict(zip(PAGES[1:],['Episodes','Characters','Brickhaven: Lie or Not?','Shop','About'])),
+ 'game_label':'Game · Coming soon','game_title':'Brickhaven: Lie or Not?',
+ 'game_intro':['A quick game for your phone, set in Brickhaven. A townsperson says one thing. You decide: truth or lie?',
+  'If it was a lie, a glowing block drops onto their head, with their words carved on it. If it was true, nothing happens. Every answer comes with the rule behind it.'],
+ 'game_soon':'Coming soon. Follow the channel to hear when you can play.','game_itch':'Get it on itch.io','redirect':'The shop is closed for now. Taking you to the home page…'}
 
 def build(lang):
     vi=lang=='vi'; U=VI['ui'] if vi else EN_UI; P='../' if vi else ''   # P: path back to the site root
@@ -103,9 +107,12 @@ def build(lang):
     shop_links=[(k,v) for k,v in S['shop'].items() if v]
     shop=(f'<section><h1>{U["shop_title"]}</h1>'+(''.join(f'<p><a class="btn" href="{E(v)}" rel="noopener">{k.title()}</a></p>' for k,v in shop_links) if shop_links else
           f'<p class="note">{E(U["shop_soon"])}</p>')+'</section>')
+    G=S.get('game',{}); itch=G.get('itch','')
+    game=(f'<section class="about"><span class="num">{E(U["game_label"])}</span><h1>{E(U["game_title"])}</h1>'+''.join(f'<p>{E(p)}</p>' for p in U['game_intro'])
+          +(f'<p><a class="btn" href="{E(itch)}" rel="noopener">{E(U["game_itch"])}</a></p>' if itch else f'<p class="note">{E(U["game_soon"])}</p>')+'</section>')
     about=f'<section class="about"><h1>{U["about_title"]}</h1>'+''.join(f'<p>{E(p)}</p>' for p in U['about'])+'</section>'
     d=os.path.join(OUT,'vi') if vi else OUT; os.makedirs(d,exist_ok=True)
-    for fn,body in zip(PAGES,[home,eps,chars,shop,about]):
+    for fn,body in zip(PAGES,[home,eps,chars,game,shop,about]):
         title=S['name']+' – '+slogan if fn=='index.html' else U['page_titles'][fn]+' – '+S['name']
         html_out=page(fn,title,body)
         if fn=='shop.html' and not SHOP_ON:   # keep old links working: send visitors home

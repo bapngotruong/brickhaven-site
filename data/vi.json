@@ -4,7 +4,7 @@
     "rule": "Ở Brickhaven, mỗi lời nói dối sẽ biến thành một khối phát sáng trên đầu bạn. Mãi mãi."
   },
   "ui": {
-    "nav": {"index.html": "Trang chủ", "episodes.html": "Các tập", "characters.html": "Nhân vật", "shop.html": "Cửa hàng", "about.html": "Giới thiệu"},
+    "nav": {"index.html": "Trang chủ", "episodes.html": "Các tập", "characters.html": "Nhân vật", "game.html": "Trò chơi", "shop.html": "Cửa hàng", "about.html": "Giới thiệu"},
     "switch_label": "English",
     "watch": "Xem trên YouTube",
     "all_eps": "Tất cả các tập",
@@ -23,6 +23,14 @@
     "chars_intro": "Ai ở Brickhaven cũng đội lời nói dối của mình trên đầu. Có người đội cả một cái tháp.",
     "shop_title": "Cửa hàng",
     "shop_soon": "Cửa hàng Brickhaven đang được làm: hình nền, sticker, tranh tô màu, truyện tranh và vài thứ khác. Theo dõi kênh để biết khi nào mở.",
+    "game_label": "Trò chơi · Sắp ra mắt",
+    "game_title": "Brickhaven: Lie or Not?",
+    "game_intro": [
+      "Một trò chơi nhỏ chơi trên điện thoại, lấy bối cảnh Brickhaven. Một người trong thị trấn nói một câu. Bạn đoán xem: thật hay dối?",
+      "Nếu là lời nói dối, một khối phát sáng rơi lên đầu người đó, trên khối khắc đúng câu vừa nói. Nếu là sự thật thì không có gì xảy ra. Mỗi lượt đoán đều kèm luật giải thích vì sao."
+    ],
+    "game_soon": "Sắp ra mắt. Theo dõi kênh để biết khi nào chơi được.",
+    "game_itch": "Tải trên itch.io",
     "redirect": "Cửa hàng đang tạm đóng. Đang chuyển bạn về trang chủ…",
     "about_title": "Về Brickhaven Tales",
     "about": [
@@ -31,7 +39,7 @@
       "Muốn chào tụi mình? Nhắn tin qua bất kỳ kênh mạng xã hội nào ở cuối trang."
     ],
     "footer": "Toàn bộ nhân vật, câu chuyện và thị trấn Brickhaven đều là sáng tác gốc.",
-    "page_titles": {"episodes.html": "Các tập", "characters.html": "Nhân vật", "shop.html": "Cửa hàng", "about.html": "Giới thiệu"}
+    "page_titles": {"episodes.html": "Các tập", "characters.html": "Nhân vật", "game.html": "Brickhaven: Lie or Not?", "shop.html": "Cửa hàng", "about.html": "Giới thiệu"}
   },
   "series": {
     "Zero Blocks": "Milo, Viv, và một lời nói dối thật ra đáng giá bao nhiêu.",

@@ -32,6 +32,10 @@ python3 build.py --now 2026-12-29T09:00
 python3 -m http.server -d site 8000
 ```
 
+## Game page
+`game.html` (and `vi/game.html`) introduces the game *Brickhaven: Lie or Not?*, marked "Coming soon".
+Put the itch.io page in `site.game.itch` once it exists: the page then shows a button to it. No playable demo is embedded until the channel owner approves one.
+
 ## Shop (paused)
 The shop is paused until the channel reaches 500 subscribers. While `site.shop_enabled` is `false`, Shop is left out of the menu in both languages and `shop.html` / `vi/shop.html` only redirect to the home page, so old links keep working.
 To reopen it, set `site.shop_enabled` to `true` and fill `site.shop.kofi`, `site.shop.gumroad`, `site.shop.redbubble` once the stores exist.
