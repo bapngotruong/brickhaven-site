@@ -209,5 +209,6 @@
     if (Math.abs(dx) > 40) { moved = true; go(dx < 0 ? 1 : -1, true); setTimeout(function () { moved = false; }, 0); }
   });
   st.addEventListener('dragstart', function (e) { e.preventDefault(); });
+  st.scrollLeft = 0; st.addEventListener('scroll', function () { st.scrollLeft = 0; });   // the no-JS scroll row may have left an offset (scroll snap)
   show(0, 1, false); setPlay(); restart();
 })();

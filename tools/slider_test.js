@@ -38,6 +38,12 @@ const S = process.argv[2]; const ok = (c, m) => { console.log((c ? 'ok - ' : 'FA
   const nj = await b.newContext({ javaScriptEnabled: false, viewport: { width: 1200, height: 800 } }); p = await nj.newPage();
   await p.goto('http://127.0.0.1:8765/shop'); await p.screenshot({ path: S + '/sl_nojs.png' });
   ok(await p.$$eval('.sl-card', e => e.filter(x => x.getBoundingClientRect().width > 100).length) >= 4, 'without JS the cards show as a row');
+  for (const w of [1910, 1280, 390]) {
+    const q = await b.newPage({ viewport: { width: w, height: 900 } }); await q.goto('http://127.0.0.1:8765/shop'); await q.waitForTimeout(800);
+    const m = await q.evaluate(() => { const s = document.querySelector('.sl-stage'), c = document.querySelector('.sl-card[data-pos="0"]').getBoundingClientRect(), r = s.getBoundingClientRect();
+      return { sl: s.scrollLeft, off: Math.abs((c.left + c.width / 2) - (r.left + r.width / 2)) }; });
+    ok(m.sl === 0 && m.off < 4, `middle card centred on load at ${w}px (scrollLeft ${m.sl}, off ${m.off.toFixed(1)}px)`); await q.close();
+  }
   ok(errs.length === 0, 'no page errors ' + errs.join('|'));
   await b.close();
 })();
