@@ -112,7 +112,7 @@
       } else if (!(o = load(LAST, null)) || !o.items || !o.items.length) h = '<p>' + T.no_order + '</p><p><a class="btn" href="shop.html">' + T.continue + '</a></p>';
       else {
         var its = o.items.filter(function (i) { return D.products[i.slug]; });
-        h = '<p>' + T.order_intro + '</p><dl class="ref"><dt>' + T.ref + '</dt><dd>' + esc(o.ref) + '</dd><dt>' + T.date + '</dt><dd>' + esc(new Date(o.date).toLocaleString(D.lang === 'vi' ? 'vi-VN' : 'en-GB')) + '</dd></dl>';
+        h = '<p>' + T.order_intro + '</p><dl class="ref"><dt>' + T.ref + '</dt><dd>' + esc(o.ref) + '</dd><dt>' + T.date + '</dt><dd>' + esc(new Date(o.date).toLocaleDateString(D.lang === 'vi' ? 'vi-VN' : 'en-GB', {day: 'numeric', month: 'long', year: 'numeric'})) + '</dd></dl>';
         var hasDl = false, hasPrint = false;
         groups(its).forEach(function (g) {
           var L = storeLinks(g), st = subtotal(g.lines);
