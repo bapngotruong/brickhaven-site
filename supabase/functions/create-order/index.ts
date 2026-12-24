@@ -44,7 +44,7 @@ Deno.serve(async (req) => {
   if (error || !order) { console.error(error); return json(req, { error: 'unavailable' }, 503); }
   await db.from('order_items').insert(q.lines.map((l) => ({ ...l, order_id: order.id })));
 
-  const page = siteUrl() + (lang === 'vi' ? 'vi/' : '') + 'account.html';
+  const page = siteUrl() + (lang === 'vi' ? 'vi/' : '') + 'account';
   try {
     const link = await createPaymentLink({
       orderCode: order.order_code, amount: q.total,

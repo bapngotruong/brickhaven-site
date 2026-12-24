@@ -26,11 +26,15 @@ Leave `logline` empty (and the Vietnamese logline out) until the episode or long
 English pages are at the site root, Vietnamese pages in `/vi/`; every page links to the other language.
 All Vietnamese text lives in `data/vi.json`. Vietnamese headings use Baloo 2, because Luckiest Guy has no Vietnamese tone marks.
 
+## Links without .html
+Every link on the site leaves out `.html` (`/shop`, `/vi/episodes`, `/` for the home page): `clean_urls()` in `build.py` rewrites the finished pages, and the JavaScript in `assets/` writes its links the same way. Files keep their names; GitHub Pages serves `shop.html` for `/shop`. Old addresses that end in `.html` keep working.
+
 ## Preview locally
 ```
 python3 build.py --now 2026-12-29T09:00
-python3 -m http.server -d site 8000
+python3 tools/serve.py site 8000
 ```
+`tools/serve.py` maps `/shop` to `shop.html` the way GitHub Pages does; plain `python3 -m http.server` would answer 404 for links without `.html`.
 
 ## Game page
 `game.html` (and `vi/game.html`) introduces the game *Brickhaven: Lie or Not?*, marked "Coming soon".

@@ -1,5 +1,6 @@
 // End-to-end UI test of the VietQR flow against a fake Supabase + payOS. To run: put https://test.supabase.co and any anon key
-// into site.pay in data/site.json (do not commit that), python3 build.py, python3 -m http.server -d site 8765, node supabase/tests/ui_e2e.js OUTDIR
+// into site.pay in data/site.json (do not commit that), python3 build.py, serve site/ on 127.0.0.1:8765 with tools/serve.py
+// (it maps /x to x.html like GitHub Pages), then: node supabase/tests/ui_e2e.js OUTDIR
 // End-to-end UI test of the VietQR flow against a fake Supabase + payOS (Playwright route mocks).
 const { chromium, devices } = require('playwright');
 const assert = (c, m) => { if (!c) { throw new Error('FAIL: ' + m); } console.log('ok -', m); };
@@ -28,7 +29,7 @@ const sess = () => ({ access_token: 'tok', token_type: 'bearer', expires_in: 360
     if (path.endsWith('/functions/v1/create-order')) {
       const body = JSON.parse(r.postData());
       if (!body.shipping || !/^0\d{9}$/.test(body.shipping.phone.replace(/\s/g, ''))) return J({ error: 'ship_phone' }, 400);
-      created = body; return J({ order_code: 100001, checkout_url: 'http://localhost:8765/vi/account.html?order=100001', total: 189000 });
+      created = body; return J({ order_code: 100001, checkout_url: 'http://127.0.0.1:8765/vi/account?order=100001', total: 189000 });
     }
     if (path.endsWith('/functions/v1/my-order')) return J({ link_hours: 24, downloads: [{ sku: 'DIG-WALL', name: 'Wallpaper Pack', file: 'brickhaven_wallpapers.zip', url: 'https://test.supabase.co/storage/v1/object/sign/digital/x.zip?token=t' }],
       order: { order_code: 100001, status: 'processing', has_print: true, subtotal: 159000, shipping: 30000, total: 189000, tracking: null, created_at: new Date().toISOString(), late_payment: false,
@@ -42,7 +43,7 @@ const sess = () => ({ access_token: 'tok', token_type: 'bearer', expires_in: 360
     }
     console.log('unmocked', r.method(), path); return J({ error: 'unmocked' }, 404);
   });
-  const base = 'http://localhost:8765/vi/';
+  const base = 'http://127.0.0.1:8765/vi/';
   // product pages show the VND price, per design
   await p.goto(base + 'product-acrylic-keychains.html'); await p.waitForSelector('[data-vnd]:not([hidden])');
   assert((await p.textContent('[data-vnd] b')).includes('60.000'), 'keychain shows 60.000đ');
@@ -59,13 +60,13 @@ const sess = () => ({ access_token: 'tok', token_type: 'bearer', expires_in: 360
   assert(box.includes('189.000'), 'total 39.000 + 2×60.000 + ship 30.000 = 189.000đ');
   assert(box.includes('Chưa mua được bằng VietQR') && box.includes('Viv'), 'out-of-stock Viv keychain listed as not payable');
   assert(!box.includes('Lie or Not'), 'game not in the VietQR box');
-  assert(await p.locator('.vqr a[href="account.html?next=checkout.html"]').count() === 1, 'asks to sign in first');
+  assert(await p.locator('.vqr a[href="account?next=checkout"]').count() === 1, 'asks to sign in first');
   await snap('checkout_signed_out');
   // sign in with an email code, come back to checkout
   await p.click('.vqr a.btn'); await p.waitForSelector('[data-code-form]'); await snap('login');
   await p.fill('[data-code-form] input[name=email]', 'khach@example.com'); await p.click('[data-code-form] button');
   await p.waitForSelector('[data-verify-form]:not([hidden])'); await p.fill('[data-verify-form] input', '123456'); await p.click('[data-verify-form] button');
-  await p.waitForURL(/checkout\.html/); await p.waitForSelector('.payform');
+  await p.waitForURL(/checkout/); await p.waitForSelector('.payform');
   await snap('checkout_form');
   // validation: consent, then a bad phone (server says no), then good
   await p.click('.payform button[type=submit]'); assert((await p.textContent('.perr')).includes('đồng ý'), 'consent required');
@@ -73,7 +74,7 @@ const sess = () => ({ access_token: 'tok', token_type: 'bearer', expires_in: 360
   await p.check('[name=consent]'); await p.click('.payform button[type=submit]');
   await p.waitForSelector('.perr:not([hidden])'); assert((await p.textContent('.perr')).includes('10 số'), 'server phone error shown in Vietnamese');
   await p.fill('[name=phone]', '0901234567'); await p.click('.payform button[type=submit]');
-  await p.waitForURL(/account\.html\?order=100001/);
+  await p.waitForURL(/account\?order=100001/);
   assert(created && created.consent === true && created.lang === 'vi', 'create-order got consent and lang');
   assert(JSON.stringify(created.items) === JSON.stringify([{ sku: 'KEY-MILO', qty: 2 }, { sku: 'DIG-WALL', qty: 1 }]), 'create-order got only payable SKUs: ' + JSON.stringify(created.items));
   assert(!('total' in created) && !JSON.stringify(created).includes('price'), 'browser sends no prices');
@@ -91,8 +92,8 @@ const sess = () => ({ access_token: 'tok', token_type: 'bearer', expires_in: 360
   await p.click('[data-go=shipped]'); await p.waitForSelector('.adm .perr:not([hidden])'); assert(true, 'shipping without tracking refused');
   await p.fill('[data-track]', 'GHN123456'); await p.click('[data-go=shipped]'); await p.waitForSelector('.okmsg'); assert(true, 'marked shipped with tracking');
   // English checkout still works and has legal links
-  await p.goto('http://localhost:8765/checkout.html'); await p.waitForSelector('.vqr'); assert((await p.textContent('.vqr')).includes('Pay by VietQR'), 'English VietQR box');
-  assert(await p.locator('.shoplegal a[href="privacy.html"]').count() === 1, 'privacy link on checkout');
+  await p.goto('http://127.0.0.1:8765/checkout.html'); await p.waitForSelector('.vqr'); assert((await p.textContent('.vqr')).includes('Pay by VietQR'), 'English VietQR box');
+  assert(await p.locator('.shoplegal a[href="privacy"]').count() === 1, 'privacy link on checkout');
   await p.goto(base + 'privacy.html'); await snap('privacy');
   assert(errors.length === 0, 'no page errors ' + errors.join(' | '));
   console.log('catalog calls', cat);

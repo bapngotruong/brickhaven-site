@@ -177,7 +177,7 @@ def pages(root, S, VI, vi, now, VN):
             'pay': ({'url': PAY['supabase_url'].rstrip('/'), 'key': PAY['supabase_anon_key'], 'ui': PJ, 'base': P, 'ship_days': PAY.get('ship_days', 2)} if pay_on else None)}
     for p in prods:
         data['products'][p['slug']] = {
-            'name': p['name'], 'platform': p['platform'], 'price': p['price'], 'image': P + p['image'], 'url': f'product-{p["slug"]}.html',
+            'name': p['name'], 'platform': p['platform'], 'price': p['price'], 'image': P + p['image'], 'url': f'product-{p["slug"]}',
             'links': links(p), 'variants': {v['sku']: {'name': v['name'], 'price': v.get('price', p['price']), 'image': P + vimg(p, v), 'links': links(p, v)} for v in p['variants']},
             'vsku': p.get('sku'), 'category': p['category']}
     data_tag = '<script id="shop-data" type="application/json">' + json.dumps(data, ensure_ascii=False).replace('</', '<\\/') + '</script>'

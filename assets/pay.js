@@ -82,7 +82,7 @@
       (hasPrint ? '<p class="hint">' + esc(f(T.free_from, {amount: vnd(cat.free_ship_from)})) + '</p>' : '') +
       (skipped.length ? '<p class="hint">' + esc(T.not_vqr) + ': ' + esc(skipped.join(', ')) + '</p>' : '');
     if (!s) {
-      h += '<p>' + esc(T.login_first) + '</p><p><a class="btn" href="account.html?next=checkout.html">' + esc(T.login_btn) + '</a></p><p class="hint">' + esc(T.intl) + '</p></div>';
+      h += '<p>' + esc(T.login_first) + '</p><p><a class="btn" href="account?next=checkout">' + esc(T.login_btn) + '</a></p><p class="hint">' + esc(T.intl) + '</p></div>';
       box.innerHTML = h; return;
     }
     var fld = function (n, label, type, auto, extra) { return '<label class="fld">' + esc(label) + '<input name="' + n + '" type="' + (type || 'text') + '" autocomplete="' + auto + '"' + (extra || '') + '></label>'; };
@@ -90,7 +90,7 @@
         fld('name', T.name, 'text', 'name', ' required maxlength="80"') + fld('phone', T.phone, 'tel', 'tel', ' required inputmode="tel" maxlength="20"') +
         fld('address', T.address, 'text', 'street-address', ' required maxlength="300"') + fld('province', T.province, 'text', 'address-level1', ' required maxlength="60"') +
         '<label class="fld">' + esc(T.note) + '<textarea name="note" maxlength="300" rows="2"></textarea></label></fieldset>' : '') +
-      '<label class="consent"><input type="checkbox" name="consent"> <span>' + f(esc(T.consent), {terms: '<a href="terms.html" target="_blank">' + esc(D.lang === 'vi' ? 'điều khoản' : 'terms') + '</a>', privacy: '<a href="privacy.html" target="_blank">' + esc(D.lang === 'vi' ? 'chính sách bảo mật' : 'privacy policy') + '</a>'}) + '</span></label>' +
+      '<label class="consent"><input type="checkbox" name="consent"> <span>' + f(esc(T.consent), {terms: '<a href="terms" target="_blank">' + esc(D.lang === 'vi' ? 'điều khoản' : 'terms') + '</a>', privacy: '<a href="privacy" target="_blank">' + esc(D.lang === 'vi' ? 'chính sách bảo mật' : 'privacy policy') + '</a>'}) + '</span></label>' +
       '<p class="perr" role="alert" hidden></p><button type="submit" class="btn">' + esc(f(T.pay_btn, {amount: vnd(total)})) + '</button><p class="hint">' + esc(T.redirect) + '</p></form><p class="hint">' + esc(T.intl) + '</p></div>';
     box.innerHTML = h;
     var form = box.querySelector('form'), err = box.querySelector('.perr'), btn = form.querySelector('button');
@@ -185,7 +185,7 @@
     if (o.status === 'pending' && o.checkout_url && new Date(o.expires_at) > new Date()) h += '<p><a class="btn" href="' + esc(o.checkout_url) + '">' + esc(T.pay_now) + '</a></p>';
     if (r.downloads && r.downloads.length) h += '<h3>' + esc(T.downloads) + '</h3><ul class="dl">' + r.downloads.map(function (d) { return '<li><a class="btn" href="' + esc(d.url) + '">' + esc(d.file) + '</a></li>'; }).join('') + '</ul><p class="hint">' + esc(f(T.link_hours, {h: r.link_hours})) + '</p>';
     if (o.has_print && o.ship_address) h += '<p class="hint">' + esc([o.ship_name, o.ship_phone, o.ship_address, o.ship_province].filter(Boolean).join(' · ')) + '</p>';
-    h += '</div><p><a class="btn ghost" href="account.html">← ' + esc(T.my_orders) + '</a></p>';
+    h += '</div><p><a class="btn ghost" href="account">← ' + esc(T.my_orders) + '</a></p>';
     view.innerHTML = h;
   }
 
@@ -195,7 +195,7 @@
     var h = (msg ? '<p class="okmsg" role="status">' + esc(msg) + '</p>' : '') + '<p class="who">' + esc(f(T.signed_in_as, {email: s.user.email})) + ' · <button type="button" class="linkbtn" data-out>' + esc(T.signout) + '</button></p>' +
       '<h2>' + esc(T.my_orders) + '</h2>' + (os.length ? '<ul class="orders">' + os.map(function (o) {
         return '<li><a href="?order=' + o.order_code + '"><b>' + esc(code(o.order_code)) + '</b> <span>' + esc(day(o.created_at)) + '</span> <span class="st st-' + esc(o.status) + '">' + esc(statusText(o.status)) + '</span> <b>' + vnd(o.total) + '</b></a></li>';
-      }).join('') + '</ul>' : '<p>' + esc(T.no_orders) + '</p>') + '<p><a class="btn ghost" href="shop.html">' + esc(T.back_shop) + '</a></p>' +
+      }).join('') + '</ul>' : '<p>' + esc(T.no_orders) + '</p>') + '<p><a class="btn ghost" href="shop">' + esc(T.back_shop) + '</a></p>' +
       '<details class="danger"><summary>' + esc(T.delete) + '</summary><p class="hint">' + esc(T.delete_confirm) + '</p><input name="confirm" autocomplete="off"> <button type="button" class="btn ghost" data-del>' + esc(T.delete) + '</button><p class="perr" role="alert" hidden></p></details>';
     view.innerHTML = h;
     view.querySelector('[data-out]').addEventListener('click', async function () { await sb.auth.signOut(); route(); });
@@ -223,12 +223,12 @@
     if (page === 'account') {
       if (!s) return loginView(msg);
       if (qs.get('reset')) return passwordView();
-      if (qs.get('next') && /^[a-z-]+\.html$/.test(qs.get('next'))) { location.replace(qs.get('next')); return; }
+      if (qs.get('next') && /^[a-z-]+(\.html)?$/.test(qs.get('next'))) { location.replace(qs.get('next')); return; }
       if (qs.get('order')) return orderView(s, Number(qs.get('order')));
       return homeView(s, msg);
     }
     if (page === 'admin') {
-      if (!s) { location.replace('account.html?next=admin.html'); return; }
+      if (!s) { location.replace('account?next=admin'); return; }
       return adminView();
     }
   }

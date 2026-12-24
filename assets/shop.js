@@ -71,7 +71,7 @@
     if (direct) direct.addEventListener('click', function () {
       var href = direct.getAttribute('data-href');
       if (href) { window.open(href, '_blank', 'noopener'); return; }
-      location.href = 'order.html?direct=' + encodeURIComponent(slug) + '&sku=' + encodeURIComponent(chosen()) + '&qty=' + qty();
+      location.href = 'order?direct=' + encodeURIComponent(slug) + '&sku=' + encodeURIComponent(chosen()) + '&qty=' + qty();
     });
   }
 
@@ -82,18 +82,18 @@
     var page = flow.getAttribute('data-page'), items = cart(), h = '';
     if (['cart', 'checkout', 'order', 'download', 'track', 'email'].indexOf(page) < 0) return;   // account / admin: assets/pay.js
     if (page === 'cart') {
-      if (!items.length) h = '<p>' + T.empty + '</p><p><a class="btn" href="shop.html">' + T.continue + '</a></p>';
+      if (!items.length) h = '<p>' + T.empty + '</p><p><a class="btn" href="shop">' + T.continue + '</a></p>';
       else {
         groups(items).forEach(function (g) {
           var st = subtotal(g.lines);
           h += '<div class="group"><h2>' + esc(gname(g.key)) + '</h2><ul class="lines">' + g.lines.map(function (l) { return lineHtml(l, true, idxOf(items, l)); }).join('') + '</ul>' +
             '<p class="sub">' + T.subtotal + ': <b>' + (st.s || !st.unknown ? fmt(st.s) : T.price_soon) + '</b>' + (st.unknown && st.s ? ' + ' + T.price_soon : '') + '</p></div>';
         });
-        h += '<p class="note">' + T.cart_note + '</p><p><a class="btn" href="checkout.html">' + T.to_checkout + '</a> <a class="btn ghost" href="shop.html">' + T.continue + '</a></p>';
+        h += '<p class="note">' + T.cart_note + '</p><p><a class="btn" href="checkout">' + T.to_checkout + '</a> <a class="btn ghost" href="shop">' + T.continue + '</a></p>';
       }
     }
     if (page === 'checkout') {
-      if (!items.length) h = '<p>' + T.empty + '</p><p><a class="btn" href="shop.html">' + T.continue + '</a></p>';
+      if (!items.length) h = '<p>' + T.empty + '</p><p><a class="btn" href="shop">' + T.continue + '</a></p>';
       else {
         h = D.pay ? '<p>' + D.pay.ui.checkout_intro + '</p><div data-vietqr></div>' : '<p>' + T.checkout_intro + '</p>';
         groups(items).forEach(function (g) {
@@ -101,7 +101,7 @@
           h += '<div class="group"><h2>' + esc(gname(g.key)) + '</h2><ul class="lines">' + g.lines.map(function (l) { return lineHtml(l, false); }).join('') + '</ul>' +
             '<p class="sub">' + T.subtotal + ': <b>' + (st.unknown && !st.s ? T.price_soon : fmt(st.s) + (st.unknown ? ' + ' + T.price_soon : '')) + '</b></p><p class="next">' + T['next_' + (g.key === 'marketplace' ? 'print' : g.key)] + '</p></div>';
         });
-        h += '<p><button type="button" class="btn" data-place>' + T.place + '</button> <a class="btn ghost" href="cart.html">' + T.back_cart + '</a></p>';
+        h += '<p><button type="button" class="btn" data-place>' + T.place + '</button> <a class="btn ghost" href="cart">' + T.back_cart + '</a></p>';
       }
     }
     if (page === 'order') {
@@ -110,7 +110,7 @@
         var di = {slug: qs.get('direct'), sku: qs.get('sku') || qs.get('direct'), qty: Math.max(1, parseInt(qs.get('qty'), 10) || 1)}, dx = info(di);
         h = '<div class="soonbox" role="status"><b>' + T.soon + '</b><p>' + f(T.soon_long, {store: ST[dx.p.platform]}) + '</p></div>' +
           '<ul class="lines">' + lineHtml({i: di, x: dx}, false) + '</ul><p><a class="btn ghost" href="' + esc(dx.p.url) + '">← ' + esc(dx.p.name) + '</a></p>';
-      } else if (!(o = load(LAST, null)) || !o.items || !o.items.length) h = '<p>' + T.no_order + '</p><p><a class="btn" href="shop.html">' + T.continue + '</a></p>';
+      } else if (!(o = load(LAST, null)) || !o.items || !o.items.length) h = '<p>' + T.no_order + '</p><p><a class="btn" href="shop">' + T.continue + '</a></p>';
       else {
         var its = o.items.filter(function (i) { return D.products[i.slug]; });
         h = '<p>' + T.order_intro + '</p><dl class="ref"><dt>' + T.ref + '</dt><dd>' + esc(o.ref) + '</dd><dt>' + T.date + '</dt><dd>' + esc(new Date(o.date).toLocaleDateString(D.lang === 'vi' ? 'vi-VN' : 'en-GB', {day: 'numeric', month: 'long', year: 'numeric'})) + '</dd></dl>';
@@ -124,8 +124,8 @@
           else h += '<div class="soonbox" role="status"><b>' + T.soon + '</b><p>' + f(T.soon_long, {store: g.key === 'marketplace' ? ST.marketplace : ST[g.key]}) + '</p></div>';
           h += '</div>';
         });
-        h += '<h2>' + T.next + '</h2><ul class="nextlinks">' + (hasDl ? '<li><a href="download.html">' + T.see_download + '</a></li>' : '') + (hasPrint ? '<li><a href="track.html">' + T.see_track + '</a></li>' : '') +
-          '<li><a href="email-sample.html">' + T.see_email + '</a></li></ul><p><a class="btn ghost" href="cart.html">' + T.back_cart + '</a></p>';
+        h += '<h2>' + T.next + '</h2><ul class="nextlinks">' + (hasDl ? '<li><a href="download">' + T.see_download + '</a></li>' : '') + (hasPrint ? '<li><a href="track">' + T.see_track + '</a></li>' : '') +
+          '<li><a href="email-sample">' + T.see_email + '</a></li></ul><p><a class="btn ghost" href="cart">' + T.back_cart + '</a></p>';
       }
     }
     if (page === 'download') {
@@ -157,7 +157,7 @@
     else if (t.hasAttribute('data-rm')) { c.splice(+t.getAttribute('data-rm'), 1); }
     else if (t.hasAttribute('data-place')) {   // snapshot only; nothing leaves the browser
       var d = new Date(), ref = 'BH-' + d.getFullYear() + String(d.getMonth() + 1).padStart(2, '0') + String(d.getDate()).padStart(2, '0') + '-' + Math.random().toString(36).slice(2, 6).toUpperCase();
-      save(LAST, {ref: ref, date: d.toISOString(), items: c}); location.href = 'order.html'; return;
+      save(LAST, {ref: ref, date: d.toISOString(), items: c}); location.href = 'order'; return;
     } else return;
     save(CART, c); render();
   });

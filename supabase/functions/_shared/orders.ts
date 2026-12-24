@@ -50,7 +50,7 @@ async function receipt(o: { email: string; lang: string; order_code: number; tot
   const key = Deno.env.get('RESEND_API_KEY'), from = Deno.env.get('MAIL_FROM');
   if (!key || !from || !o.email) return;
   const vi = o.lang === 'vi', vnd = (n: number) => n.toLocaleString('vi-VN') + 'đ';
-  const page = siteUrl() + (vi ? 'vi/' : '') + `account.html?order=${o.order_code}`;
+  const page = siteUrl() + (vi ? 'vi/' : '') + `account?order=${o.order_code}`;
   const lines = o.order_items.map((l) => `<li>${esc(l.name)} × ${l.qty}: ${vnd(l.qty * l.unit_price)}</li>`).join('');
   const html = vi
     ? `<p>Cảm ơn bạn đã ủng hộ Brickhaven Tales. Đơn <b>${code(o.order_code)}</b> đã được thanh toán.</p><ul>${lines}</ul>${o.shipping ? `<p>Phí ship: ${vnd(o.shipping)}</p>` : ''}<p>Tổng: <b>${vnd(o.total)}</b></p>` +

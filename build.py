@@ -4,7 +4,7 @@ English pages at the root, Vietnamese pages in ./site/vi (text from data/vi.json
 Episodes are only listed as watchable once they are public (07:00 Asia/Ho_Chi_Minh on their date);
 upcoming ones show just the title and date, so the site never spoils an episode early.
 Usage: python3 build.py [--now 2026-12-30T08:00]"""
-import json, os, shutil, sys, html
+import re,json, os, shutil, sys, html
 from datetime import datetime, timedelta, timezone
 ROOT=os.path.dirname(os.path.abspath(__file__)); OUT=os.path.join(ROOT,'site')
 VN=timezone(timedelta(hours=7))
@@ -38,6 +38,19 @@ EN_UI={'nav':dict(zip(PAGES,['Home','Episodes','Characters','Game','Shop','About
  'game_intro':['A quick game for your phone, set in Brickhaven. A townsperson says one thing. You decide: truth or lie?',
   'If it was a lie, a glowing block drops onto their head, with their words carved on it. If it was true, nothing happens. Every answer comes with the rule behind it.'],
  'game_soon':'Coming soon. Follow the channel to hear when you can play.','game_itch':'Get it on itch.io','redirect':'The shop is closed for now. Taking you to the home page…'}
+
+def clean_urls(html):
+    # Links without ".html": GitHub Pages serves shop.html for /shop and index.html for a folder. Files keep their names.
+    site=S['url'].rstrip('/')+'/'
+    def fix(m):
+        v=m.group(2)
+        if re.match(r'[a-z]+:',v) and not v.startswith(site): return m.group(0)   # other sites, mailto:
+        path,rest=re.match(r'([^?#]*)(.*)',v).groups()
+        if not path.endswith('.html'): return m.group(0)
+        path=path[:-5]
+        if path=='index' or path.endswith('/index'): path=path[:-5]
+        return f'{m.group(1)}="{path or "./"}{rest}"'
+    return re.sub(r'(href)="([^"]*)"',fix,html)
 
 def build(lang):
     vi=lang=='vi'; U=VI['ui'] if vi else EN_UI; P='../' if vi else ''   # P: path back to the site root
@@ -114,9 +127,9 @@ def build(lang):
     d=os.path.join(OUT,'vi') if vi else OUT; os.makedirs(d,exist_ok=True)
     for fn,body in zip([p for p in PAGES if p!='shop.html'],[home,eps,chars,game,about]):
         title=S['name']+' – '+slogan if fn=='index.html' else U['page_titles'][fn]+' – '+S['name']
-        open(os.path.join(d,fn),'w',encoding='utf-8').write(page(fn,title,body))
+        open(os.path.join(d,fn),'w',encoding='utf-8').write(clean_urls(page(fn,title,body)))
     for fn,title,body,head in shop_build.pages(ROOT,S,VI,vi,now,VN):   # shop.html, categories, products, cart and order flow
-        open(os.path.join(d,fn),'w',encoding='utf-8').write(page(fn,title+' – '+S['name'],body,head))
+        open(os.path.join(d,fn),'w',encoding='utf-8').write(clean_urls(page(fn,title+' – '+S['name'],body,head)))
 
 if os.path.exists(OUT): shutil.rmtree(OUT)
 shutil.copytree(os.path.join(ROOT,'assets'),os.path.join(OUT,'assets'))
