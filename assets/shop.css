@@ -109,3 +109,9 @@ button.btn{font:inherit;font-weight:900;cursor:pointer}
 .shopnav a[aria-current=page]{color:var(--text)}
 .shopnav .cartlink,.shopnav .cartlink[aria-current=page]{background:var(--amber);color:var(--line);border-color:var(--line)}
 .btn.google{color:var(--text)}
+
+/* bright site theme */
+.cartcount{background:var(--line);color:#fff}
+.perr,.danger summary{color:#b3261e}
+.store,.linkbtn{color:#7a3a96}.steps li.done::marker{color:#7a3a96}
+.addmsg{color:#1f7a64}
