@@ -86,7 +86,7 @@ def build(lang):
         e=ep(e); t=thumb(e['n']); img=f'<img src="{P}{t}" alt="" loading="lazy" width="240" height="427">' if t else '<div class="ph"></div>'
         orig=f'<p class="orig">{E(e["orig"])}</p>' if e['orig'] else ''
         return (f'<a class="ep" href="https://www.youtube.com/shorts/{E(e["youtube"])}" rel="noopener">{img}<div class="epb"><span class="num">{U["episode"].format(n=e["n"])}</span>'
-                f'<h3>{E(e["title"])}</h3>{orig}{lp(e)}<span class="tag">{E(e["series"])}</span></div></a>')
+                f'<h3>{E(e["title"])}</h3>{orig}{lp(e)}{f'<span class="tag">{E(e["series"])}</span>' if e.get("series") else ""}</div></a>')
     def sp_card(e):
         e=sp(e); t=f'assets/img/specials/{e["id"]}.jpg'; img=f'<img src="{P}{t}" alt="" loading="lazy" width="320" height="180">' if os.path.exists(os.path.join(ROOT,t)) else '<div class="ph"></div>'
         orig=f'<p class="orig">{E(e["orig"])}</p>' if e['orig'] else ''
