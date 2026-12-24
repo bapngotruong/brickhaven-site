@@ -40,7 +40,17 @@ Put the itch.io page in `site.game.itch` once it exists: the page then shows a b
 `site.shop_enabled` is `true` (owner's decision, 24/12/2026): Shop is in the menu in both languages.
 Set it to `false` to hide it: Shop leaves the menu and every shop page is built with `<meta name="robots" content="noindex">`, still reachable by direct link.
 
-The site is a shop window only. It takes no payment and sends no names, emails or addresses anywhere: the cart lives in `localStorage`, and checkout splits it by store (itch.io, Ko-fi, Shopee / TikTok Shop). While a store link is empty, that group stops at "Checkout opens soon, no payment was taken".
+The cart lives in `localStorage`, and checkout splits it by store (itch.io, Ko-fi, Shopee / TikTok Shop). While a store link is empty, that group stops at "Checkout opens soon, no payment was taken".
+
+### VietQR payments (owner's decision, 24/12/2026)
+Customers in Vietnam can pay for downloads and printed items on the site by VietQR. The game stays on itch.io; tips and memberships stay on Ko-fi; buyers abroad keep using Ko-fi / itch.io.
+
+- Off until `site.pay.supabase_url` and `site.pay.supabase_anon_key` are filled in. While they are empty the site builds exactly as without payments (no account, admin, privacy or terms pages, no extra scripts).
+- Backend: Supabase (Postgres with row level security, Auth, a private Storage bucket `digital`, Edge Functions in `supabase/functions/`) and payOS for the QR. The browser never sends prices: `create-order` recomputes them, digital prices from `catalog_items`, print prices and stock from the sales sheet. Paid orders are appended to the sheet's Đơn hàng tab with Kênh = Website.
+- Front end: `assets/pay.js` (+ `assets/vendor/supabase.js`, supabase-js 2.121.0, MIT). Pages: `account.html` (email code, Google, password; orders, downloads, delete account), `admin.html` (owner only, by `admin_emails` in the `settings` table), `privacy.html`, `terms.html`. Contact, shipping days, return days and seller come from `site.pay`.
+- Secrets live only in Supabase → Edge Functions → Secrets, never in this repo. The step-by-step setup guide is in the private repo: `shop/HUONG_DAN_THANH_TOAN.md`.
+- Tests: `deno test --allow-env supabase/tests/*_test.ts` (pricing, payOS signatures, sheet rows); `supabase/tests/ui_e2e.js` drives the whole checkout in Chromium against a mocked backend.
+- The daily build also calls the public `catalog` function so a free Supabase project is not paused for inactivity.
 
 - Products, prices and variants: `data/shop.json` (`"price": null` shows "Price coming soon"; `available_from` hides a variant until that date). Vietnamese text: `shop` in `data/vi.json`.
 - Store links: `site.shop.kofi`, `site.shop.shopee`, `site.shop.tiktok` and `site.game.itch` in `data/site.json`. A product or variant can override them with `"links": {"kofi": "..."}`.

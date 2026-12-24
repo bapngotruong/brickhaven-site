@@ -24,6 +24,13 @@ jobs:
         with:
           python-version: "3.12"
       - run: python3 build.py
+      # Free Supabase projects pause after about a week without activity, which would break VietQR checkout.
+      # One read a day (the public catalog, which queries the database) keeps it awake. Skipped while site.pay is empty.
+      - name: Keep the payment backend awake
+        continue-on-error: true
+        run: |
+          read -r URL KEY < <(python3 -c "import json;p=json.load(open('data/site.json'))['site'].get('pay',{});print(p.get('supabase_url') or '-', p.get('supabase_anon_key') or '-')")
+          if [ "$URL" != "-" ] && [ "$KEY" != "-" ]; then curl -fsS -m 30 -o /dev/null -w "catalog %{http_code}\n" -H "apikey: $KEY" -H "Authorization: Bearer $KEY" "${URL%/}/functions/v1/catalog"; else echo "site.pay is empty: nothing to ping"; fi
       # Deploy only once GitHub Pages is switched on (Settings -> Pages -> Source: GitHub Actions); until then the build alone is checked.
       - id: check
         env:
