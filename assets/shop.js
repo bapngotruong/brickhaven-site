@@ -163,3 +163,51 @@
   });
   render(); count();
 })();
+
+/* Featured slider on the shop home: arrows, dots, swipe, arrow keys, autoplay every 5 s.
+   Autoplay pauses on hover, keyboard focus, touch (8 s), a hidden tab, and stays off with "reduce motion"; the pause button stops it for good. */
+(function () {
+  var z = document.querySelector('.sl'); if (!z) return;
+  var cards = [].slice.call(z.querySelectorAll('.sl-card')), titles = [].slice.call(z.querySelectorAll('.sl-title')),
+      dots = [].slice.call(z.querySelectorAll('.sl-dots button')), box = z.querySelector('.sl-titles'), play = z.querySelector('.sl-play'), N = cards.length;
+  if (N < 2) return;
+  z.classList.add('sl-on');
+  var cur = 0, timer = null, stopped = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches, hover = false, focus = false, touchUntil = 0;
+  function show(i, dir, byUser) {
+    var prev = cur; cur = (i + N) % N;
+    box.style.setProperty('--dir', dir < 0 ? -1 : 1);
+    box.setAttribute('aria-live', byUser ? 'polite' : 'off');
+    cards.forEach(function (c, k) {
+      var d = k - cur; if (d > N / 2) d -= N; if (d < -N / 2) d += N;
+      c.setAttribute('data-pos', Math.abs(d) > 2 ? (d > 0 ? 3 : -3) : d);
+      c.setAttribute('tabindex', d === 0 ? '0' : '-1'); c.setAttribute('aria-hidden', d === 0 ? 'false' : 'true');
+    });
+    titles.forEach(function (t, k) { t.classList.remove('out'); if (k === prev && prev !== cur) t.classList.add('out'); t.classList.toggle('on', k === cur); t.setAttribute('tabindex', k === cur ? '0' : '-1'); });
+    dots.forEach(function (b, k) { b.setAttribute('aria-current', k === cur ? 'true' : 'false'); });
+  }
+  function go(step, byUser) { show(cur + step, step, byUser); if (byUser) restart(); }
+  function running() { return !stopped && !hover && !focus && Date.now() > touchUntil && !document.hidden; }
+  function restart() { clearInterval(timer); timer = setInterval(function () { if (running()) show(cur + 1, 1, false); }, 5000); }
+  function setPlay() { play.toggleAttribute('data-paused', stopped); play.setAttribute('aria-label', z.getAttribute(stopped ? 'data-play' : 'data-pause')); }
+  z.querySelector('.sl-prev').addEventListener('click', function () { go(-1, true); });
+  z.querySelector('.sl-next').addEventListener('click', function () { go(1, true); });
+  play.addEventListener('click', function () { stopped = !stopped; focus = false; setPlay(); restart(); });
+  dots.forEach(function (b) { b.addEventListener('click', function () { var i = +b.getAttribute('data-i'); if (i !== cur) show(i, i > cur ? 1 : -1, true); restart(); }); });
+  cards.forEach(function (c) {   // a side card brings itself to the middle; only the middle card opens the product
+    c.addEventListener('click', function (e) { var p = +c.getAttribute('data-pos'); if (moved || p !== 0) { e.preventDefault(); if (!moved) go(p, true); } });
+  });
+  z.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowLeft') { go(-1, true); e.preventDefault(); }
+    if (e.key === 'ArrowRight') { go(1, true); e.preventDefault(); }
+  });
+  z.addEventListener('mouseenter', function () { hover = true; }); z.addEventListener('mouseleave', function () { hover = false; });
+  z.addEventListener('focusin', function (e) { focus = !!(e.target.matches && e.target.matches(':focus-visible')) && e.target !== play; });   // keyboard focus only, not a mouse click z.addEventListener('focusout', function (e) { if (!z.contains(e.relatedTarget)) focus = false; });
+  var st = z.querySelector('.sl-stage'), x0 = null, moved = false;
+  st.addEventListener('pointerdown', function (e) { x0 = e.clientX; moved = false; if (e.pointerType !== 'mouse') touchUntil = Date.now() + 8000; });
+  st.addEventListener('pointerup', function (e) {
+    if (x0 === null) return; var dx = e.clientX - x0; x0 = null;
+    if (Math.abs(dx) > 40) { moved = true; go(dx < 0 ? 1 : -1, true); setTimeout(function () { moved = false; }, 0); }
+  });
+  st.addEventListener('dragstart', function (e) { e.preventDefault(); });
+  show(0, 1, false); setPlay(); restart();
+})();

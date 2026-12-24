@@ -91,6 +91,7 @@
       "title": "Cửa hàng Brickhaven",
       "intro": "Game, hình nền, sticker và đồ lưu niệm từ thị trấn nơi mỗi lời nói dối thành một khối.",
       "browse": "Xem cửa hàng",
+      "sl": {"label": "Sản phẩm nổi bật", "prev": "Sản phẩm trước", "next": "Sản phẩm sau", "pause": "Tạm dừng trình chiếu", "play": "Chạy tiếp trình chiếu", "goto": "Xem sản phẩm {n}", "view": "Xem món này"},
       "see_all": "Xem hết",
       "view": "Xem",
       "soon_note": "Cửa hàng sắp mở. Bạn cứ xem và bỏ đồ vào giỏ; khi các cửa hàng trên itch.io, Ko-fi, Shopee và TikTok Shop mở, bạn sẽ thanh toán ở đó. Trang web này không bao giờ thu tiền, cũng không hỏi tên, email hay địa chỉ của bạn.",

@@ -16,6 +16,8 @@ EN = {
     'banner_alt': 'The Brickhaven Shop: the six characters of Brickhaven Tales on product cards',
     'title': 'The Brickhaven Shop', 'intro': 'Games, wallpapers, stickers and keepsakes from the town where every lie becomes a block.',
     'browse': 'Browse the shop', 'see_all': 'See all', 'view': 'View',
+    'sl': {'label': 'Featured products', 'prev': 'Previous product', 'next': 'Next product', 'pause': 'Pause the slideshow', 'play': 'Play the slideshow',
+           'goto': 'Show product {n}', 'view': 'See this'},
     'soon_note': 'The shop is opening soon. You can look around and fill a cart; payment happens on itch.io, Ko-fi, Shopee or TikTok Shop once those stores are live. This website never takes payment and never asks for your name, email or address.',
     'how_title': 'How buying works', 'how': [
         'Add things to your cart. The cart is saved only in this browser.',
@@ -203,9 +205,33 @@ def pages(root, S, VI, vi, now, VN):
 
     out = []
     # ---------------------------------------------------------------- home of the shop
-    banner = (f'<section class="shopbanner"><picture><source media="(max-width:700px)" srcset="{P}assets/shop/banner_mobile.jpg" width="750" height="640">'
-              f'<img src="{P}assets/shop/banner_desktop.jpg" alt="{E(U["banner_alt"])}" width="1600" height="640"></picture>'
-              f'<div class="bannertext"><h1>{E(U["title"])}</h1><p>{E(U["intro"])}</p><a class="btn" href="#cats">{E(U["browse"])}</a></div></section>')
+    # featured slider (same look as the characters page; assets/shop.js runs it). Without JavaScript the cards are a plain scroll row.
+    FEAT = ['acrylic-keychains', 'acrylic-standees', 'character-cards', 'posters', 'die-cut-stickers', 'mugs', 'phone-wallpapers', 'lie-or-not']
+    COLS = ['#ffd84d', '#c7b3ff', '#9fe0c3', '#ffb3d1', '#a9d8ff', '#ffc38a']
+    by_slug = {p['slug']: p for p in prods}
+    feat = [by_slug[x] for x in FEAT if x in by_slug and os.path.exists(os.path.join(root, by_slug[x]['image']))]
+    SL = U['sl']; catname = {c['id']: c['name'] for c in cats}
+    # how many trailing words of each name are set in italics ("Acrylic <i>keychains</i>", "Bộ thẻ <i>nhân vật</i>")
+    TAIL = ({'character-cards': 2, 'die-cut-stickers': 2, 'phone-wallpapers': 2} if vi else {'character-cards': 2, 'die-cut-stickers': 2})
+    def two(slug, n):
+        w = n.replace('Brickhaven: ', '').split(' ')
+        k = min(TAIL.get(slug, 1), len(w) - 1) if len(w) > 1 else 0
+        head, tail = ' '.join(w[:len(w) - k]), ' '.join(w[len(w) - k:])
+        return f'{E(head)} <i>{E(tail)}</i>' if tail else f'<i>{E(head)}</i>'
+    cards_html = ''.join(
+        f'<a class="sl-card" href="product-{p["slug"]}.html" data-i="{i}" style="--c:{COLS[i % len(COLS)]}" aria-label="{E(p["name"])}">'
+        f'<img src="{P}{E(p["image"])}" alt="" width="600" height="600" draggable="false"{"" if i < 3 else " loading=lazy"}></a>' for i, p in enumerate(feat))
+    titles_html = ''.join(
+        f'<a class="sl-title" href="product-{p["slug"]}.html" data-i="{i}"><span class="sl-meta">{E(catname.get(p["category"], ""))} · {E(U["stores"][p["platform"]])}</span>'
+        f'<span class="sl-name">{two(p["slug"], p["name"])}</span><span class="sl-go">{E(SL["view"])} →</span></a>' for i, p in enumerate(feat))
+    dots_html = ''.join(f'<button type="button" data-i="{i}" aria-label="{E(SL["goto"].format(n=i + 1))}"></button>' for i in range(len(feat)))
+    banner = (f'<section class="sl" aria-roledescription="carousel" aria-label="{E(SL["label"])}" data-pause="{E(SL["pause"])}" data-play="{E(SL["play"])}">'
+              f'<div class="sl-head"><h1>{E(U["title"])}</h1><p>{E(U["intro"])}</p></div>'
+              f'<div class="sl-stage"><span class="sl-deco d1"></span><span class="sl-deco d2"></span><span class="sl-deco d3"></span>{cards_html}</div>'
+              f'<div class="sl-foot"><div class="sl-titles" aria-live="off">{titles_html}</div>'
+              f'<div class="sl-ctrl"><button type="button" class="sl-prev" aria-label="{E(SL["prev"])}">←</button><div class="sl-dots">{dots_html}</div>'
+              f'<button type="button" class="sl-next" aria-label="{E(SL["next"])}">→</button>'
+              f'<button type="button" class="sl-play" aria-label="{E(SL["pause"])}"><span aria-hidden="true"></span></button></div></div></section>') if feat else ''
     tiles = '<div class="cattiles" id="cats">' + ''.join(
         f'<a class="cattile" href="shop-{c["id"]}.html">{img(by_cat[c["id"]][0]["image"], "", w=300, h=300) if by_cat[c["id"]] else ""}<h3>{E(c["name"])}</h3><p>{E(c["blurb"])}</p></a>' for c in cats) + '</div>'
     how = f'<section><h2>{E(U["how_title"])}</h2><ol class="how">' + ''.join(f'<li>{E(x)}</li>' for x in U['how']) + '</ol></section>'

@@ -115,3 +115,56 @@ button.btn{font:inherit;font-weight:900;cursor:pointer}
 .perr,.danger summary{color:#b3261e}
 .store,.linkbtn{color:#7a3a96}.steps li.done::marker{color:#7a3a96}
 .addmsg{color:#1f7a64}
+/* featured slider at the top of the shop (assets/shop.js); same look as the characters page, prefix sl- */
+.sl{margin:12px 0 8px;outline:none}
+.sl-head h1{margin-bottom:.15em}.sl-head p{color:var(--muted);font-weight:700;max-width:56ch;margin:0}
+.sl-stage{display:flex;gap:16px;overflow-x:auto;padding:16px 4px 20px;scroll-snap-type:x mandatory}   /* without JS: a scroll row */
+.sl-card{flex:0 0 240px;scroll-snap-align:start;position:relative;display:block;aspect-ratio:1;border:3px solid var(--line);border-radius:48px;
+ background:radial-gradient(90% 70% at 30% 20%,rgba(255,255,255,.5),transparent 60%),var(--c);box-shadow:var(--shadow)}
+.sl-card img{position:absolute;inset:9%;width:82%;height:82%;object-fit:cover;border:3px solid var(--line);border-radius:30px;transform:rotate(-3deg);pointer-events:none;background:var(--surface)}
+.sl-foot,.sl-deco{display:none}
+.sl-on .sl-stage{display:block;position:relative;height:420px;overflow:hidden;max-width:880px;margin:6px auto 0;padding:0;touch-action:pan-y;user-select:none;-webkit-user-select:none;
+ mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}
+.sl-on .sl-card{position:absolute;left:50%;top:34px;width:320px;margin-left:-160px;transition:transform 600ms var(--ease-out),opacity 450ms var(--ease-out);will-change:transform}
+.sl-on .sl-card[data-pos="0"]{z-index:3;box-shadow:var(--shadow-lift)}
+.sl-on .sl-card[data-pos="0"] img{animation:slfloat 3.6s ease-in-out infinite}
+@keyframes slfloat{0%,100%{transform:rotate(-3deg) translateY(0)}50%{transform:rotate(-1.5deg) translateY(-9px)}}
+.sl-on .sl-card[data-pos="1"]{transform:translateX(122%) scale(.68);z-index:2}
+.sl-on .sl-card[data-pos="-1"]{transform:translateX(-122%) scale(.68);z-index:2}
+.sl-on .sl-card[data-pos="2"]{transform:translateX(220%) scale(.5);opacity:0;pointer-events:none}
+.sl-on .sl-card[data-pos="-2"]{transform:translateX(-220%) scale(.5);opacity:0;pointer-events:none}
+.sl-on .sl-card[data-pos="3"],.sl-on .sl-card[data-pos="-3"]{transform:scale(.3);opacity:0;pointer-events:none}
+.sl-on .sl-card[data-pos="1"],.sl-on .sl-card[data-pos="-1"]{cursor:pointer}
+.sl-on .sl-deco{display:block;position:absolute;z-index:4;border:3px solid var(--line);border-radius:6px;background:linear-gradient(160deg,#ffe27a,var(--amber) 55%,var(--amber2));
+ box-shadow:2px 2px 0 var(--line),0 0 18px var(--glow);animation:bob 4s ease-in-out infinite;pointer-events:none}
+.sl-deco.d1{width:28px;height:28px;left:calc(50% - 196px);top:58px;transform:rotate(-14deg)}
+.sl-deco.d2{width:18px;height:18px;left:calc(50% + 176px);top:42px;transform:rotate(18deg);animation-delay:-1.3s}
+.sl-deco.d3{width:22px;height:22px;left:calc(50% + 184px);top:300px;transform:rotate(-8deg);animation-delay:-2.6s}
+.sl-on .sl-foot{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;flex-wrap:wrap;margin:4px 0 20px}
+.sl-titles{position:relative;flex:1 1 420px;min-height:7.2rem;overflow:hidden}
+.sl-title{position:absolute;left:0;right:0;bottom:0;display:block;text-decoration:none;color:var(--text);opacity:0;pointer-events:none;
+ transform:translateX(calc(var(--dir,1) * 70px))}
+.sl-title.on,.sl-title.out{transition:transform 600ms var(--ease-out),opacity 420ms var(--ease-out)}
+.sl-title.on{opacity:1;transform:none;pointer-events:auto}
+.sl-title.out{opacity:0;transform:translateX(calc(var(--dir,1) * -70px))}
+.sl-meta{display:block;font-weight:800;font-size:.82rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.sl-name{display:block;font:400 clamp(2rem,5.4vw,3.6rem)/1.05 "Luckiest Guy","Nunito",sans-serif;letter-spacing:.01em;margin:.08em 0 .1em}
+.sl-name i{font:italic 800 .92em/1 "Nunito",sans-serif;letter-spacing:-.01em;color:var(--link,var(--plum))}
+.sl-go{font-weight:800;text-decoration:underline;text-underline-offset:3px}
+.sl-title:hover .sl-go{color:var(--link,var(--plum))}
+.sl-ctrl{display:flex;align-items:center;gap:14px}
+.sl-ctrl>button{width:50px;height:50px;border-radius:50%;border:3px solid var(--line);background:var(--surface2);color:var(--text);font:800 1.25rem/1 "Nunito",sans-serif;
+ box-shadow:4px 4px 0 var(--line);cursor:pointer;transition:transform var(--press) var(--ease-out),box-shadow var(--press) var(--ease-out)}
+.sl-ctrl>button:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--line)}
+.sl-play span{display:inline-block;width:12px;height:14px;border-left:4px solid currentColor;border-right:4px solid currentColor;box-sizing:border-box;vertical-align:middle}
+.sl-play[data-paused] span{width:0;height:0;border-style:solid;border-width:8px 0 8px 13px;border-color:transparent transparent transparent currentColor;margin-left:4px}
+.sl-dots{display:flex;gap:8px}
+.sl-dots button{width:12px;height:12px;padding:0;margin:0 3px;border-radius:6px;border:2px solid var(--line);background:var(--faint);cursor:pointer;transition:transform 300ms var(--ease-out)}
+.sl-dots button[aria-current=true]{background:var(--amber);transform:scaleX(2.2)}
+@media (max-width:700px){
+ .sl-on .sl-stage{height:330px}
+ .sl-on .sl-card{width:240px;margin-left:-120px;top:30px;border-radius:40px}
+ .sl-on .sl-card[data-pos="1"]{transform:translateX(118%) scale(.66)}.sl-on .sl-card[data-pos="-1"]{transform:translateX(-118%) scale(.66)}
+ .sl-deco.d1{left:calc(50% - 150px);top:44px}.sl-deco.d2{left:calc(50% + 128px);top:30px}.sl-deco.d3{left:calc(50% + 132px);top:230px}
+ .sl-titles{flex-basis:100%;min-height:6.4rem}.sl-ctrl{width:100%;justify-content:center}.sl-dots{gap:4px}}
+@media (prefers-reduced-motion:reduce){.sl-on .sl-card,.sl-title.on,.sl-title.out{transition:none}.sl-on .sl-card[data-pos="0"] img,.sl-deco{animation:none}}
