@@ -1,111 +1,171 @@
+/* Brickhaven Tales: "night mystery" look (24/12/2026).
+   A town at night where every lie glows amber. Kept from the original: logo, Luckiest Guy / Baloo 2,
+   thick dark outlines and hard offset shadows, brand amber and orange. */
 @font-face{font-family:"Luckiest Guy";src:url(fonts/LuckiestGuy-Regular.ttf) format("truetype");font-display:swap}
 @font-face{font-family:"Nunito";src:url(fonts/Nunito.ttf) format("truetype");font-weight:200 1000;font-display:swap}
-:root{--ink:#1f1d36;--sky:#8fc6f2;--sky2:#d9efff;--amber:#ffc828;--amber2:#f29e1b;--paper:#fffdf7;--muted:#5d5a78;--plum:#8a3f8f;--radius:14px}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;font-family:"Nunito",system-ui,sans-serif;color:var(--ink);background:var(--paper);line-height:1.55;font-size:17px}
-img{max-width:100%;height:auto}
-a{color:var(--plum)}
-h1,h2,h3{font-family:"Luckiest Guy","Nunito",sans-serif;font-weight:400;letter-spacing:.02em;line-height:1.15;margin:.2em 0 .5em}
-h1{font-size:clamp(2rem,4.5vw,3.3rem)}h2{font-size:clamp(1.6rem,3vw,2.3rem)}h3{font-size:1.25rem}
-.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:10px clamp(16px,4vw,48px);background:rgba(255,253,247,.94);backdrop-filter:blur(6px);border-bottom:3px solid var(--ink)}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-family:"Luckiest Guy",sans-serif;font-size:1.35rem}
-nav{display:flex;gap:4px;flex-wrap:wrap}
-nav a{text-decoration:none;color:var(--ink);font-weight:800;padding:6px 12px;border-radius:999px}
-nav a:hover{background:var(--sky2)}nav a[aria-current=page]{background:var(--amber)}
-main{max-width:1180px;margin:0 auto;padding:0 clamp(16px,4vw,48px)}
-section{padding:clamp(32px,6vw,64px) 0;border-bottom:2px dashed #e6e0cc}
-section:last-child{border-bottom:0}
-.hero{display:grid;grid-template-columns:1.2fr .8fr;gap:clamp(24px,5vw,64px);align-items:center;background:linear-gradient(180deg,var(--sky) 0%,var(--sky2) 100%);margin:0 calc(-1*clamp(16px,4vw,48px));padding:clamp(40px,7vw,90px) clamp(16px,4vw,48px);border-bottom:3px solid var(--ink)}
-.hero h1{color:var(--ink);text-shadow:3px 3px 0 #fff}
-.slogan{font-size:1.25rem;font-weight:800;color:var(--ink)}
-.btn{display:inline-block;background:var(--amber);color:var(--ink);font-weight:900;text-decoration:none;padding:12px 22px;border:3px solid var(--ink);border-radius:var(--radius);box-shadow:4px 4px 0 var(--ink);transition:transform .08s,box-shadow .08s;margin:4px 6px 4px 0}
-.btn:hover{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}
-.btn.ghost{background:#fff}
-.player{justify-self:center;width:min(100%,340px)}
-.player iframe{width:100%;aspect-ratio:9/16;border:3px solid var(--ink);border-radius:var(--radius);box-shadow:6px 6px 0 var(--ink);background:#000}
-.player p{font-weight:800;text-align:center;margin:.8em 0 0}
-.castrow{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
-.castgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:22px}
-.cast{background:#fff;border:3px solid var(--ink);border-radius:var(--radius);padding:16px 14px;text-align:center;box-shadow:4px 4px 0 var(--ink)}
-.cast img{height:220px;width:auto;object-fit:contain;display:block;margin:0 auto 8px}
-.castgrid .cast img{height:280px}
-.cast h3{margin:.2em 0 .1em}.tagline{color:var(--muted);font-weight:700;margin:0 0 .5em;font-size:.95rem}
-.cast p{text-align:left;font-size:.98rem}
-.cast p.bday{font-weight:700;margin:.2em 0 .6em}
-.tag{display:inline-block;background:var(--sky2);border:2px solid var(--ink);border-radius:999px;font-size:.8rem;font-weight:800;padding:2px 10px}
-.more{text-align:right;font-weight:800}
-.series{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.series div{background:var(--amber);border:3px solid var(--ink);border-radius:var(--radius);padding:18px 20px;box-shadow:4px 4px 0 var(--ink)}
-.series div:nth-child(2){background:#f3c6f0}.series div:nth-child(3){background:#bfe7cf}
-.eps{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:22px}
-.ep{display:flex;flex-direction:column;background:#fff;border:3px solid var(--ink);border-radius:var(--radius);overflow:hidden;text-decoration:none;color:var(--ink);box-shadow:4px 4px 0 var(--ink);transition:transform .1s}
-.ep:hover{transform:translateY(-3px)}
-.ep img{width:100%;aspect-ratio:9/16;object-fit:cover;border-bottom:3px solid var(--ink)}
-.ph{aspect-ratio:9/16;background:repeating-linear-gradient(45deg,var(--amber),var(--amber) 18px,var(--amber2) 18px,var(--amber2) 36px)}
-.epb{padding:12px 14px 16px}.epb h3{margin:.25em 0}.epb p{margin:0 0 .6em;font-size:.95rem}
-.num{font-weight:900;color:var(--plum);font-size:.85rem;text-transform:uppercase;letter-spacing:.05em}
-.soon{list-style:none;padding:0}.soon li{padding:10px 0;border-bottom:1px solid #e6e0cc}.date{color:var(--muted)}
-.note{background:#fff;border:3px dashed var(--ink);border-radius:var(--radius);padding:20px;font-weight:700}
-.about{max-width:760px}
-footer{border-top:3px solid var(--ink);background:var(--ink);color:#fff;text-align:center;padding:28px 16px}
-footer a{color:var(--amber);font-weight:800;margin:0 10px}footer p{opacity:.8;font-size:.9rem}
-@media (max-width:900px){.hero{grid-template-columns:1fr}.castrow{grid-template-columns:repeat(3,1fr)}.series{grid-template-columns:1fr}}
-@media (max-width:520px){.castrow{grid-template-columns:repeat(2,1fr)}.top{justify-content:center}}
-@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto}}
-.eps+h2,.eps+h3{margin-top:1.6em}
-@media (max-width:900px){.player{width:min(100%,280px)}}
-/* Vietnamese pages: Luckiest Guy has no Vietnamese tone marks, Baloo 2 does */
 @font-face{font-family:"Baloo 2";src:url(fonts/Baloo2-Variable.ttf) format("truetype");font-weight:400 800;font-display:swap}
-html[lang="vi"] h1,html[lang="vi"] h2,html[lang="vi"] h3{font-family:"Baloo 2","Nunito",sans-serif;font-weight:800;letter-spacing:0;line-height:1.2}
-.lang{border:2px solid var(--ink);border-radius:999px;padding:2px 12px;font-weight:800}
-.ep .orig{font-size:.8rem;opacity:.7;margin:-.4em 0 .4em;font-style:italic}
-.eps.wide{grid-template-columns:repeat(auto-fill,minmax(320px,1fr))}.ep.wide img,.ep.wide .ph{aspect-ratio:16/9}
-@media (max-width:520px){nav{gap:2px;justify-content:center}nav a{padding:5px 7px;font-size:.92rem}.lang{padding:1px 8px}}
 
-/* ---- Polish layer (24/12/2026): same blocky look, finer feel ----
-   One press language for everything you can click: it lifts on hover (pointer devices only)
-   and sinks into its own shadow when pressed. Fast ease-out, no animation on keyboard focus. */
-:root{--ease-out:cubic-bezier(.23,1,.32,1);--ease-in-out:cubic-bezier(.77,0,.175,1);--press:160ms;--focus:3px solid var(--plum)}
-html{-webkit-text-size-adjust:100%;scrollbar-color:var(--ink) var(--paper);text-rendering:optimizeLegibility}
-::selection{background:var(--amber);color:var(--ink)}
-input,textarea{caret-color:var(--plum)}
-a{text-underline-offset:.18em;text-decoration-thickness:.08em}
-h1,h2,h3{text-wrap:balance}
+:root{
+ /* night */
+ --bg:#121029;--bg2:#0c0b1f;--surface:#1f1c42;--surface2:#29265a;--line:#05040f;
+ --text:#f6f0df;--muted:#b8b1d9;--faint:rgba(246,240,223,.14);
+ /* lies */
+ --amber:#ffc828;--amber2:#f29e1b;--orange:#ff7a1a;--glow:rgba(255,200,40,.55);
+ --plum:#d79be0;--teal:#7fd6c2;
+ /* kept names so older rules keep working */
+ --ink:var(--line);--paper:var(--bg);--sky:var(--surface);--sky2:var(--surface2);
+ --radius:14px;--shadow:5px 5px 0 var(--line);--shadow-lift:8px 8px 0 var(--line);
+ --ease-out:cubic-bezier(.23,1,.32,1);--ease-in-out:cubic-bezier(.77,0,.175,1);--press:160ms;--focus:3px solid var(--amber);
+ color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scrollbar-color:var(--surface2) var(--bg2);background:var(--bg2)}
+body{margin:0;font-family:"Nunito",system-ui,sans-serif;color:var(--text);line-height:1.6;font-size:17px;min-height:100vh;
+ background:
+  radial-gradient(1px 1px at 12% 18%,rgba(255,255,255,.7) 50%,transparent 51%),
+  radial-gradient(1px 1px at 68% 9%,rgba(255,255,255,.55) 50%,transparent 51%),
+  radial-gradient(1.5px 1.5px at 84% 31%,rgba(255,255,255,.6) 50%,transparent 51%),
+  radial-gradient(1px 1px at 33% 42%,rgba(255,255,255,.35) 50%,transparent 51%),
+  radial-gradient(1px 1px at 52% 64%,rgba(255,255,255,.3) 50%,transparent 51%),
+  radial-gradient(1.5px 1.5px at 7% 77%,rgba(255,255,255,.35) 50%,transparent 51%),
+  radial-gradient(1px 1px at 93% 86%,rgba(255,255,255,.3) 50%,transparent 51%),
+  linear-gradient(180deg,var(--bg) 0%,var(--bg2) 100%);
+ background-size:640px 640px,640px 640px,640px 640px,640px 640px,640px 640px,640px 640px,640px 640px,100% 100%;
+ background-attachment:fixed}
+::selection{background:var(--amber);color:var(--line)}
+input,textarea{caret-color:var(--amber)}
+img{max-width:100%;height:auto}
+a{color:var(--amber);text-underline-offset:.18em;text-decoration-thickness:.08em}
+h1,h2,h3{font-family:"Luckiest Guy","Nunito",sans-serif;font-weight:400;letter-spacing:.02em;line-height:1.12;margin:.2em 0 .5em;text-wrap:balance;color:var(--text)}
+h1{font-size:clamp(2.2rem,5vw,3.8rem)}h2{font-size:clamp(1.7rem,3.2vw,2.5rem)}h3{font-size:1.25rem}
 p,li{text-wrap:pretty}
-.date,.price,.cartcount,.vnd,.lp{font-variant-numeric:tabular-nums}
 :focus-visible{outline:var(--focus);outline-offset:3px;border-radius:6px}
-.btn:focus-visible,.ep:focus-visible,.pcard:focus-visible,.cattile:focus-visible{border-radius:var(--radius)}
-nav a:focus-visible,.lang:focus-visible,.shopnav a:focus-visible{border-radius:999px}
-nav a,.lang,.shopnav a{transition:background-color 150ms ease,transform var(--press) var(--ease-out)}
-nav a:active,.lang:active,.shopnav a:active{transform:scale(.96)}
+.date,.price,.cartcount,.vnd,.lp{font-variant-numeric:tabular-nums}
 
-/* Hero: the sky runs edge to edge on wide screens too */
-.hero{margin-inline:calc(50% - 50vw);padding-inline:max(clamp(16px,4vw,48px),calc(50vw - 590px + clamp(16px,4vw,48px)))}
+/* header */
+.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:10px clamp(16px,4vw,48px);background:rgba(12,11,31,.82);backdrop-filter:blur(10px);border-bottom:3px solid var(--line);box-shadow:0 1px 0 var(--faint)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text);font-family:"Luckiest Guy",sans-serif;font-size:1.35rem}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav a{text-decoration:none;color:var(--text);font-weight:800;padding:6px 12px;border-radius:999px;transition:background-color 150ms ease,transform var(--press) var(--ease-out)}
+nav a[aria-current=page]{background:var(--amber);color:var(--line)}
+.lang{border:2px solid var(--muted);border-radius:999px;padding:2px 12px;font-weight:800;color:var(--text)}
+nav a:active,.lang:active{transform:scale(.96)}
+nav a:focus-visible,.lang:focus-visible{border-radius:999px}
 
-.slogan{max-width:40ch}
-
-/* Buttons and cards: lift on hover, sink on press */
-.btn,.ep,.pcard,.cattile{transition:transform var(--press) var(--ease-out),box-shadow var(--press) var(--ease-out)}
-.btn:hover,.ep:hover,.pcard:hover{transform:none;box-shadow:4px 4px 0 var(--ink)}
-@media (hover:hover) and (pointer:fine){
- .btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink)}
- .ep:hover,.pcard:hover,.cattile:hover{transform:translate(-3px,-3px);box-shadow:7px 7px 0 var(--ink)}
- nav a:hover,.shopnav a:hover{background:var(--sky2)}
-}
-.btn:active,.ep:active,.pcard:active,.cattile:active{transform:translate(4px,4px);box-shadow:0 0 0 var(--ink);transition-duration:80ms}
-button.btn:disabled,.btn[aria-disabled=true]{opacity:.55;cursor:not-allowed;transform:none;box-shadow:4px 4px 0 var(--ink)}
-
-/* Reading width and rhythm */
-.about p,section>p{max-width:68ch}
-section h2,section h3{margin-top:.9em}
+main{max-width:1180px;margin:0 auto;padding:0 clamp(16px,4vw,48px)}
+section{padding:clamp(40px,7vw,80px) 0;border-bottom:1px solid var(--faint)}
+section:last-child{border-bottom:0}
 section>h1:first-child,section>h2:first-child{margin-top:0}
-.ep img,.cast img,.pcard img{background:var(--sky2)}
+section h2,section h3{margin-top:.9em}
+.about p,section>p{max-width:68ch}
+section>p{color:var(--muted)}
 
-/* One authored moment: the opening settles in once, on page load */
-@media (prefers-reduced-motion:no-preference){
- .hero h1,.hero .slogan,.hero p:has(.btn),.player{transition:opacity 600ms var(--ease-out),transform 600ms var(--ease-out),filter 600ms var(--ease-out)}
- @starting-style{.hero h1,.hero .slogan,.hero p:has(.btn),.player{opacity:0;transform:translateY(14px);filter:blur(4px)}}
- .hero .slogan{transition-delay:80ms}.hero p:has(.btn){transition-delay:140ms}.player{transition-delay:200ms}
+/* hero: night sky, a moon glow, and the latest episode wearing its own tower of lies */
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(28px,5vw,72px);align-items:end;position:relative;overflow:hidden;
+ margin-inline:calc(50% - 50vw);padding:clamp(40px,6vw,88px) max(clamp(16px,4vw,48px),calc(50vw - 590px + clamp(16px,4vw,48px))) clamp(48px,7vw,96px);
+ background:radial-gradient(60% 70% at 85% 0%,rgba(255,200,40,.16),transparent 60%),radial-gradient(50% 60% at 10% 100%,rgba(215,155,224,.12),transparent 70%);
+ border-bottom:3px solid var(--line)}
+.herotext{align-self:center}
+.hero h1{font-size:clamp(2.3rem,4.6vw,3.7rem);line-height:1.04;text-shadow:4px 4px 0 var(--line);margin-bottom:.35em}
+.hero h1 .glow{display:inline-block;color:var(--amber);text-shadow:4px 4px 0 var(--line),0 0 28px var(--glow)}
+.slogan{font-size:clamp(1.1rem,1.8vw,1.35rem);font-weight:800;color:var(--muted);max-width:40ch}
+.player{justify-self:center;width:min(100%,320px);position:relative;padding-top:96px}
+.player iframe{position:relative;width:100%;aspect-ratio:9/16;border:3px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow-lift);background:#000;display:block}
+.player p{font-weight:800;text-align:center;margin:1em 0 0;color:var(--muted)}
+
+/* glowing lie blocks */
+.tower{position:absolute;left:50%;top:0;transform:translateX(-50%);display:flex;flex-direction:column-reverse;align-items:center;gap:3px}
+.tower span{display:block;width:44px;height:30px;border-radius:7px;background:linear-gradient(180deg,#ffe27a,var(--amber) 45%,var(--amber2));
+ border:2px solid rgba(5,4,15,.55);box-shadow:inset 0 2px 0 rgba(255,255,255,.55),0 0 22px var(--glow)}
+.tower span:nth-child(2){transform:translateX(3px) rotate(-2deg)}
+.tower .drop{transform:translateX(-2px) rotate(3deg)}
+
+/* buttons */
+.btn{display:inline-block;background:var(--amber);color:var(--line);font-weight:900;text-decoration:none;padding:13px 24px;border:3px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);margin:4px 8px 4px 0;
+ transition:transform var(--press) var(--ease-out),box-shadow var(--press) var(--ease-out)}
+.btn.ghost{background:var(--surface2);color:var(--text)}
+button.btn{font:inherit;font-weight:900;cursor:pointer}
+button.btn:disabled,.btn[aria-disabled=true]{opacity:.55;cursor:not-allowed;transform:none;box-shadow:var(--shadow)}
+
+/* cards */
+.ep,.pcard,.cattile{transition:transform var(--press) var(--ease-out),box-shadow var(--press) var(--ease-out)}
+@media (hover:hover) and (pointer:fine){
+ .btn:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--line)}
+ .ep:hover,.pcard:hover,.cattile:hover{transform:translate(-3px,-3px);box-shadow:var(--shadow-lift),0 0 0 2px var(--amber)}
+ nav a:hover:not([aria-current]),.shopnav a:hover{background:var(--surface2)}
 }
-@media (prefers-reduced-motion:reduce){.btn:active,.ep:active,.pcard:active,.cattile:active{transform:none}}
+.btn:active,.ep:active,.pcard:active,.cattile:active{transform:translate(5px,5px);box-shadow:0 0 0 var(--line);transition-duration:80ms}
+.btn:focus-visible,.ep:focus-visible,.pcard:focus-visible,.cattile:focus-visible{border-radius:var(--radius)}
+
+/* characters: each one stands in a pool of lamplight */
+.castrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;align-items:end}
+.castrow .cast{background:radial-gradient(60% 22% at 50% 88%,rgba(255,200,40,.28),transparent 70%);border:0;box-shadow:none;padding:8px 6px 4px}
+.castrow .cast img{height:200px}
+.castrow .cast h3{font-size:1.15rem}
+.castgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:24px}
+.cast{background:var(--surface);border:3px solid var(--line);border-radius:var(--radius);padding:18px 16px;text-align:center;box-shadow:var(--shadow)}
+.castgrid .cast{background:radial-gradient(70% 38% at 50% 32%,rgba(255,200,40,.2),transparent 70%),var(--surface)}
+.cast img{height:220px;width:auto;object-fit:contain;display:block;margin:0 auto 8px;filter:drop-shadow(0 10px 14px rgba(0,0,0,.45))}
+.castgrid .cast img{height:280px}
+.cast h3{margin:.2em 0 .1em}.tagline{color:var(--amber);font-weight:800;margin:0 0 .6em;font-size:.95rem}
+.cast p{text-align:left;font-size:.98rem;color:var(--text)}
+.cast p.bday{font-weight:700;margin:.2em 0 .6em;color:var(--muted)}
+.tag{display:inline-block;background:transparent;color:var(--muted);border:2px solid var(--faint);border-radius:999px;font-size:.78rem;font-weight:800;padding:2px 10px;letter-spacing:.02em}
+.more{text-align:right;font-weight:800}
+
+/* three kinds of story */
+.series{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.series div{border:3px solid var(--line);border-radius:var(--radius);padding:20px 22px;box-shadow:var(--shadow);color:var(--line)}
+.series div h3{color:var(--line)}
+.series div:nth-child(1){background:var(--amber)}.series div:nth-child(2){background:var(--plum)}.series div:nth-child(3){background:var(--teal)}
+.series div p{margin:0;font-weight:700}
+
+/* episodes */
+.eps{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:24px}
+.ep{display:flex;flex-direction:column;background:var(--surface);border:3px solid var(--line);border-radius:var(--radius);overflow:hidden;text-decoration:none;color:var(--text);box-shadow:var(--shadow)}
+.ep img{width:100%;aspect-ratio:9/16;object-fit:cover;border-bottom:3px solid var(--line);background:var(--surface2);display:block}
+.ph{aspect-ratio:9/16;background:repeating-linear-gradient(45deg,var(--surface2),var(--surface2) 18px,var(--surface) 18px,var(--surface) 36px)}
+.epb{padding:14px 16px 18px;display:flex;flex-direction:column;gap:2px;flex:1}.epb h3{margin:.15em 0 .2em}.epb p{margin:0 0 .7em;font-size:.95rem;color:var(--muted)}
+.epb .tag{margin-top:auto;align-self:flex-start}
+.num{font-weight:900;color:var(--amber);font-size:.82rem;text-transform:uppercase;letter-spacing:.06em}
+.ep .orig{font-size:.8rem;color:var(--muted);margin:-.3em 0 .4em;font-style:italic}
+.eps.wide{grid-template-columns:repeat(auto-fill,minmax(320px,1fr))}.ep.wide img,.ep.wide .ph{aspect-ratio:16/9}
+.eps+h2,.eps+h3{margin-top:1.6em}
+.soon{list-style:none;padding:0;margin:0;border-top:1px solid var(--faint)}
+.soon li{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;padding:14px 0;border-bottom:1px solid var(--faint)}
+.soon li::before{content:"";width:12px;height:12px;border-radius:3px;background:var(--amber);box-shadow:0 0 12px var(--glow);align-self:center}
+.soon b{font-size:1.05rem}.date{color:var(--muted)}
+
+.note{background:var(--surface);border:2px dashed var(--muted);border-radius:var(--radius);padding:20px 22px;font-weight:700}
+.about{max-width:760px}
+.about p{font-size:1.08rem}
+
+footer{border-top:3px solid var(--line);background:var(--bg2);color:var(--text);text-align:center;padding:36px 16px}
+footer a{color:var(--amber);font-weight:800;margin:0 10px}footer p{color:var(--muted);font-size:.9rem}
+
+/* one authored moment: the newest lie drops onto the tower once, then the opening settles */
+@media (prefers-reduced-motion:no-preference){
+ .tower .drop{animation:drop 900ms cubic-bezier(.55,0,1,.45) 350ms both,land 420ms var(--ease-out) 1250ms forwards}
+ @keyframes drop{from{transform:translate(-2px,-80px) rotate(-14deg);opacity:0}40%{opacity:1}to{transform:translateX(-2px) rotate(3deg);opacity:1}}
+ @keyframes land{0%{transform:translateX(-2px) rotate(3deg) scale(1.18,.8)}60%{transform:translateX(-2px) rotate(3deg) scale(.96,1.05)}100%{transform:translateX(-2px) rotate(3deg) scale(1)}}
+ .herotext h1,.herotext .slogan,.herotext p:has(.btn){transition:opacity 700ms var(--ease-out),transform 700ms var(--ease-out),filter 700ms var(--ease-out)}
+ @starting-style{.herotext h1,.herotext .slogan,.herotext p:has(.btn){opacity:0;transform:translateY(16px);filter:blur(6px)}}
+ .herotext .slogan{transition-delay:90ms}.herotext p:has(.btn){transition-delay:160ms}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto}.btn:active,.ep:active,.pcard:active,.cattile:active{transform:none}}
+
+@media (max-width:900px){
+ .hero{grid-template-columns:1fr;align-items:start}.player{width:min(100%,280px)}
+ .series{grid-template-columns:1fr}
+}
+@media (max-width:520px){
+ .top{justify-content:center}
+ nav{gap:2px;justify-content:center}nav a{padding:5px 7px;font-size:.92rem}.lang{padding:1px 8px}
+ .castrow{grid-template-columns:repeat(2,1fr)}.castrow .cast img{height:170px}
+ .eps{grid-template-columns:repeat(2,1fr);gap:14px}.epb{padding:10px 10px 12px}.epb p{display:none}.epb h3{font-size:1.02rem}
+ .eps.wide{grid-template-columns:1fr}.eps.wide .epb p{display:block}
+}
+
+/* Vietnamese pages: Luckiest Guy has no Vietnamese tone marks, Baloo 2 does */
+html[lang="vi"] h1,html[lang="vi"] h2,html[lang="vi"] h3{font-family:"Baloo 2","Nunito",sans-serif;font-weight:800;letter-spacing:0;line-height:1.18}
+html[lang="vi"] .hero h1{line-height:1.12}

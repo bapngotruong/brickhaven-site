@@ -112,9 +112,12 @@ def build(lang):
         return (f'<div class="cast"><img src="{P}assets/img/cast/{c["id"]}.png" alt="{E(c["name"])}" loading="lazy"><h3>{E(c["name"])}</h3>'
                 f'<p class="tagline">{E(c["tag"])}</p>{bio}{"<span class=tag>"+E(c["series"])+"</span>" if full else ""}</div>')
     latest=ep(OUTS[-1]) if OUTS else None
-    player=('<div class="player"><iframe src="https://www.youtube-nocookie.com/embed/'+E(latest["youtube"])+'" title="'+E(latest["title"])+'" allow="encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe><p>'
+    player=('<div class="player"><div class="tower" aria-hidden="true"><span></span><span></span><span class="drop"></span></div><iframe src="https://www.youtube-nocookie.com/embed/'+E(latest["youtube"])+'" title="'+E(latest["title"])+'" allow="encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe><p>'
             +E(U['latest'].format(n=latest['n'],title=latest['title']))+'</p></div>') if latest else ''
-    hero=f'''<section class="hero"><div><h1>{E(rule)}</h1><p class="slogan">{E(slogan)}</p>
+    def rule_html(r):   # the last sentence ("Forever." / "Mãi mãi.") glows like a lie block
+        i=r.rstrip('.').rfind('. ')
+        return E(r) if i<0 else E(r[:i+1])+' <span class="glow">'+E(r[i+2:])+'</span>'
+    hero=f'''<section class="hero"><div class="herotext"><h1>{rule_html(rule)}</h1><p class="slogan">{E(slogan)}</p>
 <p><a class="btn" href="{E(S["links"]["youtube"])}" rel="noopener">{U["watch"]}</a> <a class="btn ghost" href="episodes.html">{U["all_eps"]}</a></p></div>
 {player}</section>'''
     blurb=lambda s: VI['series'].get(s['name'],s['blurb']) if vi else s['blurb']
