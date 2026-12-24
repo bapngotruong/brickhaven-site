@@ -1,5 +1,5 @@
 {
-  "_readme": "Shop catalogue. Prices in USD; null = 'Price coming soon' (print prices come from the sheet 'Brickhaven - Ban hang & Kho' once real print quotes are in). Store links live in site.json (site.shop, site.game.itch); a product's or variant's own buy link goes in 'links' and wins over the store link. 'available_from' (YYYY-MM-DD, 07:00 GMT+7) hides a product or variant until that date. Vietnamese text: data/vi.json > shop.",
+  "_readme": "Shop catalogue. Prices in USD; null = 'Price coming soon' (print prices come from the sheet 'Brickhaven - Ban hang & Kho' once real print quotes are in). Store links live in site.json (site.shop, site.game.itch); a product's or variant's own buy link goes in 'links' and wins over the store link. 'available_from' (YYYY-MM-DD, 07:00 GMT+7) hides a product or variant until that date. Vietnamese text: data/vi.json > shop. VietQR (Vietnam): digital products carry 'sku', 'price_vnd' and 'files' (paths in the private Supabase bucket 'digital'); print prices in VND come from the sheet, column 'Giá bán'. tools/gen_catalog_sql.py turns this file into supabase/seed.sql.",
   "currency": "USD",
   "categories": [
     {
@@ -54,7 +54,12 @@
         "PNG files. For personal use; please don't resell or share the files."
       ],
       "delivery": "Ko-fi emails you a download link right after payment. It also stays in your Ko-fi purchases.",
-      "links": {}
+      "links": {},
+      "sku": "DIG-WALL",
+      "price_vnd": 39000,
+      "files": [
+        "DIG-WALL/brickhaven_wallpapers.zip"
+      ]
     },
     {
       "slug": "digital-stickers",
@@ -70,7 +75,12 @@
         "For personal use. Please don't resell or share the files."
       ],
       "delivery": "Ko-fi emails you a download link right after payment. It also stays in your Ko-fi purchases.",
-      "links": {}
+      "links": {},
+      "sku": "DIG-STK",
+      "price_vnd": 39000,
+      "files": [
+        "DIG-STK/brickhaven_digital_stickers.zip"
+      ]
     },
     {
       "slug": "character-cards",
@@ -87,7 +97,12 @@
         "For personal use. Please don't resell or share the files."
       ],
       "delivery": "Ko-fi emails you a download link right after payment. It also stays in your Ko-fi purchases.",
-      "links": {}
+      "links": {},
+      "sku": "DIG-CARDS",
+      "price_vnd": 69000,
+      "files": [
+        "DIG-CARDS/brickhaven_character_cards.zip"
+      ]
     },
     {
       "slug": "digital-bundle",
@@ -106,7 +121,14 @@
         "For personal use. Please don't resell or share the files."
       ],
       "delivery": "Ko-fi emails you a download link right after payment. It also stays in your Ko-fi purchases.",
-      "links": {}
+      "links": {},
+      "sku": "DIG-BUNDLE",
+      "price_vnd": 129000,
+      "files": [
+        "DIG-WALL/brickhaven_wallpapers.zip",
+        "DIG-STK/brickhaven_digital_stickers.zip",
+        "DIG-CARDS/brickhaven_character_cards.zip"
+      ]
     },
     {
       "slug": "free-wallpaper",
