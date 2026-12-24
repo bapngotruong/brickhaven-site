@@ -16,7 +16,10 @@ def public_at(e): return datetime.fromisoformat(e['date']+'T07:00').replace(tzin
 OUTS=[e for e in D['episodes'] if e['youtube'] and public_at(e)<=now]
 SOON=[e for e in D['episodes'] if e not in OUTS]   # not yet public, or past its date but still waiting for its YouTube ID
 SP_OUT=[e for e in D.get('specials',[]) if e['youtube'] and public_at(e)<=now]   # long videos, same rule
-CAST=[c for c in D['cast'] if 'from' not in c or public_at({'date':c['from']})<=now]   # a new character shows from 07:00 on their debut day, so the site never spoils them early
+def _cast_now(c):   # before 07:00 on their debut day a new character shows as a black silhouette with a question mark: no name, face or bio
+    if 'from' not in c or public_at({'date':c['from']})<=now: return c
+    return dict(id=c['id'],img='mystery',name='???',tag='',bio='',series=c['series'],mystery=c['from'])
+CAST=[_cast_now(c) for c in D['cast']]
 SP_SOON=[e for e in D.get('specials',[]) if e not in SP_OUT]
 E=html.escape; S=D['site']
 def thumb(n):
@@ -98,6 +101,10 @@ def build(lang):
     def soon_row(e):   # title + date only: no logline before release
         e=ep(e); return f'<li><span class="num">{U["episode"].format(n=e["n"])}</span> <b>{E(e["title"])}</b> <span class="date">{fmt(e["date"])}, {U["time"]}</span></li>'
     def cast_card(c,full=False):
+        if c.get('mystery'):
+            d=fmt(c['mystery']); tg=f'Ra mắt {d}' if vi else f'Arrives {d}'
+            return (f'<div class="cast"><img src="{P}assets/img/cast/mystery.png" alt="???" loading="lazy"><h3>???</h3>'
+                    f'<p class="tagline">{E(tg)}</p>{"<p>"+E("Một nhân vật mới sắp tới Brickhaven." if vi else "Someone new is coming to Brickhaven.")+"</p>" if full else ""}</div>')
         c=cast(c); bio=f'<p>{E(c["bio"])}</p>' if full else ''
         if full and c.get('birthday'):   # day and month only: birth years would spoil the 1966 flashback
             b=datetime.fromisoformat('2024-'+c['birthday']); bd=b.strftime('%d/%m') if vi else b.strftime('%-d %B')
