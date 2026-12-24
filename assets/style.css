@@ -266,3 +266,35 @@ footer{background:#fff6dc}
  .cz-deco.d3{--r:-8deg;animation-duration:3.9s;animation-delay:-1.7s}
 }
 @keyframes bob{0%,100%{transform:translateY(0) rotate(var(--r,0deg))}50%{transform:translateY(-14px) rotate(calc(var(--r,0deg) + 14deg))}}
+/* ---------- Characters carousel, vinyl-toy style: autoplay button, big two-style name, side cards peeking from the edges ---------- */
+.cz-on .cz-stage{container-type:inline-size;height:500px}
+.cz-card{transition-duration:600ms,420ms}
+.cz-card[data-pos="1"]{transform:translateX(calc(50cqw - 40px)) scale(.72);opacity:1}
+.cz-card[data-pos="-1"]{transform:translateX(calc(-50cqw + 40px)) scale(.72);opacity:1}
+.cz-card[data-pos="2"]{transform:translateX(calc(50cqw + 200px)) scale(.6)}
+.cz-card[data-pos="-2"]{transform:translateX(calc(-50cqw - 200px)) scale(.6)}
+.cz-title{position:absolute;left:24px;bottom:8px;z-index:5;margin:0;max-width:calc(50% - 200px);pointer-events:none}
+.cz-t{display:block;line-height:.95;color:var(--text)}
+.cz-t b{font:400 clamp(2.4rem,5vw,4rem)/.95 "Luckiest Guy","Baloo 2",sans-serif;letter-spacing:.01em;text-shadow:3px 3px 0 var(--amber)}
+.cz-t i{font:italic 400 clamp(1.3rem,2.4vw,2rem)/1.1 Georgia,"Times New Roman",serif;color:var(--muted);display:inline}
+html[lang=vi] .cz-t b{font-family:"Baloo 2",sans-serif;font-weight:800}
+.cz-play{width:52px;height:52px;border-radius:50%;border:3px solid var(--line);background:var(--surface2);box-shadow:var(--shadow);cursor:pointer;display:grid;place-items:center;transition:transform var(--press) var(--ease-out),box-shadow var(--press) var(--ease-out)}
+.cz-play span{width:14px;height:16px;border-left:5px solid var(--text);border-right:5px solid var(--text)}
+.cz-play.paused span{width:0;height:0;border:0;border-left:15px solid var(--text);border-top:9px solid transparent;border-bottom:9px solid transparent;margin-left:4px}
+.cz-play:active{transform:translate(3px,3px);box-shadow:2px 2px 0 var(--line)}
+@media (hover:hover) and (pointer:fine){.cz-play:hover{transform:translate(-2px,-2px);box-shadow:var(--shadow-lift)}}
+.cz-on .cz-name{font-size:clamp(1.8rem,3.4vw,2.4rem)}
+@media (max-width:900px){.cz-title{max-width:none;left:0;right:0;text-align:center;bottom:0}.cz-t b{font-size:2.4rem}.cz-t i{font-size:1.2rem;display:block}}
+@media (max-width:700px){
+ .cz-on .cz-stage{height:420px}
+ .cz-card[data-pos="1"]{transform:translateX(calc(50cqw - 20px)) scale(.62)}
+ .cz-card[data-pos="-1"]{transform:translateX(calc(-50cqw + 20px)) scale(.62)}
+ .cz-ctrl{gap:10px}.cz-ctrl>button{width:46px;height:46px}.cz-dots{gap:4px}
+}
+/* full-bleed stage so the side cards are cut by the screen edge, not mid-page */
+html{overflow-x:clip}
+.cz-on .cz-stage{width:100vw;margin-left:calc(50% - 50vw);margin-right:0}
+.cz-title{left:max(24px,calc(50vw - 560px));max-width:calc(50vw - 230px)}
+.cz-t i{display:block;margin-top:.15em}
+@media (max-width:900px){.cz-title{left:0;max-width:none}}
+@media (max-width:700px){.cz-on .cz-stage{height:390px}}

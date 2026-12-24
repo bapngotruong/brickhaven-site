@@ -145,7 +145,7 @@ def build(lang):
                 b=datetime.fromisoformat('2024-'+c['birthday']); body+=f'<p class="bday">{U["birthday"]}: {b.strftime("%d/%m") if vi else b.strftime("%-d %B")}</p>'
             body+=f'<span class="tag">{E(c["series"])}</span>'
         src=f'{P}assets/img/cast/{img}.png'; slug='c-'+(c['id'] if not c.get('mystery') else 'new')
-        card=f'<button type="button" class="cz-card" data-i="{i}" style="--c:{col}" aria-label="{E(name)}" tabindex="-1"><img src="{src}" alt="" draggable="false"{"" if i<2 else " loading=lazy"}></button>'
+        card=f'<button type="button" class="cz-card" data-i="{i}" data-name="{E(name)}" data-it="{E(tag)}" style="--c:{col}" aria-label="{E(name)}" tabindex="-1"><img src="{src}" alt="" draggable="false"{"" if i<2 else " loading=lazy"}></button>'
         info=(f'<article class="cz-info" data-i="{i}" id="{slug}" style="--c:{col}"><img class="cz-mini" src="{src}" alt="{E(alt)}" loading="lazy">'
               f'<p class="cz-count">{i+1:02d} / {len(CAST):02d}</p><h2 class="cz-name">{E(name)}</h2><p class="tagline">{E(tag)}</p>{body}</article>')
         fy=min(100,max(0,round((CAST_HEAD.get(img,10)+11)*1.2-8)))
@@ -155,8 +155,8 @@ def build(lang):
     prev,nxt=('Nhân vật trước','Nhân vật sau') if vi else ('Previous character','Next character')
     chars=f'''<section class="chars"><h1>{U["chars_title"]}</h1><p>{E(U["chars_intro"])}</p>
 <div class="cz" aria-roledescription="carousel" aria-label="{E(U["chars_title"])}">
-<div class="cz-stage" aria-hidden="true"><span class="cz-deco d1"></span><span class="cz-deco d2"></span><span class="cz-deco d3"></span>{''.join(x[0] for x in P3)}</div>
-<div class="cz-ctrl"><button type="button" class="cz-prev" aria-label="{prev}">←</button><div class="cz-dots">{''.join(f'<button type="button" data-i="{i}" aria-label="{i+1}"></button>' for i in range(len(CAST)))}</div><button type="button" class="cz-next" aria-label="{nxt}">→</button></div>
+<div class="cz-stage" aria-hidden="true"><p class="cz-title"></p><span class="cz-deco d1"></span><span class="cz-deco d2"></span><span class="cz-deco d3"></span>{''.join(x[0] for x in P3)}</div>
+<div class="cz-ctrl"><button type="button" class="cz-prev" aria-label="{prev}">←</button><div class="cz-dots">{''.join(f'<button type="button" data-i="{i}" aria-label="{i+1}"></button>' for i in range(len(CAST)))}</div><button type="button" class="cz-next" aria-label="{nxt}">→</button><button type="button" class="cz-play" aria-label="{"Tạm dừng tự chuyển" if vi else "Pause autoplay"}" data-pause="{"Tạm dừng tự chuyển" if vi else "Pause autoplay"}" data-play="{"Tiếp tục tự chuyển" if vi else "Resume autoplay"}"><span aria-hidden="true"></span></button></div>
 <div class="cz-body"><div class="cz-infos" aria-live="polite">{''.join(x[1] for x in P3)}</div>
 <aside class="cz-list"><h2>{"Cả thị trấn" if vi else "The whole town"}</h2><ul>{''.join(x[2] for x in P3)}</ul></aside></div></div>
 <script src="{P}assets/chars.js?v={VER["chars.js"]}" defer></script></section>'''
