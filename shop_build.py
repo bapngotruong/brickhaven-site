@@ -7,7 +7,7 @@ The website is only a shop window. It never takes payment and never collects cus
 Store links: site.json (site.game.itch, site.shop.*). Per-product links: data/shop.json ("links").
 While site.shop_enabled is false the pages are still built (reachable by direct link) with noindex,
 and Shop stays out of the menu (build.py)."""
-import json, os, html
+import json, os, html, re
 from datetime import datetime
 
 E = html.escape
@@ -184,7 +184,8 @@ def pages(root, S, VI, vi, now, VN):
     head = f'<link rel="stylesheet" href="{P}assets/shop.css"><script src="{P}assets/shop.js" defer></script>'
     head_auth = head + (f'<script src="{P}assets/vendor/supabase.js" defer></script><script src="{P}assets/pay.js" defer></script>' if pay_on else '')   # library first: deferred scripts run in order
     if pay_on: head += f'<script src="{P}assets/pay.js" defer></script>'
-    legal = (f'<p class="shoplegal"><a href="account.html">{E(U["pay"]["account"])}</a> · <a href="terms.html">{E(U["pay"]["terms"])}</a> · <a href="privacy.html">{E(U["pay"]["privacy"])}</a></p>' if pay_on else '')
+    legal = ('<p class="shoplegal">' + (f'<a href="account.html">{E(U["pay"]["account"])}</a> · ' if pay_on else '') +
+             f'<a href="terms.html">{E(U["pay"]["terms"])}</a> · <a href="privacy.html">{E(U["pay"]["privacy"])}</a></p>' if PAY else '')
 
     def subnav(cur):
         items = [('shop.html', U['shop'])] + [(f'shop-{c["id"]}.html', c['name']) for c in cats]
@@ -262,13 +263,15 @@ def pages(root, S, VI, vi, now, VN):
         out.append((fn, title, body, head_auth if key == 'checkout' else head))
     # ---------------------------------------------------------------- accounts, owner page, legal pages
     PU = U['pay']
-    if not pay_on: return out   # account, owner and legal pages exist only once payments are set up
+    if PAY:   # privacy and terms are always online (Google sign-in links to them); account and owner pages need payments set up
+        for fn, key in [('privacy.html', 'privacy'), ('terms.html', 'terms')]:
+            doc = legal_doc(key, vi, PAY)
+            if not pay_on: doc = (doc[0], re.sub(r'<a href="account\.html">([^<]*)</a>', r'\1', doc[1]))   # no account page yet
+            out.append((fn, doc[0], subnav('') + f'<section class="legal"><h1>{E(doc[0])}</h1>{doc[1]}</section>' + legal + data_tag, head))
+    if not pay_on: return out
     for fn, key, title, extra in [('account.html', 'account', PU['account'], ''), ('admin.html', 'admin', PU['admin'], '<meta name="robots" content="noindex">')]:
         body = subnav('') + f'<section class="flow" data-page="{key}"><h1>{E(title)}</h1><div data-view><noscript><p>JavaScript is needed here.</p></noscript></div></section>' + legal + data_tag
         out.append((fn, title, body, extra + head_auth))
-    for fn, key in [('privacy.html', 'privacy'), ('terms.html', 'terms')]:
-        doc = legal_doc(key, vi, PAY)
-        out.append((fn, doc[0], subnav('') + f'<section class="legal"><h1>{E(doc[0])}</h1>{doc[1]}</section>' + legal + data_tag, head))
     return out
 
 
