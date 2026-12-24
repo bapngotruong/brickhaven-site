@@ -14,9 +14,9 @@ now=datetime.now(VN)
 if '--now' in sys.argv: now=datetime.fromisoformat(sys.argv[sys.argv.index('--now')+1]).replace(tzinfo=VN)
 def public_at(e): return datetime.fromisoformat(e['date']+'T07:00').replace(tzinfo=VN)
 OUTS=[e for e in D['episodes'] if e['youtube'] and public_at(e)<=now]
-SOON=[e for e in D['episodes'] if e not in OUTS and public_at(e)>now]
+SOON=[e for e in D['episodes'] if e not in OUTS]   # not yet public, or past its date but still waiting for its YouTube ID
 SP_OUT=[e for e in D.get('specials',[]) if e['youtube'] and public_at(e)<=now]   # long videos, same rule
-SP_SOON=[e for e in D.get('specials',[]) if e not in SP_OUT and public_at(e)>now]
+SP_SOON=[e for e in D.get('specials',[]) if e not in SP_OUT]
 E=html.escape; S=D['site']
 def thumb(n):
     p=f'assets/img/eps/ep{n:02d}.jpg'; return p if os.path.exists(os.path.join(ROOT,p)) else None
@@ -39,10 +39,10 @@ def build(lang):
         x=datetime.fromisoformat(d); return x.strftime('%d/%m/%Y') if vi else x.strftime('%-d %b %Y')
     def ep(e):   # localised copy of an episode (title, original title, logline)
         if not vi: return dict(e,orig=None)
-        t=VI['episodes'].get(str(e['n']),{}); return dict(e,title=t.get('title',e['title']),orig=e['title'],logline=t.get('logline',e['logline']))
+        t=VI['episodes'].get(str(e['n']),{}); return dict(e,title=t.get('title',e['title']),orig=e['title'],logline=t.get('logline',e.get('logline','')) if e.get('logline') else '')
     def sp(e):   # localised copy of a long video
         if not vi: return dict(e,orig=None)
-        t=VI.get('specials',{}).get(e['id'],{}); return dict(e,title=t.get('title',e['title']),orig=e['title'],logline=t.get('logline',e['logline']))
+        t=VI.get('specials',{}).get(e['id'],{}); return dict(e,title=t.get('title',e['title']),orig=e['title'],logline=t.get('logline',e.get('logline','')) if e.get('logline') else '')
     def cast(c): return dict(c,**VI['cast'].get(c['id'],{})) if vi else c
     def page(fn,title,body):
         nav=''.join(f'<a href="{h}"{" aria-current=\"page\"" if h==fn else ""}>{U["nav"][h]}</a>' for h in PAGES)
@@ -59,16 +59,17 @@ def build(lang):
 <main>{body}</main>
 <footer><div class="soc">{soc}</div><p>{E(U["footer"])} © {now.year} Brickhaven Tales.</p></footer>
 </body></html>'''
+    def lp(e): return f'<p>{E(e["logline"])}</p>' if e.get('logline') else ''
     def ep_card(e):
         e=ep(e); t=thumb(e['n']); img=f'<img src="{P}{t}" alt="" loading="lazy" width="240" height="427">' if t else '<div class="ph"></div>'
         orig=f'<p class="orig">{E(e["orig"])}</p>' if e['orig'] else ''
         return (f'<a class="ep" href="https://www.youtube.com/shorts/{E(e["youtube"])}" rel="noopener">{img}<div class="epb"><span class="num">{U["episode"].format(n=e["n"])}</span>'
-                f'<h3>{E(e["title"])}</h3>{orig}<p>{E(e["logline"])}</p><span class="tag">{E(e["series"])}</span></div></a>')
+                f'<h3>{E(e["title"])}</h3>{orig}{lp(e)}<span class="tag">{E(e["series"])}</span></div></a>')
     def sp_card(e):
         e=sp(e); t=f'assets/img/specials/{e["id"]}.jpg'; img=f'<img src="{P}{t}" alt="" loading="lazy" width="320" height="180">' if os.path.exists(os.path.join(ROOT,t)) else '<div class="ph"></div>'
         orig=f'<p class="orig">{E(e["orig"])}</p>' if e['orig'] else ''
         return (f'<a class="ep wide" href="https://www.youtube.com/watch?v={E(e["youtube"])}" rel="noopener">{img}<div class="epb"><span class="num">{U["long_label"].format(len=e["length"])}</span>'
-                f'<h3>{E(e["title"])}</h3>{orig}<p>{E(e["logline"])}</p></div></a>')
+                f'<h3>{E(e["title"])}</h3>{orig}{lp(e)}</div></a>')
     def sp_soon_row(e):
         e=sp(e); return f'<li><span class="num">{U["long_label"].format(len=e["length"])}</span> <b>{E(e["title"])}</b> <span class="date">{fmt(e["date"])}, {U["time"]}</span></li>'
     def soon_row(e):   # title + date only: no logline before release

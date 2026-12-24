@@ -4,19 +4,22 @@ Static website for the animated series **Brickhaven Tales** (a blocky town where
 
 - `data/site.json` – everything the site shows: links, series, characters, episodes (title, date, YouTube ID, one-line logline).
 - Character `birthday` is `MM-DD` from the series bible (`bible/birthdays.md`). Only day and month are shown: birth years would spoil the 1966 flashback.
-- `specials` lists long videos (16:9, linked with `watch?v=`), thumbnails in `assets/img/specials/<id>.jpg`. Same rule as episodes: before 07:00 on its date only title and date are shown; a long video with no `youtube` ID yet is hidden after its date until the ID is added.
+- `specials` lists long videos (16:9, linked with `watch?v=`), thumbnails in `assets/img/specials/<id>.jpg`. Same rule as episodes: before 07:00 on its date only title and date are shown; a long video with no `youtube` ID yet stays under "Coming soon" until the ID is added.
 - `assets/` – stylesheet, fonts (Apache 2.0 and SIL OFL, see assets/fonts/FONTS_LICENSE.md), logo, character portraits (rendered in Blender), episode thumbnails.
 - `build.py` – builds the HTML into `site/`. No dependencies beyond Python 3.
-- `.github/workflows/pages.yml` – builds and deploys to GitHub Pages on every push and every day at 07:05 (GMT+7).
+- `.github/workflows/pages.yml` – builds and deploys to GitHub Pages on every push and every day at 07:05 (GMT+7), with a backup run at 08:35.
 
 ## No spoilers
 An episode appears with its thumbnail, logline and link only once it is public (07:00 GMT+7 on its date, and only if it has a YouTube ID).
-Before that, only its number, title and date are listed under "Coming soon".
+Before that, only its number, title and date are listed under "Coming soon". An episode past its date that still has no YouTube ID stays under "Coming soon" instead of disappearing.
+
+The repository is public, so anyone can read `data/site.json` and `data/vi.json` on GitHub even while the site hides an entry.
+Leave `logline` empty (and the Vietnamese logline out) until the episode or long video is public; a card with an empty logline shows title and thumbnail only.
 
 ## Add an episode
-1. Add an entry to `episodes` in `data/site.json` (leave `youtube` empty until the video is uploaded).
+1. Add an entry to `episodes` in `data/site.json` (leave `youtube` and `logline` empty until the video is public).
 2. Put its vertical thumbnail at `assets/img/eps/epNN.jpg` (480×853).
-3. Add its Vietnamese title and logline under `episodes` in `data/vi.json` (missing ones fall back to English).
+3. Add its Vietnamese title under `episodes` in `data/vi.json`, and its logline once it is public (missing ones fall back to English).
 4. Push. The daily build makes it appear when it goes public.
 
 ## Languages
