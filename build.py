@@ -20,7 +20,7 @@ SP_SOON=[e for e in D.get('specials',[]) if e not in SP_OUT]
 E=html.escape; S=D['site']
 def thumb(n):
     p=f'assets/img/eps/ep{n:02d}.jpg'; return p if os.path.exists(os.path.join(ROOT,p)) else None
-SHOP_ON=bool(S.get('shop_enabled',False))   # shop paused until 500 subscribers: shop.html then only redirects home
+SHOP_ON=bool(S.get('shop_enabled',False))   # true: Shop in the menu; false: Shop left out and shop.html only redirects home
 PAGES=['index.html','episodes.html','characters.html','game.html','shop.html','about.html']
 NAV=[p for p in PAGES if SHOP_ON or p!='shop.html']
 SOCIAL=[('youtube','YouTube'),('tiktok','TikTok'),('instagram','Instagram'),('threads','Threads')]

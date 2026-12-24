@@ -10,7 +10,7 @@
    "instagram": "https://www.instagram.com/brickhaventales",
    "threads": "https://www.threads.net/@brickhaventales"
   },
-  "shop_enabled": false,
+  "shop_enabled": true,
   "shop": {
    "kofi": "",
    "gumroad": "",
