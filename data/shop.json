@@ -1,0 +1,486 @@
+{
+  "_readme": "Shop catalogue. Prices in USD; null = 'Price coming soon' (print prices come from the sheet 'Brickhaven - Ban hang & Kho' once real print quotes are in). Store links live in site.json (site.shop, site.game.itch); a product's or variant's own buy link goes in 'links' and wins over the store link. 'available_from' (YYYY-MM-DD, 07:00 GMT+7) hides a product or variant until that date. Vietnamese text: data/vi.json > shop.",
+  "currency": "USD",
+  "categories": [
+    {
+      "id": "game",
+      "name": "Game",
+      "blurb": "Brickhaven: Lie or Not?, a quick truth-or-lie game for your phone and computer."
+    },
+    {
+      "id": "digital",
+      "name": "Digital downloads",
+      "blurb": "Wallpapers, stickers and character cards. Files arrive by email from Ko-fi right after you pay."
+    },
+    {
+      "id": "print",
+      "name": "Printed goods",
+      "blurb": "Stickers, acrylic keychains and standees, postcards, mugs, notebooks and posters, printed in small batches and sold on Shopee and TikTok Shop."
+    },
+    {
+      "id": "support",
+      "name": "Support the channel",
+      "blurb": "Buy the town a coffee, or join as a member for early episodes and behind-the-scenes posts."
+    }
+  ],
+  "products": [
+    {
+      "slug": "lie-or-not",
+      "category": "game",
+      "platform": "itch",
+      "name": "Brickhaven: Lie or Not?",
+      "summary": "The full game: 30 levels of truth or lie in the town where every lie becomes a block.",
+      "price": 3.99,
+      "image": "assets/shop/lie-or-not/main.jpg",
+      "details": [
+        "30 levels. A townsperson says one thing; you decide whether it is true or a lie.",
+        "Lie? A glowing block drops onto their head with the words carved on it. Every answer shows the rule behind it.",
+        "Plays in the browser on phone and computer. Sold and delivered by itch.io."
+      ],
+      "delivery": "itch.io gives you the game page and a download key right after payment.",
+      "links": {}
+    },
+    {
+      "slug": "phone-wallpapers",
+      "category": "digital",
+      "platform": "kofi",
+      "name": "Wallpaper Pack",
+      "summary": "Ten wallpapers: six for your phone, one per character, and four 4K ones for your computer.",
+      "price": 3,
+      "image": "assets/shop/phone-wallpapers/main.jpg",
+      "details": [
+        "6 phone wallpapers, 1440 x 3120 px: Milo, Juno, Rex, Viv, Mayor Plumb, Old Gus.",
+        "4 desktop wallpapers, 3840 x 2160 px: the cast, Milo, Juno, Rex.",
+        "PNG files. For personal use; please don't resell or share the files."
+      ],
+      "delivery": "Ko-fi emails you a download link right after payment. It also stays in your Ko-fi purchases.",
+      "links": {}
+    },
+    {
+      "slug": "digital-stickers",
+      "category": "digital",
+      "platform": "kofi",
+      "name": "Digital Sticker Pack",
+      "summary": "Twelve transparent PNG stickers for notes, chats and video edits.",
+      "price": 3,
+      "image": "assets/shop/digital-stickers/main.jpg",
+      "details": [
+        "12 PNG files with transparent backgrounds.",
+        "Six character cards and six badges: ZERO BLOCKS, 313, POP!, I'M NOT CRYING, NEVER OPEN, EVERY LIE = 1 BLOCK.",
+        "For personal use. Please don't resell or share the files."
+      ],
+      "delivery": "Ko-fi emails you a download link right after payment. It also stays in your Ko-fi purchases.",
+      "links": {}
+    },
+    {
+      "slug": "character-cards",
+      "category": "digital",
+      "platform": "kofi",
+      "name": "Character Card Set",
+      "summary": "Six high-resolution character cards rendered in Blender, plus the whole cast in one wide card.",
+      "price": 5,
+      "image": "assets/shop/character-cards/main.jpg",
+      "details": [
+        "6 character cards, 2400 x 3600 px PNG with rounded transparent corners.",
+        "1 cast card, 4800 x 2400 px PNG.",
+        "Rendered from the same 3D models as the episodes.",
+        "For personal use. Please don't resell or share the files."
+      ],
+      "delivery": "Ko-fi emails you a download link right after payment. It also stays in your Ko-fi purchases.",
+      "links": {}
+    },
+    {
+      "slug": "digital-bundle",
+      "category": "digital",
+      "platform": "kofi",
+      "name": "Brickhaven Digital Bundle",
+      "summary": "All three digital packs together: wallpapers, stickers and character cards.",
+      "price": 9,
+      "compare_at": 11,
+      "compare_note": "$11 if bought separately",
+      "image": "assets/shop/digital-bundle/main.jpg",
+      "details": [
+        "Wallpaper Pack (10 files).",
+        "Digital Sticker Pack (12 files).",
+        "Character Card Set (7 files).",
+        "For personal use. Please don't resell or share the files."
+      ],
+      "delivery": "Ko-fi emails you a download link right after payment. It also stays in your Ko-fi purchases.",
+      "links": {}
+    },
+    {
+      "slug": "free-wallpaper",
+      "category": "digital",
+      "platform": "free",
+      "name": "Free Wallpaper: The Cast",
+      "summary": "A small phone wallpaper of the whole cast, free to download here.",
+      "price": 0,
+      "image": "assets/shop/free-wallpaper/main.jpg",
+      "download": "assets/shop/free-wallpaper/brickhaven_cast_720x1560.jpg",
+      "details": [
+        "1 JPG file, 720 x 1560 px.",
+        "Free for personal use."
+      ],
+      "delivery": "Downloads straight from this page.",
+      "links": {}
+    },
+    {
+      "slug": "die-cut-stickers",
+      "category": "print",
+      "platform": "marketplace",
+      "name": "Die-Cut Vinyl Stickers",
+      "summary": "Laminated vinyl stickers, about 6-7 cm: the six character cards and six badges.",
+      "price": null,
+      "image": "assets/shop/die-cut-stickers/main.jpg",
+      "details": [
+        "Vinyl, laminated, cut to shape with a white border.",
+        "About 6-7 cm on the longest side.",
+        "Good for laptops, phone cases, bottles and planners."
+      ],
+      "variants": [
+        {
+          "sku": "STK-MILO",
+          "name": "Milo"
+        },
+        {
+          "sku": "STK-JUNO",
+          "name": "Juno"
+        },
+        {
+          "sku": "STK-REX",
+          "name": "Rex"
+        },
+        {
+          "sku": "STK-VIV",
+          "name": "Viv"
+        },
+        {
+          "sku": "STK-MAYOR",
+          "name": "Mayor Plumb"
+        },
+        {
+          "sku": "STK-GUS",
+          "name": "Old Gus"
+        },
+        {
+          "sku": "STK-313",
+          "name": "\"313\" badge"
+        },
+        {
+          "sku": "STK-LIE",
+          "name": "\"Every Lie = 1 Block\" badge"
+        },
+        {
+          "sku": "STK-CRY",
+          "name": "\"I'm Not Crying\" badge"
+        },
+        {
+          "sku": "STK-POP",
+          "name": "\"POP!\" badge"
+        },
+        {
+          "sku": "STK-ZERO",
+          "name": "\"Zero Blocks\" badge"
+        },
+        {
+          "sku": "STK-DOOR",
+          "name": "\"Never Open\" badge",
+          "available_from": "2026-12-27"
+        }
+      ],
+      "links": {}
+    },
+    {
+      "slug": "sticker-sheet",
+      "category": "print",
+      "platform": "marketplace",
+      "name": "Sticker Sheet A5",
+      "summary": "One A5 sheet with ten kiss-cut stickers: the six characters and four badges.",
+      "price": null,
+      "image": "assets/shop/sticker-sheet/main.jpg",
+      "details": [
+        "A5, 14.8 x 21 cm, vinyl.",
+        "10 stickers, kiss-cut: peel them off one by one."
+      ],
+      "variants": [
+        {
+          "sku": "SHT-A5",
+          "name": "Sticker Sheet A5"
+        }
+      ],
+      "links": {}
+    },
+    {
+      "slug": "acrylic-keychains",
+      "category": "print",
+      "platform": "marketplace",
+      "name": "Acrylic Keychains",
+      "summary": "Clear 3 mm acrylic keychains, about 5-6 cm, one for each character.",
+      "price": null,
+      "image": "assets/shop/acrylic-keychains/main.jpg",
+      "details": [
+        "3 mm clear acrylic, UV print with a white layer.",
+        "About 5-6 cm, with metal ring and clasp."
+      ],
+      "variants": [
+        {
+          "sku": "KEY-MILO",
+          "name": "Milo"
+        },
+        {
+          "sku": "KEY-JUNO",
+          "name": "Juno"
+        },
+        {
+          "sku": "KEY-REX",
+          "name": "Rex"
+        },
+        {
+          "sku": "KEY-VIV",
+          "name": "Viv"
+        },
+        {
+          "sku": "KEY-MAYOR",
+          "name": "Mayor Plumb"
+        },
+        {
+          "sku": "KEY-GUS",
+          "name": "Old Gus"
+        }
+      ],
+      "links": {}
+    },
+    {
+      "slug": "acrylic-standees",
+      "category": "print",
+      "platform": "marketplace",
+      "name": "Acrylic Standees",
+      "summary": "Desk standees in clear acrylic, about 12 cm tall, with a slot-in base.",
+      "price": null,
+      "image": "assets/shop/acrylic-standees/main.jpg",
+      "details": [
+        "3 mm clear acrylic, UV print with a white layer.",
+        "About 12 cm tall, base 6 x 3 cm."
+      ],
+      "variants": [
+        {
+          "sku": "STD-MILO",
+          "name": "Milo"
+        },
+        {
+          "sku": "STD-JUNO",
+          "name": "Juno"
+        },
+        {
+          "sku": "STD-REX",
+          "name": "Rex"
+        },
+        {
+          "sku": "STD-VIV",
+          "name": "Viv"
+        },
+        {
+          "sku": "STD-MAYOR",
+          "name": "Mayor Plumb"
+        },
+        {
+          "sku": "STD-GUS",
+          "name": "Old Gus"
+        }
+      ],
+      "links": {}
+    },
+    {
+      "slug": "postcards",
+      "category": "print",
+      "platform": "marketplace",
+      "name": "Postcards",
+      "summary": "10 x 15 cm postcards on thick card, one per character.",
+      "price": null,
+      "image": "assets/shop/postcards/main.jpg",
+      "details": [
+        "10 x 15 cm, 300-350 gsm card, printed on both sides.",
+        "Matte front, writable back."
+      ],
+      "variants": [
+        {
+          "sku": "PC-MILO",
+          "name": "Milo"
+        },
+        {
+          "sku": "PC-JUNO",
+          "name": "Juno"
+        },
+        {
+          "sku": "PC-REX",
+          "name": "Rex"
+        },
+        {
+          "sku": "PC-VIV",
+          "name": "Viv"
+        },
+        {
+          "sku": "PC-MAYOR",
+          "name": "Mayor Plumb"
+        },
+        {
+          "sku": "PC-GUS",
+          "name": "Old Gus"
+        }
+      ],
+      "links": {}
+    },
+    {
+      "slug": "mugs",
+      "category": "print",
+      "platform": "marketplace",
+      "name": "Mugs",
+      "summary": "White 11 oz ceramic mugs with a wrap-around design.",
+      "price": null,
+      "image": "assets/shop/mugs/main.jpg",
+      "details": [
+        "11 oz (about 330 ml) white ceramic.",
+        "Wrap-around print."
+      ],
+      "variants": [
+        {
+          "sku": "MUG-CAST",
+          "name": "The cast"
+        },
+        {
+          "sku": "MUG-LIE",
+          "name": "\"Every Lie = 1 Block\""
+        },
+        {
+          "sku": "MUG-DOOR",
+          "name": "\"Never Open the Red Door\"",
+          "available_from": "2026-12-27"
+        }
+      ],
+      "links": {}
+    },
+    {
+      "slug": "notebooks",
+      "category": "print",
+      "platform": "marketplace",
+      "name": "A5 Notebooks",
+      "summary": "A5 notebooks with laminated card covers: Milo's \"Zero Blocks\" and Juno's \"Case Notes\".",
+      "price": null,
+      "image": "assets/shop/notebooks/main.jpg",
+      "details": [
+        "A5, 300 gsm laminated cover.",
+        "Lined or dotted pages (page count confirmed on the listing)."
+      ],
+      "variants": [
+        {
+          "sku": "NB-MILO",
+          "name": "Milo \"Zero Blocks\""
+        },
+        {
+          "sku": "NB-JUNO",
+          "name": "Juno \"Case Notes\""
+        }
+      ],
+      "links": {}
+    },
+    {
+      "slug": "posters",
+      "category": "print",
+      "platform": "marketplace",
+      "name": "A3 Posters",
+      "summary": "A3 posters of the cast and of each character.",
+      "price": null,
+      "image": "assets/shop/posters/main.jpg",
+      "details": [
+        "A3, 29.7 x 42 cm, 150-200 gsm coated paper.",
+        "Shipped rolled."
+      ],
+      "variants": [
+        {
+          "sku": "POS-CAST",
+          "name": "The cast"
+        },
+        {
+          "sku": "POS-MILO",
+          "name": "Milo"
+        },
+        {
+          "sku": "POS-JUNO",
+          "name": "Juno"
+        },
+        {
+          "sku": "POS-REX",
+          "name": "Rex"
+        },
+        {
+          "sku": "POS-VIV",
+          "name": "Viv"
+        },
+        {
+          "sku": "POS-MAYOR",
+          "name": "Mayor Plumb"
+        },
+        {
+          "sku": "POS-GUS",
+          "name": "Old Gus"
+        }
+      ],
+      "links": {}
+    },
+    {
+      "slug": "coffee",
+      "category": "support",
+      "platform": "kofi",
+      "kind": "support",
+      "name": "Buy the town a coffee",
+      "summary": "A one-time tip on Ko-fi. Pick how many coffees ($3 each).",
+      "price": 3,
+      "price_note": "per coffee",
+      "image": "assets/shop/coffee/main.jpg",
+      "details": [
+        "One-time payment on Ko-fi, $3 per coffee.",
+        "Every coffee goes into making more episodes.",
+        "No account needed on Ko-fi."
+      ],
+      "delivery": "Ko-fi takes the payment and sends you a receipt.",
+      "links": {}
+    },
+    {
+      "slug": "membership",
+      "category": "support",
+      "platform": "kofi",
+      "kind": "membership",
+      "name": "Brickhaven membership",
+      "summary": "A monthly membership on Ko-fi. Cancel any time on Ko-fi.",
+      "price": 3,
+      "price_note": "per month",
+      "image": "assets/shop/membership/main.jpg",
+      "details": [
+        "Billed monthly by Ko-fi. Cancel any time in your Ko-fi account."
+      ],
+      "variants": [
+        {
+          "sku": "KOFI-TOWNSFOLK",
+          "name": "Townsfolk",
+          "price": 3,
+          "perks": [
+            "Watch each new episode 24 hours early (members-only post on Ko-fi).",
+            "Members-only posts."
+          ]
+        },
+        {
+          "sku": "KOFI-SWEEPER",
+          "name": "Block Sweeper",
+          "price": 6,
+          "perks": [
+            "Everything in Townsfolk.",
+            "One behind-the-scenes post a month: sets, rigs and script drafts from episodes already out.",
+            "One members-only wallpaper a month."
+          ]
+        }
+      ],
+      "delivery": "Ko-fi takes the payment each month and gives you access to members-only posts.",
+      "links": {}
+    }
+  ]
+}

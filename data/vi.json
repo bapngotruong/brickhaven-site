@@ -75,5 +75,327 @@
   "specials": {
     "compilation-1-15": {"title": "Mỗi lời nói dối thành một khối (Tập 1–15)", "logline": "Trọn 15 tập trong một video, đúng thứ tự: Milo, Rex, Viv, ông Gus, những luật lạ của Thị trưởng Plumb và cái tên dưới lời nói dối đầu tiên."},
     "the-first-lie": {"title": "Lời nói dối đầu tiên ở Brickhaven"}
+  },
+  "shop": {
+    "ui": {
+      "shop": "Cửa hàng",
+      "cart": "Giỏ hàng",
+      "checkout": "Thanh toán",
+      "order": "Tóm tắt đơn",
+      "download": "Tải về",
+      "track": "Theo dõi đơn đồ in",
+      "email": "Email xác nhận mẫu",
+      "banner_alt": "Cửa hàng Brickhaven: sáu nhân vật của Brickhaven Tales trên các tấm thẻ",
+      "title": "Cửa hàng Brickhaven",
+      "intro": "Game, hình nền, sticker và đồ lưu niệm từ thị trấn nơi mỗi lời nói dối thành một khối.",
+      "browse": "Xem cửa hàng",
+      "see_all": "Xem hết",
+      "view": "Xem",
+      "soon_note": "Cửa hàng sắp mở. Bạn cứ xem và bỏ đồ vào giỏ; khi các cửa hàng trên itch.io, Ko-fi, Shopee và TikTok Shop mở, bạn sẽ thanh toán ở đó. Trang web này không bao giờ thu tiền, cũng không hỏi tên, email hay địa chỉ của bạn.",
+      "how_title": "Mua hàng thế nào",
+      "how": [
+        "Bỏ món muốn mua vào giỏ. Giỏ chỉ lưu trong trình duyệt này.",
+        "Tới bước thanh toán, giỏ được chia theo nơi bán: game ở itch.io, đồ tải về và gói thành viên ở Ko-fi, đồ in ở Shopee hoặc TikTok Shop.",
+        "Bạn trả tiền trên nền tảng đó. Nền tảng gửi biên nhận, link tải hoặc giao hàng cho bạn."
+      ],
+      "free": "Miễn phí",
+      "price_soon": "Giá sẽ có sau",
+      "per": {
+        "per coffee": "mỗi ly",
+        "per month": "mỗi tháng"
+      },
+      "add": "Thêm vào giỏ",
+      "added": "Đã thêm vào giỏ",
+      "qty": "Số lượng",
+      "choose": "Chọn mẫu",
+      "coffees": "Số ly",
+      "buy_on": "Mua trên {store}",
+      "join_on": "Tham gia trên {store}",
+      "tip_on": "Ủng hộ trên {store}",
+      "download_free": "Tải miễn phí",
+      "go_cart": "Xem giỏ hàng",
+      "details": "Chi tiết",
+      "delivery": "Nhận hàng",
+      "sold_on": "Bán trên",
+      "sku": "Mã SKU",
+      "mockup": "Ảnh mô phỏng làm từ file in. Ảnh chụp sản phẩm in thật sẽ thay vào trước khi mở bán.",
+      "print_delivery": "In theo lô nhỏ, đóng gói và gửi qua Shopee hoặc TikTok Shop. Sàn lo phần thanh toán, địa chỉ và mã vận đơn.",
+      "print_price": "Giá sẽ đăng trên Shopee và TikTok Shop sau khi có báo giá in lô đầu.",
+      "perks": "Quyền lợi",
+      "stores": {
+        "itch": "itch.io",
+        "kofi": "Ko-fi",
+        "marketplace": "Shopee / TikTok Shop",
+        "shopee": "Shopee",
+        "tiktok": "TikTok Shop",
+        "free": "trang này"
+      },
+      "compare": "Mua lẻ",
+      "js": {
+        "empty": "Giỏ hàng đang trống.",
+        "continue": "Tiếp tục xem",
+        "remove": "Bỏ",
+        "subtotal": "Tạm tính",
+        "total_known": "Tổng các món đã có giá",
+        "to_checkout": "Tới bước thanh toán",
+        "cart_note": "Giỏ hàng chỉ lưu trong trình duyệt này, không gửi đi đâu cả.",
+        "group": "Bán trên {store}",
+        "group_print": "Bán trên Shopee / TikTok Shop",
+        "items": "{n} món",
+        "checkout_intro": "Mỗi nền tảng tự thu tiền riêng, nên giỏ của bạn được chia theo nơi bán như dưới đây. Trang web này không thu tiền và không hỏi tên, email hay địa chỉ; nơi bạn trả tiền sẽ hỏi.",
+        "next_itch": "itch.io thu tiền và cho bạn tải game ngay.",
+        "next_kofi": "Ko-fi thu tiền và gửi link tải qua email.",
+        "next_print": "Shopee hoặc TikTok Shop thu tiền và nhận địa chỉ, sau đó tụi mình đóng gói và gửi hàng.",
+        "place": "Đặt hàng",
+        "pay_on": "Trả tiền trên {store}",
+        "opens": "Mở {store} trong thẻ mới.",
+        "soon": "Thanh toán sắp mở, chưa có khoản tiền nào bị thu.",
+        "soon_long": "Cửa hàng trên {store} chưa mở, nên không có khoản nào bị trừ và không có thông tin nào của bạn được lưu. Giỏ hàng vẫn còn nguyên.",
+        "order_intro": "Đây là những món bạn đã đặt. Bản tóm tắt này chỉ lưu trong trình duyệt này.",
+        "ref": "Mã tham chiếu (chỉ trong trình duyệt này)",
+        "date": "Ngày",
+        "next": "Bước tiếp theo",
+        "see_download": "Đồ tải về: sẽ nhận thế nào",
+        "see_track": "Đồ in: theo dõi đơn ra sao",
+        "see_email": "Xem email xác nhận mẫu",
+        "back_cart": "Về giỏ hàng",
+        "no_order": "Chưa có đơn nào. Sau khi đặt hàng, bản tóm tắt đơn gần nhất sẽ hiện ở đây.",
+        "price_soon": "Giá sẽ có sau",
+        "free": "Miễn phí",
+        "qty": "SL",
+        "each": "mỗi món",
+        "example": "Ví dụ",
+        "sample": "Mẫu",
+        "dl_intro": "Đồ tải về do Ko-fi giao, không phải trang này. Ngay sau khi bạn trả tiền, Ko-fi gửi email có link tải; file cũng nằm trong mục Purchases của tài khoản Ko-fi.",
+        "dl_kofi": "Mở Ko-fi",
+        "dl_none": "Đơn gần nhất không có món tải về nào.",
+        "dl_free": "Tải miễn phí từ trang này",
+        "tr_intro": "Đồ in được bán qua Shopee và TikTok Shop. Mã vận đơn thật và trạng thái giao hàng nằm trong ứng dụng của sàn. Dòng thời gian dưới đây chỉ là ví dụ các bước.",
+        "tr_steps": [
+          "Chờ xử lý: tụi mình đã nhận đơn và đang đóng gói.",
+          "Đã gửi: gói hàng đã giao cho đơn vị vận chuyển, sàn hiện mã vận đơn.",
+          "Hoàn thành: bạn đã nhận được hàng."
+        ],
+        "tr_none": "Đơn gần nhất không có món đồ in nào.",
+        "em_note": "Chỉ là mẫu. Brickhaven Tales không gửi email. Biên nhận thật do nơi bạn trả tiền gửi (itch.io, Ko-fi, Shopee hoặc TikTok Shop).",
+        "em_subject": "Tiêu đề: Cảm ơn bạn đã đặt hàng ở Brickhaven Tales",
+        "em_hi": "Chào bạn,",
+        "em_body": "Cảm ơn bạn đã ủng hộ Brickhaven Tales. Đây là những món bạn đã đặt:",
+        "em_dl": "Link tải nằm trong email của Ko-fi và trong mục Purchases của tài khoản Ko-fi.",
+        "em_print": "Tụi mình sẽ đóng gói đồ in và gửi qua sàn. Mã vận đơn hiện trong ứng dụng Shopee hoặc TikTok Shop.",
+        "em_bye": "Mỗi lời nói dối là một khối. Mỗi đơn hàng giúp làm ra tập tiếp theo.",
+        "em_sig": "Brickhaven Tales",
+        "direct_title": "Thanh toán sắp mở",
+        "item": "Món"
+      }
+    },
+    "categories": {
+      "game": {
+        "name": "Game",
+        "blurb": "Brickhaven: Lie or Not?, trò đoán thật hay dối chơi trên điện thoại và máy tính."
+      },
+      "digital": {
+        "name": "Đồ tải về",
+        "blurb": "Hình nền, sticker và thẻ nhân vật. Ko-fi gửi file qua email ngay sau khi bạn trả tiền."
+      },
+      "print": {
+        "name": "Đồ in",
+        "blurb": "Sticker, móc khóa và standee mica, postcard, cốc, sổ tay và poster, in theo lô nhỏ, bán trên Shopee và TikTok Shop."
+      },
+      "support": {
+        "name": "Ủng hộ kênh",
+        "blurb": "Mời thị trấn một ly cà phê, hoặc làm thành viên để xem tập mới sớm và đọc bài hậu trường."
+      }
+    },
+    "products": {
+      "lie-or-not": {
+        "name": "Brickhaven: Lie or Not?",
+        "summary": "Bản đầy đủ: 30 màn đoán thật hay dối ở thị trấn nơi mỗi lời nói dối thành một khối.",
+        "details": [
+          "30 màn. Một người trong thị trấn nói một câu, bạn đoán đó là thật hay dối.",
+          "Nếu là dối, một khối phát sáng rơi lên đầu họ, khắc đúng câu vừa nói. Lượt nào cũng kèm luật giải thích.",
+          "Chơi trên trình duyệt, cả điện thoại lẫn máy tính. itch.io bán và giao game."
+        ],
+        "delivery": "Trả tiền xong, itch.io mở trang game và gửi mã tải cho bạn ngay."
+      },
+      "phone-wallpapers": {
+        "name": "Gói hình nền",
+        "summary": "Mười hình nền: sáu cho điện thoại, mỗi nhân vật một hình, và bốn hình 4K cho máy tính.",
+        "details": [
+          "6 hình nền điện thoại 1440 x 3120 px: Milo, Juno, Rex, Viv, Thị trưởng Plumb, Old Gus.",
+          "4 hình nền máy tính 3840 x 2160 px: cả nhóm, Milo, Juno, Rex.",
+          "File PNG. Chỉ dùng cá nhân, vui lòng không bán lại hay chia sẻ file."
+        ],
+        "delivery": "Ko-fi gửi link tải qua email ngay sau khi bạn trả tiền, link cũng nằm trong mục Purchases trên Ko-fi."
+      },
+      "digital-stickers": {
+        "name": "Gói sticker số",
+        "summary": "Mười hai sticker PNG nền trong, dùng cho ghi chú, tin nhắn hay dựng video.",
+        "details": [
+          "12 file PNG nền trong suốt.",
+          "Sáu thẻ nhân vật và sáu huy hiệu: ZERO BLOCKS, 313, POP!, I'M NOT CRYING, NEVER OPEN, EVERY LIE = 1 BLOCK.",
+          "Chỉ dùng cá nhân, vui lòng không bán lại hay chia sẻ file."
+        ],
+        "delivery": "Ko-fi gửi link tải qua email ngay sau khi bạn trả tiền, link cũng nằm trong mục Purchases trên Ko-fi."
+      },
+      "character-cards": {
+        "name": "Bộ thẻ nhân vật",
+        "summary": "Sáu thẻ nhân vật độ phân giải cao, render bằng Blender, thêm một thẻ ngang cả nhóm.",
+        "details": [
+          "6 thẻ nhân vật PNG 2400 x 3600 px, góc bo trong suốt.",
+          "1 thẻ cả nhóm PNG 4800 x 2400 px.",
+          "Render từ đúng mô hình 3D dùng trong phim.",
+          "Chỉ dùng cá nhân, vui lòng không bán lại hay chia sẻ file."
+        ],
+        "delivery": "Ko-fi gửi link tải qua email ngay sau khi bạn trả tiền, link cũng nằm trong mục Purchases trên Ko-fi."
+      },
+      "digital-bundle": {
+        "name": "Trọn bộ đồ tải về",
+        "summary": "Cả ba gói: hình nền, sticker số và thẻ nhân vật.",
+        "compare_note": "$11 nếu mua lẻ",
+        "details": [
+          "Gói hình nền (10 file).",
+          "Gói sticker số (12 file).",
+          "Bộ thẻ nhân vật (7 file).",
+          "Chỉ dùng cá nhân, vui lòng không bán lại hay chia sẻ file."
+        ],
+        "delivery": "Ko-fi gửi link tải qua email ngay sau khi bạn trả tiền, link cũng nằm trong mục Purchases trên Ko-fi."
+      },
+      "free-wallpaper": {
+        "name": "Hình nền miễn phí: cả nhóm",
+        "summary": "Một hình nền điện thoại cỡ nhỏ có cả nhóm nhân vật, tải miễn phí ngay tại đây.",
+        "details": [
+          "1 file JPG 720 x 1560 px.",
+          "Miễn phí, dùng cá nhân."
+        ],
+        "delivery": "Tải thẳng từ trang này."
+      },
+      "die-cut-stickers": {
+        "name": "Sticker vinyl cắt rời",
+        "summary": "Sticker vinyl cán màng, khoảng 6-7 cm: sáu thẻ nhân vật và sáu huy hiệu.",
+        "details": [
+          "Vinyl cán màng, cắt theo hình, có viền trắng.",
+          "Cạnh dài khoảng 6-7 cm.",
+          "Dán laptop, ốp điện thoại, bình nước, sổ tay đều được."
+        ],
+        "variants": {
+          "STK-MAYOR": "Thị trưởng Plumb",
+          "STK-313": "Huy hiệu \"313\"",
+          "STK-LIE": "Huy hiệu \"Every Lie = 1 Block\"",
+          "STK-CRY": "Huy hiệu \"I'm Not Crying\"",
+          "STK-POP": "Huy hiệu \"POP!\"",
+          "STK-ZERO": "Huy hiệu \"Zero Blocks\"",
+          "STK-DOOR": "Huy hiệu \"Never Open\""
+        }
+      },
+      "sticker-sheet": {
+        "name": "Tờ sticker A5",
+        "summary": "Một tờ A5 có mười sticker bế demi: sáu nhân vật và bốn huy hiệu.",
+        "details": [
+          "Khổ A5, 14,8 x 21 cm, vinyl.",
+          "10 sticker bế demi, bóc từng cái."
+        ],
+        "variants": {
+          "SHT-A5": "Tờ sticker A5"
+        }
+      },
+      "acrylic-keychains": {
+        "name": "Móc khóa mica",
+        "summary": "Móc khóa mica trong dày 3 mm, khoảng 5-6 cm, mỗi nhân vật một mẫu.",
+        "details": [
+          "Mica trong 3 mm, in UV có lớp trắng.",
+          "Khoảng 5-6 cm, kèm khoen và móc kim loại."
+        ],
+        "variants": {
+          "KEY-MAYOR": "Thị trưởng Plumb"
+        }
+      },
+      "acrylic-standees": {
+        "name": "Standee mica",
+        "summary": "Standee để bàn bằng mica trong, cao khoảng 12 cm, có đế cắm.",
+        "details": [
+          "Mica trong 3 mm, in UV có lớp trắng.",
+          "Cao khoảng 12 cm, đế 6 x 3 cm."
+        ],
+        "variants": {
+          "STD-MAYOR": "Thị trưởng Plumb"
+        }
+      },
+      "postcards": {
+        "name": "Postcard",
+        "summary": "Postcard 10 x 15 cm giấy dày, mỗi nhân vật một tấm.",
+        "details": [
+          "10 x 15 cm, giấy 300-350 gsm, in hai mặt.",
+          "Mặt trước cán mờ, mặt sau viết được."
+        ],
+        "variants": {
+          "PC-MAYOR": "Thị trưởng Plumb"
+        }
+      },
+      "mugs": {
+        "name": "Cốc sứ",
+        "summary": "Cốc sứ trắng 11 oz, hình in quanh thân cốc.",
+        "details": [
+          "11 oz (khoảng 330 ml), sứ trắng.",
+          "In quanh thân cốc."
+        ],
+        "variants": {
+          "MUG-CAST": "Cả nhóm"
+        }
+      },
+      "notebooks": {
+        "name": "Sổ tay A5",
+        "summary": "Sổ tay A5 bìa cứng cán màng: \"Zero Blocks\" của Milo và \"Case Notes\" của Juno.",
+        "details": [
+          "Khổ A5, bìa 300 gsm cán màng.",
+          "Ruột kẻ dòng hoặc chấm (số trang ghi trên trang bán)."
+        ]
+      },
+      "posters": {
+        "name": "Poster A3",
+        "summary": "Poster A3 cả nhóm và từng nhân vật.",
+        "details": [
+          "A3, 29,7 x 42 cm, giấy couche 150-200 gsm.",
+          "Gửi dạng cuộn."
+        ],
+        "variants": {
+          "POS-CAST": "Cả nhóm",
+          "POS-MAYOR": "Thị trưởng Plumb"
+        }
+      },
+      "coffee": {
+        "name": "Mời thị trấn một ly cà phê",
+        "summary": "Ủng hộ một lần trên Ko-fi. Chọn số ly, mỗi ly $3.",
+        "details": [
+          "Trả một lần trên Ko-fi, mỗi ly $3.",
+          "Tiền ủng hộ dùng để làm thêm tập mới.",
+          "Không cần tài khoản Ko-fi."
+        ],
+        "delivery": "Ko-fi thu tiền và gửi biên nhận cho bạn."
+      },
+      "membership": {
+        "name": "Thành viên Brickhaven",
+        "summary": "Gói thành viên hằng tháng trên Ko-fi. Hủy lúc nào cũng được.",
+        "details": [
+          "Ko-fi thu tiền mỗi tháng. Hủy bất cứ lúc nào trong tài khoản Ko-fi."
+        ],
+        "delivery": "Ko-fi thu tiền mỗi tháng và mở các bài chỉ dành cho thành viên.",
+        "variants": {
+          "KOFI-TOWNSFOLK": "Townsfolk (Dân thị trấn)",
+          "KOFI-SWEEPER": "Block Sweeper (Người quét khối)"
+        },
+        "perks": {
+          "KOFI-TOWNSFOLK": [
+            "Xem mỗi tập mới sớm 24 giờ (bài chỉ dành cho thành viên trên Ko-fi).",
+            "Các bài viết chỉ dành cho thành viên."
+          ],
+          "KOFI-SWEEPER": [
+            "Mọi quyền lợi của Townsfolk.",
+            "Mỗi tháng một bài hậu trường: bối cảnh, rig và kịch bản nháp của các tập đã chiếu.",
+            "Mỗi tháng một hình nền chỉ dành cho thành viên."
+          ]
+        }
+      }
+    }
   }
 }

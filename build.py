@@ -20,7 +20,8 @@ SP_SOON=[e for e in D.get('specials',[]) if e not in SP_OUT]
 E=html.escape; S=D['site']
 def thumb(n):
     p=f'assets/img/eps/ep{n:02d}.jpg'; return p if os.path.exists(os.path.join(ROOT,p)) else None
-SHOP_ON=bool(S.get('shop_enabled',False))   # true: Shop in the menu; false: Shop left out and shop.html only redirects home
+SHOP_ON=bool(S.get('shop_enabled',False))   # shop hidden until 500 subscribers: out of the menu, pages built with noindex (shop_build.py)
+import shop_build
 PAGES=['index.html','episodes.html','characters.html','game.html','shop.html','about.html']
 NAV=[p for p in PAGES if SHOP_ON or p!='shop.html']
 SOCIAL=[('youtube','YouTube'),('tiktok','TikTok'),('instagram','Instagram'),('threads','Threads')]
@@ -50,8 +51,10 @@ def build(lang):
         if not vi: return dict(e,orig=None)
         t=VI.get('specials',{}).get(e['id'],{}); return dict(e,title=t.get('title',e['title']),orig=e['title'],logline=t.get('logline',e.get('logline','')) if e.get('logline') else '')
     def cast(c): return dict(c,**VI['cast'].get(c['id'],{})) if vi else c
-    def page(fn,title,body):
-        nav=''.join(f'<a href="{h}"{" aria-current=\"page\"" if h==fn else ""}>{U["nav"][h]}</a>' for h in NAV)
+    def page(fn,title,body,head=''):
+        cur='shop.html' if fn not in PAGES and head else fn   # shop sub-pages highlight Shop
+        nav=''.join(f'<a href="{h}"{" aria-current=\"page\"" if h==cur else ""}>{U["nav"][h]}</a>' for h in NAV)
+        if head and not SHOP_ON: head='<meta name="robots" content="noindex">'+head
         other=f'../{fn}' if vi else f'vi/{fn}'; url=S['url'].rstrip('/')+'/'
         sw=f'<a class="lang" href="{other}" hreflang="{"en" if vi else "vi"}" lang="{"en" if vi else "vi"}">{U["switch_label"]}</a>'
         soc=''.join(f'<a href="{E(S["links"][k])}" rel="noopener">{t}</a>' for k,t in SOCIAL if S['links'].get(k))
@@ -60,7 +63,7 @@ def build(lang):
 <title>{E(title)}</title><meta name="description" content="{E(desc)}">
 <link rel="alternate" hreflang="en" href="{url}{fn}"><link rel="alternate" hreflang="vi" href="{url}vi/{fn}">
 <meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}"><meta property="og:image" content="{P}assets/img/banner.jpg">
-<link rel="icon" href="{P}assets/img/logo.png"><link rel="stylesheet" href="{P}assets/style.css"></head><body>
+<link rel="icon" href="{P}assets/img/logo.png"><link rel="stylesheet" href="{P}assets/style.css">{head}</head><body>
 <header class="top"><a class="brand" href="index.html"><img src="{P}assets/img/logo.png" alt="" width="44" height="44"><span>Brickhaven Tales</span></a><nav>{nav}{sw}</nav></header>
 <main>{body}</main>
 <footer><div class="soc">{soc}</div><p>{E(U["footer"])} © {now.year} Brickhaven Tales.</p></footer>
@@ -104,22 +107,16 @@ def build(lang):
         eps+=(f'<section><h2>{U["long_title"]}</h2>'+(f'<div class="eps wide">{"".join(sp_card(e) for e in SP_OUT)}</div>' if SP_OUT else '')
               +(f'<h3>{U["soon"]}</h3><ul class="soon">'+''.join(sp_soon_row(e) for e in SP_SOON)+'</ul>' if SP_SOON else '')+'</section>')
     chars=f'''<section><h1>{U["chars_title"]}</h1><p>{E(U["chars_intro"])}</p><div class="castgrid">{''.join(cast_card(c,True) for c in D["cast"])}</div></section>'''
-    shop_links=[(k,v) for k,v in S['shop'].items() if v]
-    shop=(f'<section><h1>{U["shop_title"]}</h1>'+(''.join(f'<p><a class="btn" href="{E(v)}" rel="noopener">{k.title()}</a></p>' for k,v in shop_links) if shop_links else
-          f'<p class="note">{E(U["shop_soon"])}</p>')+'</section>')
     G=S.get('game',{}); itch=G.get('itch','')
     game=(f'<section class="about"><span class="num">{E(U["game_label"])}</span><h1>{E(U["game_title"])}</h1>'+''.join(f'<p>{E(p)}</p>' for p in U['game_intro'])
           +(f'<p><a class="btn" href="{E(itch)}" rel="noopener">{E(U["game_itch"])}</a></p>' if itch else f'<p class="note">{E(U["game_soon"])}</p>')+'</section>')
     about=f'<section class="about"><h1>{U["about_title"]}</h1>'+''.join(f'<p>{E(p)}</p>' for p in U['about'])+'</section>'
     d=os.path.join(OUT,'vi') if vi else OUT; os.makedirs(d,exist_ok=True)
-    for fn,body in zip(PAGES,[home,eps,chars,game,shop,about]):
+    for fn,body in zip([p for p in PAGES if p!='shop.html'],[home,eps,chars,game,about]):
         title=S['name']+' – '+slogan if fn=='index.html' else U['page_titles'][fn]+' – '+S['name']
-        html_out=page(fn,title,body)
-        if fn=='shop.html' and not SHOP_ON:   # keep old links working: send visitors home
-            html_out=(f'<!DOCTYPE html><html lang="{lang}"><head><meta charset="utf-8"><meta name="robots" content="noindex">'
-                      f'<meta http-equiv="refresh" content="0; url=index.html"><link rel="canonical" href="{S["url"].rstrip("/")}/{"vi/" if vi else ""}index.html">'
-                      f'<title>{E(S["name"])}</title></head><body><p><a href="index.html">{E(U["redirect"])}</a></p></body></html>')
-        open(os.path.join(d,fn),'w',encoding='utf-8').write(html_out)
+        open(os.path.join(d,fn),'w',encoding='utf-8').write(page(fn,title,body))
+    for fn,title,body,head in shop_build.pages(ROOT,S,VI,vi,now,VN):   # shop.html, categories, products, cart and order flow
+        open(os.path.join(d,fn),'w',encoding='utf-8').write(page(fn,title+' – '+S['name'],body,head))
 
 if os.path.exists(OUT): shutil.rmtree(OUT)
 shutil.copytree(os.path.join(ROOT,'assets'),os.path.join(OUT,'assets'))
