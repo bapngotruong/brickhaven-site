@@ -72,3 +72,4 @@ button.btn{font:inherit;font-weight:900;cursor:pointer}
  .shopnav{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}.shopnav a{white-space:nowrap}}
 @media (max-width:520px){.pgrid{grid-template-columns:repeat(2,1fr);gap:12px}.pcb p{display:none}.pcb{padding:8px 10px}.pcb h3{font-size:1rem}
  .line{grid-template-columns:56px 1fr}.line img{width:56px;height:56px}.lq{grid-column:2}.shopnav .cartlink{margin-left:0}}
+.shopph{aspect-ratio:1/1;width:100%;border-radius:inherit}

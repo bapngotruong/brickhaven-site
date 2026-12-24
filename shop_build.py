@@ -121,6 +121,8 @@ def pages(root, S, VI, vi, now, VN):
     any_link = bool(itch or any(shop_cfg.get(k) for k in ('kofi', 'shopee', 'tiktok')) or any(links(p) for p in prods))
 
     def img(path, alt='', cls='', w=600, h=600, lazy=True):
+        if not os.path.exists(os.path.join(root, path)):   # image not made yet: striped placeholder, no broken link
+            return f'<div class="ph shopph{" " + cls if cls else ""}" role="img" aria-label="{E(alt)}"></div>'
         return f'<img src="{P}{E(path)}" alt="{E(alt)}"{" class=" + chr(34) + cls + chr(34) if cls else ""} width="{w}" height="{h}"{" loading=lazy" if lazy else ""}>'
     def vimg(p, v):   # variant image if it exists
         path = f'assets/shop/{p["slug"]}/{v["sku"]}.jpg'
