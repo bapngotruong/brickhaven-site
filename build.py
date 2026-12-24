@@ -85,7 +85,7 @@ def build(lang):
 <link rel="alternate" hreflang="en" href="{url}{fn}"><link rel="alternate" hreflang="vi" href="{url}vi/{fn}">
 <meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}"><meta property="og:image" content="{url}assets/img/banner.jpg"><meta property="og:image:width" content="1600"><meta property="og:image:height" content="900"><meta property="og:url" content="{url}{"vi/" if vi else ""}{"" if fn=="index.html" else fn[:-5]}"><meta property="og:type" content="website"><meta property="og:site_name" content="Brickhaven Tales"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="{P}assets/img/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="{P}assets/img/favicon-32.png"><link rel="icon" type="image/png" sizes="192x192" href="{P}assets/img/favicon-192.png"><link rel="apple-touch-icon" href="{P}assets/img/apple-touch-icon.png"><link rel="stylesheet" href="{P}assets/style.css?v={VER["style.css"]}">{head}</head><body class="p-{fn[:-5]}">
-<header class="top"><a class="brand" href="index.html"><img src="{P}assets/img/logo.png" alt="" width="44" height="44"><span>Brickhaven Tales</span></a><nav>{nav}{sw}</nav></header>
+<header class="top"><a class="brand" href="index.html"><img src="{P}assets/img/logo-icon.png" alt="" width="44" height="44"><span>Brickhaven Tales</span></a><nav>{nav}{sw}</nav></header>
 <main>{body}</main>
 <footer><div class="soc">{soc}</div><p>{E(U["footer"])} © {now.year} Brickhaven Tales.</p></footer>
 </body></html>'''
