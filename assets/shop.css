@@ -108,3 +108,4 @@ button.btn{font:inherit;font-weight:900;cursor:pointer}
 .badge{background:var(--amber);color:var(--line)}
 .shopnav a[aria-current=page]{color:var(--text)}
 .shopnav .cartlink,.shopnav .cartlink[aria-current=page]{background:var(--amber);color:var(--line);border-color:var(--line)}
+.btn.google{color:var(--text)}
