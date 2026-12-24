@@ -168,3 +168,6 @@ button.btn{font:inherit;font-weight:900;cursor:pointer}
  .sl-deco.d1{left:calc(50% - 150px);top:44px}.sl-deco.d2{left:calc(50% + 128px);top:30px}.sl-deco.d3{left:calc(50% + 132px);top:230px}
  .sl-titles{flex-basis:100%;min-height:6.4rem}.sl-ctrl{width:100%;justify-content:center}.sl-dots{gap:4px}}
 @media (prefers-reduced-motion:reduce){.sl-on .sl-card,.sl-title.on,.sl-title.out{transition:none}.sl-on .sl-card[data-pos="0"] img,.sl-deco{animation:none}}
+
+/* slider: the no-JS scroll row snaps; once it is a stage, stop snapping or the browser re-snaps it 280px off-centre on load */
+.sl-on .sl-stage{scroll-snap-type:none}.sl-on .sl-card{scroll-snap-align:none}
