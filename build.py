@@ -16,6 +16,7 @@ def public_at(e): return datetime.fromisoformat(e['date']+'T07:00').replace(tzin
 OUTS=[e for e in D['episodes'] if e['youtube'] and public_at(e)<=now]
 SOON=[e for e in D['episodes'] if e not in OUTS]   # not yet public, or past its date but still waiting for its YouTube ID
 SP_OUT=[e for e in D.get('specials',[]) if e['youtube'] and public_at(e)<=now]   # long videos, same rule
+CAST=[c for c in D['cast'] if 'from' not in c or public_at({'date':c['from']})<=now]   # a new character shows from 07:00 on their debut day, so the site never spoils them early
 SP_SOON=[e for e in D.get('specials',[]) if e not in SP_OUT]
 E=html.escape; S=D['site']
 def thumb(n):
@@ -111,7 +112,7 @@ def build(lang):
 {player}</section>'''
     blurb=lambda s: VI['series'].get(s['name'],s['blurb']) if vi else s['blurb']
     soonlist=lambda xs,h: (f'<{h}>{U["soon"]}</{h}><ul class="soon">'+''.join(soon_row(e) for e in xs)+'</ul>') if xs else ''
-    home=hero+f'''<section><h2>{U["meet"]}</h2><div class="castrow">{''.join(cast_card(c) for c in D["cast"])}</div><p class="more"><a href="characters.html">{U["more_chars"]}</a></p></section>
+    home=hero+f'''<section><h2>{U["meet"]}</h2><div class="castrow">{''.join(cast_card(c) for c in CAST)}</div><p class="more"><a href="characters.html">{U["more_chars"]}</a></p></section>
 <section><h2>{U["three_kinds"]}</h2><div class="series">{''.join(f'<div><h3>{E(s["name"])}</h3><p>{E(blurb(s))}</p></div>' for s in D["series"])}</div></section>
 <section><h2>{U["newest"]}</h2><div class="eps">{''.join(ep_card(e) for e in OUTS[::-1][:4])}</div>{soonlist(SOON[:3],'h3')}</section>'''
     eps=f'''<section><h1>{U["eps_title"]}</h1><p>{E(U["eps_intro"])}</p>
@@ -119,7 +120,7 @@ def build(lang):
     if SP_OUT or SP_SOON:
         eps+=(f'<section><h2>{U["long_title"]}</h2>'+(f'<div class="eps wide">{"".join(sp_card(e) for e in SP_OUT)}</div>' if SP_OUT else '')
               +(f'<h3>{U["soon"]}</h3><ul class="soon">'+''.join(sp_soon_row(e) for e in SP_SOON)+'</ul>' if SP_SOON else '')+'</section>')
-    chars=f'''<section><h1>{U["chars_title"]}</h1><p>{E(U["chars_intro"])}</p><div class="castgrid">{''.join(cast_card(c,True) for c in D["cast"])}</div></section>'''
+    chars=f'''<section><h1>{U["chars_title"]}</h1><p>{E(U["chars_intro"])}</p><div class="castgrid">{''.join(cast_card(c,True) for c in CAST)}</div></section>'''
     G=S.get('game',{}); itch=G.get('itch','')
     game=(f'<section class="about"><span class="num">{E(U["game_label"])}</span><h1>{E(U["game_title"])}</h1>'+''.join(f'<p>{E(p)}</p>' for p in U['game_intro'])
           +(f'<p><a class="btn" href="{E(itch)}" rel="noopener">{E(U["game_itch"])}</a></p>' if itch else f'<p class="note">{E(U["game_soon"])}</p>')+'</section>')

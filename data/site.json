@@ -99,6 +99,16 @@
    "series": "Brickhaven Mysteries",
    "debut": 5,
    "birthday": "02-29"
+  },
+  {
+   "id": "truong",
+   "name": "Truong",
+   "tag": "Twenty years old, zero blocks",
+   "bio": "Loud, sunny and never still: skating and pond hockey in winter, football and running in summer. Not one block on his head, so the town thinks he has never lied. Watch what happens when he makes a promise.",
+   "series": "Strange Rules",
+   "debut": 19,
+   "birthday": "06-24",
+   "from": "2027-01-15"
   }
  ],
  "episodes": [

@@ -52,7 +52,8 @@
     "rex": {"name": "Rex", "tag": "Cái tháp cao nhất thị trấn", "bio": "Điềm tĩnh, tốt bụng, ít lời, và có hơn 300 khối. Cả thị trấn nghĩ cậu là kẻ nói dối nhiều nhất từ trước tới nay. Đọc chữ trên mấy khối đó rồi hẵng kết luận.", "series": "Strange Rules"},
     "viv": {"name": "Viv Goldwell", "tag": "Cô bé có lời nói dối mạ vàng", "bio": "Tự tin, hiếu thắng, hơi thích khoe. Các khối của cô được sơn vàng cho trông như cúp.", "series": "Zero Blocks"},
     "mayor": {"name": "Thị trưởng Plumb", "tag": "Người đặt luật", "bio": "Vui vẻ, điệu đà, mê thông báo. Luật mới nào của thị trấn cũng \"vui\". Dân thị trấn thì không chắc lắm.", "series": "Strange Rules"},
-    "gus": {"name": "Ông Gus", "tag": "Người quét khối", "bio": "Sáng nào cũng quét quảng trường, nói chậm, toàn câu khó hiểu. Chiếc mũ len không bao giờ rời đầu ông. À, gần như không bao giờ.", "series": "Brickhaven Mysteries"}
+    "gus": {"name": "Ông Gus", "tag": "Người quét khối", "bio": "Sáng nào cũng quét quảng trường, nói chậm, toàn câu khó hiểu. Chiếc mũ len không bao giờ rời đầu ông. À, gần như không bao giờ.", "series": "Brickhaven Mysteries"},
+    "truong": {"name": "Truong", "tag": "Hai mươi tuổi, không một khối", "bio": "Ồn ào, vui tính, không lúc nào chịu đứng yên: mùa đông trượt băng và chơi khúc côn cầu trên hồ, mùa hè đá bóng và chạy bộ. Trên đầu không có lấy một khối, nên cả thị trấn tin anh chưa từng nói dối. Xem chuyện gì xảy ra khi anh hứa một câu.", "series": "Strange Rules"}
   },
   "episodes": {
     "1": {"title": "Cậu bé không có khối nào", "logline": "Đứa trẻ nào ở Brickhaven cũng đội một tháp khối nói dối. Milo thì không có khối nào. Juno chắc chắn cậu đang giấu gì đó."},
