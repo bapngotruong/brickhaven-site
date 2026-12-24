@@ -91,6 +91,7 @@
       "title": "Cửa hàng Brickhaven",
       "intro": "Game, hình nền, sticker và đồ lưu niệm từ thị trấn nơi mỗi lời nói dối thành một khối.",
       "browse": "Xem cửa hàng",
+      "photo": "Xem ảnh: {name}",
       "sl": {"label": "Sản phẩm nổi bật", "prev": "Sản phẩm trước", "next": "Sản phẩm sau", "pause": "Tạm dừng trình chiếu", "play": "Chạy tiếp trình chiếu", "goto": "Xem sản phẩm {n}", "view": "Xem món này"},
       "see_all": "Xem hết",
       "view": "Xem",

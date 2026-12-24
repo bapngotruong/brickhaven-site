@@ -171,3 +171,4 @@ button.btn{font:inherit;font-weight:900;cursor:pointer}
 
 /* slider: the no-JS scroll row snaps; once it is a stage, stop snapping or the browser re-snaps it 280px off-centre on load */
 .sl-on .sl-stage{scroll-snap-type:none}.sl-on .sl-card{scroll-snap-align:none}
+.sl-dots button{position:relative}.sl-dots button::before{content:"";position:absolute;inset:-8px -6px}   /* 24px tap area around each small dot */

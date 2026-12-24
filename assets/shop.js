@@ -182,7 +182,7 @@
       c.setAttribute('data-pos', Math.abs(d) > 2 ? (d > 0 ? 3 : -3) : d);
       c.setAttribute('tabindex', d === 0 ? '0' : '-1'); c.setAttribute('aria-hidden', d === 0 ? 'false' : 'true');
     });
-    titles.forEach(function (t, k) { t.classList.remove('out'); if (k === prev && prev !== cur) t.classList.add('out'); t.classList.toggle('on', k === cur); t.setAttribute('tabindex', k === cur ? '0' : '-1'); });
+    titles.forEach(function (t, k) { t.classList.remove('out'); if (k === prev && prev !== cur) t.classList.add('out'); t.classList.toggle('on', k === cur); t.setAttribute('tabindex', k === cur ? '0' : '-1'); t.setAttribute('aria-hidden', k === cur ? 'false' : 'true'); });
     dots.forEach(function (b, k) { b.setAttribute('aria-current', k === cur ? 'true' : 'false'); });
   }
   function go(step, byUser) { show(cur + step, step, byUser); if (byUser) restart(); }

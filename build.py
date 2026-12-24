@@ -72,18 +72,21 @@ def build(lang):
         if not vi: return dict(e,orig=None)
         t=VI.get('specials',{}).get(e['id'],{}); return dict(e,title=t.get('title',e['title']),orig=e['title'],logline=t.get('logline',e.get('logline','')) if e.get('logline') else '')
     def cast(c): return dict(c,**VI['cast'].get(c['id'],{})) if vi else c
+    OGIMG='<meta property="og:image" content="{url}assets/img/banner.jpg"><meta property="og:image:width" content="1600"><meta property="og:image:height" content="900">'   # product pages bring their own
+    NOINDEX={'cart.html','checkout.html','order.html','track.html','download.html','email-sample.html','account.html','admin.html'}
     def page(fn,title,body,head=''):
         cur='shop.html' if fn not in PAGES and head else fn   # shop sub-pages highlight Shop
         nav=''.join(f'<a href="{h}"{" aria-current=\"page\"" if h==cur else ""}>{U["nav"][h]}</a>' for h in NAV)
         if head and not SHOP_ON: head='<meta name="robots" content="noindex">'+head
+        if fn in NOINDEX and 'noindex' not in head: head='<meta name="robots" content="noindex">'+head   # carts, orders, downloads: nothing for search engines
         other=f'../{fn}' if vi else f'vi/{fn}'; url=S['url'].rstrip('/')+'/'
         sw=f'<a class="lang" href="{other}" hreflang="{"en" if vi else "vi"}" lang="{"en" if vi else "vi"}">{U["switch_label"]}</a>'
         soc=''.join(f'<a href="{E(S["links"][k])}" rel="noopener">{t}</a>' for k,t in SOCIAL if S['links'].get(k))
         desc=rule+' '+slogan
         return f'''<!DOCTYPE html><html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{E(title)}</title><meta name="description" content="{E(desc)}">
-<link rel="alternate" hreflang="en" href="{url}{fn}"><link rel="alternate" hreflang="vi" href="{url}vi/{fn}">
-<meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}"><meta property="og:image" content="{url}assets/img/banner.jpg"><meta property="og:image:width" content="1600"><meta property="og:image:height" content="900"><meta property="og:url" content="{url}{"vi/" if vi else ""}{"" if fn=="index.html" else fn[:-5]}"><meta property="og:type" content="website"><meta property="og:site_name" content="Brickhaven Tales"><meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="{url}{"vi/" if vi else ""}{fn}"><link rel="alternate" hreflang="en" href="{url}{fn}"><link rel="alternate" hreflang="vi" href="{url}vi/{fn}"><link rel="alternate" hreflang="x-default" href="{url}{fn}">
+<meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}">{"" if "og:image" in head else OGIMG.format(url=url)}<meta property="og:url" content="{url}{"vi/" if vi else ""}{"" if fn=="index.html" else fn[:-5]}"><meta property="og:type" content="website"><meta property="og:site_name" content="Brickhaven Tales"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="{P}assets/img/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="{P}assets/img/favicon-32.png"><link rel="icon" type="image/png" sizes="192x192" href="{P}assets/img/favicon-192.png"><link rel="apple-touch-icon" href="{P}assets/img/apple-touch-icon.png"><link rel="stylesheet" href="{P}assets/style.css?v={VER["style.css"]}">{head}</head><body class="p-{fn[:-5]}">
 <header class="top"><a class="brand" href="index.html"><img src="{P}assets/img/logo-icon.png" alt="" width="44" height="44"><span>Brickhaven Tales</span></a><nav>{nav}{sw}</nav></header>
 <main>{body}</main>
@@ -188,5 +191,28 @@ for e in SP_SOON:
     if os.path.exists(f): os.remove(f)
 build('en'); build('vi')
 open(os.path.join(OUT,'.nojekyll'),'w').close()
+# search engines: sitemap of the public pages (both languages), robots.txt, and a friendly 404
+_base=S['url'].rstrip('/')+'/'
+def _loc(rel): return _base+(rel[:-len('index.html')] if rel.endswith('index.html') else rel[:-5])
+_rel=[]
+for _d,_pre in ((OUT,''),(os.path.join(OUT,'vi'),'vi/')):
+    for _f in sorted(os.listdir(_d)):
+        if not _f.endswith('.html'): continue
+        _h=open(os.path.join(_d,_f),encoding='utf-8').read(4000)
+        if 'noindex' not in _h and 'http-equiv="refresh"' not in _h: _rel.append(_pre+_f)
+_rel.sort(key=lambda r:(r.replace('vi/',''),r.startswith('vi/')))
+_sm=''.join(f'<url><loc>{_loc(r)}</loc><xhtml:link rel="alternate" hreflang="en" href="{_loc(r.replace("vi/",""))}"/><xhtml:link rel="alternate" hreflang="vi" href="{_loc("vi/"+r.replace("vi/",""))}"/></url>' for r in _rel)
+open(os.path.join(OUT,'sitemap.xml'),'w',encoding='utf-8').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">'+_sm+'</urlset>\n')
+open(os.path.join(OUT,'robots.txt'),'w').write(f'User-agent: *\nAllow: /\nSitemap: {_base}sitemap.xml\n')
+_home=open(os.path.join(OUT,'index.html'),encoding='utf-8').read()
+_nf=('<section class="about"><h1>Page not found</h1><p>This page is not here. Maybe it was a lie and it popped.</p>'
+     '<p lang="vi"><b>Không tìm thấy trang.</b> Trang này không có ở đây. Chắc là một lời nói dối và nó đã nổ mất rồi.</p><p><a class="btn" href="/">Home</a> <a class="btn ghost" href="/vi/" lang="vi">Trang chủ</a></p></section>')
+_nf=re.sub(r'<main>.*</main>','<main>'+_nf.replace('\\','\\\\')+'</main>',_home,flags=re.S)
+_nf=re.sub(r'<title>[^<]*</title>','<title>Page not found – Brickhaven Tales</title><meta name="robots" content="noindex">',_nf,count=1)
+_nf=re.sub(r'(href|src)="(?!https?:|/|#|mailto:)([^"]*)"',r'\1="/\2"',_nf)   # a 404 can be served at any depth: make links absolute
+_nf=_nf.replace('href="/./"','href="/"')
+_nf=re.sub(r' aria-current="page"','',_nf)   # no menu item is the current page
+_nf=re.sub(r'<link rel="(canonical|alternate)"[^>]*>|<meta property="og:url"[^>]*>','',_nf)   # a 404 has no address of its own
+open(os.path.join(OUT,'404.html'),'w',encoding='utf-8').write(_nf)
 shutil.copy(os.path.join(ROOT,'assets','img','favicon.ico'),os.path.join(OUT,'favicon.ico'))   # browsers also ask for /favicon.ico
 print(f'built {OUT} (en + vi): {len(OUTS)} public episodes, {len(SOON)} upcoming, {len(SP_OUT)}+{len(SP_SOON)} long videos (as of {now:%Y-%m-%d %H:%M} GMT+7)')

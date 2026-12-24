@@ -18,6 +18,7 @@ EN = {
     'browse': 'Browse the shop', 'see_all': 'See all', 'view': 'View',
     'sl': {'label': 'Featured products', 'prev': 'Previous product', 'next': 'Next product', 'pause': 'Pause the slideshow', 'play': 'Play the slideshow',
            'goto': 'Show product {n}', 'view': 'See this'},
+    'photo': 'Show photo: {name}',
     'soon_note': 'The shop is opening soon. You can look around and fill a cart; payment happens on itch.io, Ko-fi, Shopee or TikTok Shop once those stores are live. This website never takes payment and never asks for your name, email or address.',
     'how_title': 'How buying works', 'how': [
         'Add things to your cart. The cart is saved only in this browser.',
@@ -245,8 +246,8 @@ def pages(root, S, VI, vi, now, VN):
     for p in prods:
         cat = next(c for c in cats if c['id'] == p['category'])
         st = U['stores'][p['platform']]
-        gallery = [p['image']] + [vimg(p, v) for v in p['variants'] if vimg(p, v) != p['image']]
-        thumbs = ''.join(f'<button type="button" class="thumb" data-img="{P}{E(g)}">{img(g, "", w=120, h=120)}</button>' for g in gallery) if len(gallery) > 1 else ''
+        gallery = [(p['image'], p['name'])] + [(vimg(p, v), v['name']) for v in p['variants'] if vimg(p, v) != p['image']]
+        thumbs = ''.join(f'<button type="button" class="thumb" data-img="{P}{E(g)}" aria-label="{E(U["photo"].format(name=n))}">{img(g, "", w=120, h=120)}</button>' for g, n in gallery) if len(gallery) > 1 else ''
         pr = price(p['price'], p.get('price_note'))
         cmp = f' <s class="compare">{E(price(p["compare_at"]))}</s> <span class="cmpnote">{E(p.get("compare_note", ""))}</span>' if p.get('compare_at') else ''
         vpick = ''
@@ -281,7 +282,9 @@ def pages(root, S, VI, vi, now, VN):
                 f'<div class="pinfo"><span class="store">{E(U["pay"]["sold_vqr"].format(store=st) if pay_on and p["category"] in ("digital", "print") and p["platform"] != "free" else U["sold_on"] + " " + st)}</span><h1>{E(p["name"])}</h1><p class="lead">{E(p["summary"])}</p>'
                 f'<p class="price big" data-price data-usd="{"" if p["price"] is None else p["price"]}">{E(pr)}{cmp}</p>' + (f'<p class="vnd" data-vnd hidden><span>{E(U["pay"]["vnd_label"])}:</span> <b></b></p>' if pay_on and p['category'] in ('digital', 'print') and p['platform'] != 'free' else '') + f'<form class="buy" onsubmit="return false">{vpick}{action}</form>'
                 f'<h2>{E(U["details"])}</h2><ul>' + ''.join(f'<li>{E(x)}</li>' for x in p['details']) + f'</ul>{perks}<h2>{E(U["delivery"])}</h2><p>{E(delivery)}</p>{skus}</div></section>' + legal + data_tag)
-        out.append((f'product-{p["slug"]}.html', p['name'], body, head))
+        og = (f'<meta property="og:image" content="{S["url"].rstrip("/")}/{E(p["image"])}"><meta property="og:image:width" content="900"><meta property="og:image:height" content="900">'
+              if os.path.exists(os.path.join(root, p['image'])) else '')   # share previews show the product
+        out.append((f'product-{p["slug"]}.html', p['name'], body, og + head))
     # ---------------------------------------------------------------- browser-only pages (filled in by assets/shop.js)
     for fn, key, title in [('cart.html', 'cart', U['cart']), ('checkout.html', 'checkout', U['checkout']), ('order.html', 'order', U['order']),
                            ('download.html', 'download', U['download']), ('track.html', 'track', U['track']), ('email-sample.html', 'email', U['email'])]:
