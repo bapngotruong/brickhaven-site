@@ -20,16 +20,17 @@ const show=(i,push)=>{const dir=i<cur?-1:1;cur=(i+N)%N;
 /* autoplay */
 let userPaused=RM,hover=false,focus=false,touchUntil=0,timer=null;
 const running=()=>!userPaused&&!hover&&!focus&&!document.hidden&&Date.now()>=touchUntil;
-const tick=()=>{if(running())show(cur+1,0);};
+const live=z.querySelector('.cz-infos');
+const tick=()=>{if(running()){live.setAttribute('aria-live','off');show(cur+1,0);}};   /* screen readers are not interrupted every 5 s */
 const restart=()=>{clearInterval(timer);timer=setInterval(tick,EVERY)};
 const setPlay=()=>{play.classList.toggle('paused',userPaused);play.setAttribute('aria-label',userPaused?play.dataset.play:play.dataset.pause)};
 play.onclick=()=>{userPaused=!userPaused;setPlay();restart()};
 z.addEventListener('mouseenter',()=>hover=true);z.addEventListener('mouseleave',()=>{hover=false;restart()});
-z.addEventListener('focusin',()=>focus=true);z.addEventListener('focusout',e=>{if(!z.contains(e.relatedTarget)){focus=false;restart()}});
+z.addEventListener('focusin',e=>{focus=e.target.matches(':focus-visible')});   /* keyboard focus only: a mouse click also leaves focus behind */z.addEventListener('focusout',e=>{if(!z.contains(e.relatedTarget)){focus=false;restart()}});
 z.addEventListener('touchstart',()=>{touchUntil=Date.now()+8000;restart()},{passive:true});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)restart()});
 /* manual controls */
-const go=i=>{show(i,1);restart()};
+const go=i=>{live.setAttribute('aria-live','polite');show(i,1);restart()};
 z.querySelector('.cz-prev').onclick=()=>go(cur-1);z.querySelector('.cz-next').onclick=()=>go(cur+1);
 [...dots,...rows,...cards].forEach(b=>b.addEventListener('click',()=>{if(+b.dataset.i!==cur)go(+b.dataset.i)}));
 z.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){go(cur-1);e.preventDefault()}if(e.key==='ArrowRight'){go(cur+1);e.preventDefault()}});
