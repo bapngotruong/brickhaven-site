@@ -48,3 +48,9 @@ The site is a shop window only. It takes no payment and sends no names, emails o
 
 ## GitHub Pages
 GitHub Pages on a free account needs a public repository. In Settings → Pages, set Source to "GitHub Actions".
+
+### Custom domain
+The site is served at https://brickhaventales.com/ (domain registered 24/12/2026 at Mat Bao, expires 24/12/2027).
+The domain is set in Settings → Pages → Custom domain (with a GitHub Actions deploy no `CNAME` file is needed) and verified in the account's Pages settings.
+DNS: four `A` and four `AAAA` records at `@` pointing to GitHub Pages, `CNAME www → bapngotruong.github.io`, plus the `_github-pages-challenge-bapngotruong` TXT record. Keep `site.url` in `data/site.json` in step with the domain.
+`brickhaventales.cloud` only forwards to the `.com`.
