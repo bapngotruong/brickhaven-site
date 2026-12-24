@@ -39,7 +39,16 @@
       "Muốn chào tụi mình? Nhắn tin qua bất kỳ kênh mạng xã hội nào ở cuối trang."
     ],
     "footer": "Toàn bộ nhân vật, câu chuyện và thị trấn Brickhaven đều là sáng tác gốc.",
-    "page_titles": {"episodes.html": "Các tập", "characters.html": "Nhân vật", "game.html": "Brickhaven: Lie or Not?", "shop.html": "Cửa hàng", "about.html": "Giới thiệu"}
+    "page_titles": {"episodes.html": "Các tập", "characters.html": "Nhân vật", "game.html": "Brickhaven: Lie or Not?", "shop.html": "Cửa hàng", "about.html": "Giới thiệu"},
+    "date_time": "{date}, {time}",
+    "arrives": "Ra mắt {date}",
+    "someone_new": "Một nhân vật mới sắp tới Brickhaven.",
+    "prev_char": "Nhân vật trước",
+    "next_char": "Nhân vật sau",
+    "pause_auto": "Tạm dừng tự chuyển",
+    "play_auto": "Tiếp tục tự chuyển",
+    "whole_town": "Cả thị trấn",
+    "language": "Ngôn ngữ"
   },
   "series": {
     "Zero Blocks": "Milo, Viv, và một lời nói dối thật ra đáng giá bao nhiêu.",
@@ -95,6 +104,9 @@
       "intro": "Game, hình nền, sticker và đồ lưu niệm từ thị trấn nơi mỗi lời nói dối thành một khối.",
       "browse": "Xem cửa hàng",
       "photo": "Xem ảnh: {name}",
+      "need_js": "Cần bật JavaScript để dùng giỏ hàng.",
+      "need_js_page": "Trang này cần bật JavaScript.",
+      "from": "từ {price}",
       "sl": {"label": "Sản phẩm nổi bật", "prev": "Sản phẩm trước", "next": "Sản phẩm sau", "pause": "Tạm dừng trình chiếu", "play": "Chạy tiếp trình chiếu", "goto": "Xem sản phẩm {n}", "view": "Xem món này"},
       "see_all": "Xem hết",
       "view": "Xem",
@@ -193,6 +205,7 @@
         "em_bye": "Mỗi lời nói dối là một khối. Mỗi đơn hàng giúp làm ra tập tiếp theo.",
         "em_sig": "Brickhaven Tales",
         "direct_title": "Thanh toán sắp mở",
+        "per_month": "mỗi tháng",
         "item": "Món"
       },
       "pay": {
@@ -396,6 +409,7 @@
           "Dán laptop, ốp điện thoại, bình nước, sổ tay đều được."
         ],
         "variants": {
+          "STK-GUS": "Ông Gus",
           "STK-MAYOR": "Thị trưởng Plumb",
           "STK-313": "Huy hiệu \"313\"",
           "STK-LIE": "Huy hiệu \"Every Lie = 1 Block\"",
@@ -424,6 +438,7 @@
           "Khoảng 5-6 cm, kèm khoen và móc kim loại."
         ],
         "variants": {
+          "KEY-GUS": "Ông Gus",
           "KEY-MAYOR": "Thị trưởng Plumb"
         }
       },
@@ -435,6 +450,7 @@
           "Cao khoảng 12 cm, đế 6 x 3 cm."
         ],
         "variants": {
+          "STD-GUS": "Ông Gus",
           "STD-MAYOR": "Thị trưởng Plumb"
         }
       },
@@ -446,6 +462,7 @@
           "Mặt trước cán mờ, mặt sau viết được."
         ],
         "variants": {
+          "PC-GUS": "Ông Gus",
           "PC-MAYOR": "Thị trưởng Plumb"
         }
       },
@@ -476,6 +493,7 @@
           "Gửi dạng cuộn."
         ],
         "variants": {
+          "POS-GUS": "Ông Gus",
           "POS-CAST": "Cả nhóm",
           "POS-MAYOR": "Thị trưởng Plumb"
         }

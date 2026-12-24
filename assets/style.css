@@ -301,3 +301,25 @@ html{overflow-x:clip}
 /* dots: 12px to look at, 24px+ to tap */
 .cz-dots button{position:relative}
 .cz-dots button::before{content:"";position:absolute;inset:-8px -6px}
+/* language menu (5 languages): a pill like the old switch link, opening a small list */
+.langs{position:relative;display:flex;align-items:center}
+.langs>summary{list-style:none;cursor:pointer;user-select:none;-webkit-user-select:none;padding:4px 12px;transition:transform var(--press) var(--ease-out)}
+.langs>summary::-webkit-details-marker{display:none}
+.langs>summary::after{content:"▾";margin-left:5px;font-size:.8em}
+.langs[open]>summary::after{content:"▴"}
+.langs ul{position:absolute;right:0;top:calc(100% + 8px);z-index:30;margin:0;padding:6px;list-style:none;min-width:150px;
+ background:var(--surface);border:3px solid var(--line);border-radius:16px;box-shadow:var(--shadow)}
+.langs li a{display:block;padding:8px 12px;border-radius:10px;white-space:nowrap}
+.langs li a[aria-current=true]{background:var(--amber);color:var(--line)}
+@media (hover:hover){.langs li a:hover:not([aria-current=true]){background:var(--surface2)}}
+/* Chinese, Japanese, Korean: our display fonts have no CJK glyphs, so headings use Baloo 2 for Latin and the system's rounded/bold CJK font;
+   no fake italics (CJK fonts have none) */
+html[lang=zh]{--cjk:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC","Noto Sans CJK SC",sans-serif}
+html[lang=ja]{--cjk:"Hiragino Maru Gothic ProN","Hiragino Sans","Yu Gothic","Meiryo","Noto Sans JP","Noto Sans CJK JP",sans-serif}
+html[lang=ko]{--cjk:"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Noto Sans CJK KR",sans-serif}
+html:is([lang=zh],[lang=ja],[lang=ko]) body{font-family:"Nunito",var(--cjk)}
+html:is([lang=zh],[lang=ja],[lang=ko]) :is(h1,h2,h3,.cz-t b,.cz-name,.sl-name,.sl-name i){font-family:"Baloo 2",var(--cjk);font-weight:800;letter-spacing:0;line-height:1.25}
+html:is([lang=zh],[lang=ja],[lang=ko]) :is(i,em,.tagline,.cz-t i,.cz-t small){font-style:normal}
+html[lang=ko] body{word-break:keep-all;overflow-wrap:anywhere}
+html:is([lang=zh],[lang=ja],[lang=ko]) .hero h1{font-size:clamp(1.9rem,3.6vw,3rem);line-height:1.3}
+html[lang=ja] :is(h1,h2,h3,p){word-break:auto-phrase;overflow-wrap:anywhere}   /* Chrome breaks Japanese at phrase boundaries; a phrase longer than the line may still break */

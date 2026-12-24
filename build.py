@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Build the Brickhaven Tales website into ./site (static HTML, no dependencies).
-English pages at the root, Vietnamese pages in ./site/vi (text from data/vi.json).
+English pages at the root; every other language in ./site/<lang> with its text in data/<lang>.json
+(same keys as data/vi.json; anything missing falls back to English).
 Episodes are only listed as watchable once they are public (07:00 Asia/Ho_Chi_Minh on their date);
 upcoming ones show just the title and date, so the site never spoils an episode early.
 Usage: python3 build.py [--now 2026-12-30T08:00]"""
@@ -9,7 +10,15 @@ from datetime import datetime, timedelta, timezone
 ROOT=os.path.dirname(os.path.abspath(__file__)); OUT=os.path.join(ROOT,'site')
 VN=timezone(timedelta(hours=7))
 D=json.load(open(os.path.join(ROOT,'data','site.json'),encoding='utf-8'))
-VI=json.load(open(os.path.join(ROOT,'data','vi.json'),encoding='utf-8'))
+LANGS=['en','vi','zh','ja','ko']   # English at the root, the rest in a folder each
+LANG_NAMES={'en':'English','vi':'Tiếng Việt','zh':'中文','ja':'日本語','ko':'한국어'}
+TR={l:json.load(open(os.path.join(ROOT,'data',f'{l}.json'),encoding='utf-8')) for l in LANGS[1:]}
+VI=TR['vi']
+DATEF={'en':'%-d %b %Y','vi':'%d/%m/%Y','zh':'%Y年%-m月%-d日','ja':'%Y年%-m月%-d日','ko':'%Y년 %-m월 %-d일'}
+BDAYF={'en':'%-d %B','vi':'%d/%m','zh':'%-m月%-d日','ja':'%-m月%-d日','ko':'%-m월 %-d일'}
+def deep(a,b):   # b over a, dict by dict, so a translation may leave keys out
+    if isinstance(a,dict) and isinstance(b,dict): return {**a,**{k:deep(a.get(k),v) for k,v in b.items()}}
+    return a if b is None else b
 now=datetime.now(VN)
 if '--now' in sys.argv: now=datetime.fromisoformat(sys.argv[sys.argv.index('--now')+1]).replace(tzinfo=VN)
 def public_at(e): return datetime.fromisoformat(e['date']+'T07:00').replace(tzinfo=VN)
@@ -45,7 +54,11 @@ EN_UI={'nav':dict(zip(PAGES,['Home','Episodes','Characters','Game','Shop','About
  'game_label':'Game · Coming soon','game_title':'Brickhaven: Lie or Not?',
  'game_intro':['A quick game for your phone, set in Brickhaven. A townsperson says one thing. You decide: truth or lie?',
   'If it was a lie, a glowing block drops onto their head, with their words carved on it. If it was true, nothing happens. Every answer comes with the rule behind it.'],
- 'game_soon':'Coming soon. Follow the channel to hear when you can play.','game_itch':'Get it on itch.io','redirect':'The shop is closed for now. Taking you to the home page…'}
+ 'game_soon':'Coming soon. Follow the channel to hear when you can play.','game_itch':'Get it on itch.io','redirect':'The shop is closed for now. Taking you to the home page…',
+ 'date_time':'{date}, {time}','arrives':'Arrives {date}','someone_new':'Someone new is coming to Brickhaven.','prev_char':'Previous character','next_char':'Next character',
+ 'pause_auto':'Pause autoplay','play_auto':'Resume autoplay','whole_town':'The whole town','language':'Language'}
+
+LANGJS="<script>document.addEventListener('click',function(e){var d=document.querySelector('details.langs[open]');if(d&&!d.contains(e.target))d.removeAttribute('open')});document.addEventListener('keydown',function(e){var d=document.querySelector('details.langs[open]');if(d&&e.key==='Escape'){d.removeAttribute('open');d.querySelector('summary').focus()}})</script>"   # closes the language menu on an outside click or Escape
 
 def clean_urls(html):
     # Links without ".html": GitHub Pages serves shop.html for /shop and index.html for a folder. Files keep their names.
@@ -61,17 +74,18 @@ def clean_urls(html):
     return re.sub(r'(href)="([^"]*)"',fix,html)
 
 def build(lang):
-    vi=lang=='vi'; U=VI['ui'] if vi else EN_UI; P='../' if vi else ''   # P: path back to the site root
-    rule=VI['site']['rule'] if vi else S['rule']; slogan=VI['site']['slogan'] if vi else S['slogan']
+    vi=lang=='vi'; loc=lang!='en'; L=TR.get(lang,{})   # loc: a translated page, in its own folder
+    U=deep(EN_UI,L.get('ui',{})); P='../' if loc else ''   # P: path back to the site root
+    rule=L.get('site',{}).get('rule',S['rule']); slogan=L.get('site',{}).get('slogan',S['slogan'])
     def fmt(d):
-        x=datetime.fromisoformat(d); return x.strftime('%d/%m/%Y') if vi else x.strftime('%-d %b %Y')
+        return datetime.fromisoformat(d).strftime(DATEF[lang])
     def ep(e):   # localised copy of an episode (title, original title, logline)
-        if not vi: return dict(e,orig=None)
-        t=VI['episodes'].get(str(e['n']),{}); return dict(e,title=t.get('title',e['title']),orig=e['title'],logline=t.get('logline',e.get('logline','')) if e.get('logline') else '')
+        if not loc: return dict(e,orig=None)
+        t=L.get('episodes',{}).get(str(e['n']),{}); return dict(e,title=t.get('title',e['title']),orig=e['title'],logline=t.get('logline',e.get('logline','')) if e.get('logline') else '')
     def sp(e):   # localised copy of a long video
-        if not vi: return dict(e,orig=None)
-        t=VI.get('specials',{}).get(e['id'],{}); return dict(e,title=t.get('title',e['title']),orig=e['title'],logline=t.get('logline',e.get('logline','')) if e.get('logline') else '')
-    def cast(c): return dict(c,**VI['cast'].get(c['id'],{})) if vi else c
+        if not loc: return dict(e,orig=None)
+        t=L.get('specials',{}).get(e['id'],{}); return dict(e,title=t.get('title',e['title']),orig=e['title'],logline=t.get('logline',e.get('logline','')) if e.get('logline') else '')
+    def cast(c): return dict(c,**L.get('cast',{}).get(c['id'],{})) if loc else c
     OGIMG='<meta property="og:image" content="{url}assets/img/banner.jpg"><meta property="og:image:width" content="1600"><meta property="og:image:height" content="900">'   # product pages bring their own
     NOINDEX={'cart.html','checkout.html','order.html','track.html','download.html','email-sample.html','account.html','admin.html'}
     def page(fn,title,body,head=''):
@@ -79,18 +93,22 @@ def build(lang):
         nav=''.join(f'<a href="{h}"{" aria-current=\"page\"" if h==cur else ""}>{U["nav"][h]}</a>' for h in NAV)
         if head and not SHOP_ON: head='<meta name="robots" content="noindex">'+head
         if fn in NOINDEX and 'noindex' not in head: head='<meta name="robots" content="noindex">'+head   # carts, orders, downloads: nothing for search engines
-        other=f'../{fn}' if vi else f'vi/{fn}'; url=S['url'].rstrip('/')+'/'
-        sw=f'<a class="lang" href="{other}" hreflang="{"en" if vi else "vi"}" lang="{"en" if vi else "vi"}">{U["switch_label"]}</a>'
+        url=S['url'].rstrip('/')+'/'; pre='' if not loc else lang+'/'
+        def rel(l): return (P if l=='en' else f'{P}{l}/')+fn   # this page in language l, relative to here
+        sw=(f'<details class="langs"><summary class="lang" aria-label="{E(U["language"])}: {LANG_NAMES[lang]}"><span aria-hidden="true">🌐</span> {LANG_NAMES[lang]}</summary><ul>'
+            +''.join(f'<li><a href="{rel(l)}" hreflang="{l}" lang="{l}"{" aria-current=\"true\"" if l==lang else ""}>{LANG_NAMES[l]}</a></li>' for l in LANGS)+'</ul></details>')
+        alts=''.join(f'<link rel="alternate" hreflang="{l}" href="{url}{"" if l=="en" else l+"/"}{fn}">' for l in LANGS)
         soc=''.join(f'<a href="{E(S["links"][k])}" rel="noopener">{t}</a>' for k,t in SOCIAL if S['links'].get(k))
         desc=rule+' '+slogan
         return f'''<!DOCTYPE html><html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{E(title)}</title><meta name="description" content="{E(desc)}">
-<link rel="canonical" href="{url}{"vi/" if vi else ""}{fn}"><link rel="alternate" hreflang="en" href="{url}{fn}"><link rel="alternate" hreflang="vi" href="{url}vi/{fn}"><link rel="alternate" hreflang="x-default" href="{url}{fn}">
-<meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}">{"" if "og:image" in head else OGIMG.format(url=url)}<meta property="og:url" content="{url}{"vi/" if vi else ""}{"" if fn=="index.html" else fn[:-5]}"><meta property="og:type" content="website"><meta property="og:site_name" content="Brickhaven Tales"><meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="{url}{pre}{fn}">{alts}<link rel="alternate" hreflang="x-default" href="{url}{fn}">
+<meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}">{"" if "og:image" in head else OGIMG.format(url=url)}<meta property="og:url" content="{url}{pre}{"" if fn=="index.html" else fn[:-5]}"><meta property="og:type" content="website"><meta property="og:site_name" content="Brickhaven Tales"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="{P}assets/img/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="{P}assets/img/favicon-32.png"><link rel="icon" type="image/png" sizes="192x192" href="{P}assets/img/favicon-192.png"><link rel="apple-touch-icon" href="{P}assets/img/apple-touch-icon.png"><link rel="stylesheet" href="{P}assets/style.css?v={VER["style.css"]}">{head}</head><body class="p-{fn[:-5]}">
 <header class="top"><a class="brand" href="index.html"><img src="{P}assets/img/logo-icon.png" alt="" width="44" height="44"><span>Brickhaven Tales</span></a><nav>{nav}{sw}</nav></header>
 <main>{body}</main>
 <footer><div class="soc">{soc}</div><p>{E(U["footer"])} © {now.year} Brickhaven Tales.</p></footer>
+{LANGJS}
 </body></html>'''
     def lp(e): return f'<p>{E(e["logline"])}</p>' if e.get('logline') else ''
     def ep_card(e):
@@ -104,17 +122,17 @@ def build(lang):
         return (f'<a class="ep wide" href="https://www.youtube.com/watch?v={E(e["youtube"])}" rel="noopener">{img}<div class="epb"><span class="num">{U["long_label"].format(len=e["length"])}</span>'
                 f'<h3>{E(e["title"])}</h3>{orig}{lp(e)}</div></a>')
     def sp_soon_row(e):
-        e=sp(e); return f'<li><span class="num">{U["long_label"].format(len=e["length"])}</span> <b>{E(e["title"])}</b> <span class="date">{fmt(e["date"])}, {U["time"]}</span></li>'
+        e=sp(e); return f'<li><span class="num">{U["long_label"].format(len=e["length"])}</span> <b>{E(e["title"])}</b> <span class="date">{U["date_time"].format(date=fmt(e["date"]),time=U["time"])}</span></li>'
     def soon_row(e):   # title + date only: no logline before release
-        e=ep(e); return f'<li><span class="num">{U["episode"].format(n=e["n"])}</span> <b>{E(e["title"])}</b> <span class="date">{fmt(e["date"])}, {U["time"]}</span></li>'
+        e=ep(e); return f'<li><span class="num">{U["episode"].format(n=e["n"])}</span> <b>{E(e["title"])}</b> <span class="date">{U["date_time"].format(date=fmt(e["date"]),time=U["time"])}</span></li>'
     def cast_card(c,full=False):
         if c.get('mystery'):
-            d=fmt(c['mystery']); tg=f'Ra mắt {d}' if vi else f'Arrives {d}'
+            d=fmt(c['mystery']); tg=U['arrives'].format(date=d)
             return (f'<div class="cast"><img src="{P}assets/img/cast/mystery.png" alt="???" loading="lazy"><h3>???</h3>'
-                    f'<p class="tagline">{E(tg)}</p>{"<p>"+E("Một nhân vật mới sắp tới Brickhaven." if vi else "Someone new is coming to Brickhaven.")+"</p>" if full else ""}</div>')
+                    f'<p class="tagline">{E(tg)}</p>{"<p>"+E(U["someone_new"])+"</p>" if full else ""}</div>')
         c=cast(c); bio=f'<p>{E(c["bio"])}</p>' if full else ''
         if full and c.get('birthday'):   # day and month only: birth years would spoil the 1966 flashback
-            b=datetime.fromisoformat('2024-'+c['birthday']); bd=b.strftime('%d/%m') if vi else b.strftime('%-d %B')
+            b=datetime.fromisoformat('2024-'+c['birthday']); bd=b.strftime(BDAYF[lang])
             bio+=f'<p class="bday">{U["birthday"]}: {bd}</p>'
         return (f'<div class="cast"><img src="{P}assets/img/cast/{c["id"]}.png" alt="{E(c["name"])}" loading="lazy"><h3>{E(c["name"])}</h3>'
                 f'<p class="tagline">{E(c["tag"])}</p>{bio}{"<span class=tag>"+E(c["series"])+"</span>" if full else ""}</div>')
@@ -122,12 +140,12 @@ def build(lang):
     player=('<div class="player"><div class="tower" aria-hidden="true"><span></span><span></span><span class="drop"></span></div><iframe src="https://www.youtube-nocookie.com/embed/'+E(latest["youtube"])+'" title="'+E(latest["title"])+'" allow="encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe><p>'
             +E(U['latest'].format(n=latest['n'],title=latest['title']))+'</p></div>') if latest else ''
     def rule_html(r):   # the last sentence ("Forever." / "Mãi mãi.") glows like a lie block
-        i=r.rstrip('.').rfind('. ')
-        return E(r) if i<0 else E(r[:i+1])+' <span class="glow">'+E(r[i+2:])+'</span>'
+        m=re.match(r'^(.*(?:\. |。))(.+)$',r)   # also the Chinese/Japanese full stop, which has no space after it
+        return E(r) if not m else E(m.group(1).rstrip(' '))+(' ' if m.group(1).endswith(' ') else '')+'<span class="glow">'+E(m.group(2))+'</span>'
     hero=f'''<section class="hero"><div class="herotext"><h1>{rule_html(rule)}</h1><p class="slogan">{E(slogan)}</p>
 <p><a class="btn" href="{E(S["links"]["youtube"])}" rel="noopener">{U["watch"]}</a> <a class="btn ghost" href="episodes.html">{U["all_eps"]}</a></p></div>
 {player}</section>'''
-    blurb=lambda s: VI['series'].get(s['name'],s['blurb']) if vi else s['blurb']
+    blurb=lambda s: L.get('series',{}).get(s['name'],s['blurb']) if loc else s['blurb']
     soonlist=lambda xs,h: (f'<{h}>{U["soon"]}</{h}><ul class="soon">'+''.join(soon_row(e) for e in xs)+'</ul>') if xs else ''
     home=hero+f'''<section><h2>{U["meet"]}</h2><div class="castrow">{''.join(cast_card(c) for c in CAST)}</div><p class="more"><a href="characters.html">{U["more_chars"]}</a></p></section>
 <section><h2>{U["three_kinds"]}</h2><div class="series">{''.join(f'<div><h3>{E(s["name"])}</h3><p>{E(blurb(s))}</p></div>' for s in D["series"])}</div></section>
@@ -140,12 +158,12 @@ def build(lang):
     def cz_parts(c,i):   # one character in the characters carousel: card picture, info block, list row
         col=CAST_COLORS.get('mystery' if c.get('mystery') else c['id'],'#ffd76a')
         if c.get('mystery'):
-            d=fmt(c['mystery']); name='???'; tag=(f'Ra mắt {d}' if vi else f'Arrives {d}'); img='mystery'; alt='???'
-            body='<p>'+E('Một nhân vật mới sắp tới Brickhaven.' if vi else 'Someone new is coming to Brickhaven.')+'</p>'
+            d=fmt(c['mystery']); name='???'; tag=U['arrives'].format(date=d); img='mystery'; alt='???'
+            body='<p>'+E(U['someone_new'])+'</p>'
         else:
             c=cast(c); name=c['name']; tag=c['tag']; img=c['id']; alt=name; body=f'<p>{E(c["bio"])}</p>'
             if c.get('birthday'):   # day and month only: birth years would spoil the 1966 flashback
-                b=datetime.fromisoformat('2024-'+c['birthday']); body+=f'<p class="bday">{U["birthday"]}: {b.strftime("%d/%m") if vi else b.strftime("%-d %B")}</p>'
+                b=datetime.fromisoformat('2024-'+c['birthday']); body+=f'<p class="bday">{U["birthday"]}: {b.strftime(BDAYF[lang])}</p>'
             body+=f'<span class="tag">{E(c["series"])}</span>'
         src=f'{P}assets/img/cast/{img}.png'; slug='c-'+(c['id'] if not c.get('mystery') else 'new')
         card=f'<button type="button" class="cz-card" data-i="{i}" data-name="{E(name)}" data-it="{E(tag)}" style="--c:{col}" aria-label="{E(name)}" tabindex="-1"><img src="{src}" alt="" draggable="false"{"" if i<2 else " loading=lazy"}></button>'
@@ -155,23 +173,23 @@ def build(lang):
         row=f'<li><button type="button" data-i="{i}" style="--c:{col};--fy:{fy}%"><img src="{src}" alt="" loading="lazy"><span><b>{E(name)}</b><small>{E(tag)}</small></span></button></li>'
         return card,info,row
     P3=[cz_parts(c,i) for i,c in enumerate(CAST)]
-    prev,nxt=('Nhân vật trước','Nhân vật sau') if vi else ('Previous character','Next character')
+    prev,nxt=U['prev_char'],U['next_char']
     chars=f'''<section class="chars"><h1>{U["chars_title"]}</h1><p>{E(U["chars_intro"])}</p>
 <div class="cz" aria-roledescription="carousel" aria-label="{E(U["chars_title"])}">
 <div class="cz-stage" aria-hidden="true"><p class="cz-title"></p><span class="cz-deco d1"></span><span class="cz-deco d2"></span><span class="cz-deco d3"></span>{''.join(x[0] for x in P3)}</div>
-<div class="cz-ctrl"><button type="button" class="cz-prev" aria-label="{prev}">←</button><div class="cz-dots">{''.join(f'<button type="button" data-i="{i}" aria-label="{i+1}"></button>' for i in range(len(CAST)))}</div><button type="button" class="cz-next" aria-label="{nxt}">→</button><button type="button" class="cz-play" aria-label="{"Tạm dừng tự chuyển" if vi else "Pause autoplay"}" data-pause="{"Tạm dừng tự chuyển" if vi else "Pause autoplay"}" data-play="{"Tiếp tục tự chuyển" if vi else "Resume autoplay"}"><span aria-hidden="true"></span></button></div>
+<div class="cz-ctrl"><button type="button" class="cz-prev" aria-label="{prev}">←</button><div class="cz-dots">{''.join(f'<button type="button" data-i="{i}" aria-label="{i+1}"></button>' for i in range(len(CAST)))}</div><button type="button" class="cz-next" aria-label="{nxt}">→</button><button type="button" class="cz-play" aria-label="{E(U["pause_auto"])}" data-pause="{E(U["pause_auto"])}" data-play="{E(U["play_auto"])}"><span aria-hidden="true"></span></button></div>
 <div class="cz-body"><div class="cz-infos" aria-live="polite">{''.join(x[1] for x in P3)}</div>
-<aside class="cz-list"><h2>{"Cả thị trấn" if vi else "The whole town"}</h2><ul>{''.join(x[2] for x in P3)}</ul></aside></div></div>
+<aside class="cz-list"><h2>{E(U["whole_town"])}</h2><ul>{''.join(x[2] for x in P3)}</ul></aside></div></div>
 <script src="{P}assets/chars.js?v={VER["chars.js"]}" defer></script></section>'''
     G=S.get('game',{}); itch=G.get('itch','')
     game=(f'<section class="about"><h1>{E(U["game_title"])}</h1>'+''.join(f'<p>{E(p)}</p>' for p in U['game_intro'])
           +(f'<p><a class="btn" href="{E(itch)}" rel="noopener">{E(U["game_itch"])}</a></p>' if itch else f'<p class="note">{E(U["game_soon"])}</p>')+'</section>')
     about=f'<section class="about"><h1>{U["about_title"]}</h1>'+''.join(f'<p>{E(p)}</p>' for p in U['about'])+'</section>'
-    d=os.path.join(OUT,'vi') if vi else OUT; os.makedirs(d,exist_ok=True)
+    d=os.path.join(OUT,lang) if loc else OUT; os.makedirs(d,exist_ok=True)
     for fn,body in zip([p for p in PAGES if p!='shop.html'],[home,eps,chars,game,about]):
         title=S['name']+' – '+slogan if fn=='index.html' else U['page_titles'][fn]+' – '+S['name']
         open(os.path.join(d,fn),'w',encoding='utf-8').write(clean_urls(page(fn,title,body)))
-    for fn,title,body,head in shop_build.pages(ROOT,S,VI,vi,now,VN):   # shop.html, categories, products, cart and order flow
+    for fn,title,body,head in shop_build.pages(ROOT,S,L,lang,now,VN):   # shop.html, categories, products, cart and order flow
         open(os.path.join(d,fn),'w',encoding='utf-8').write(clean_urls(page(fn,title+' – '+S['name'],body,head)))
 
 if os.path.exists(OUT): shutil.rmtree(OUT)
@@ -189,24 +207,24 @@ for e in SOON:
 for e in SP_SOON:
     f=os.path.join(OUT,'assets','img','specials',f"{e['id']}.jpg")
     if os.path.exists(f): os.remove(f)
-build('en'); build('vi')
+for _l in LANGS: build(_l)
 open(os.path.join(OUT,'.nojekyll'),'w').close()
 # search engines: sitemap of the public pages (both languages), robots.txt, and a friendly 404
 _base=S['url'].rstrip('/')+'/'
 def _loc(rel): return _base+(rel[:-len('index.html')] if rel.endswith('index.html') else rel[:-5])
-_rel=[]
-for _d,_pre in ((OUT,''),(os.path.join(OUT,'vi'),'vi/')):
-    for _f in sorted(os.listdir(_d)):
-        if not _f.endswith('.html'): continue
-        _h=open(os.path.join(_d,_f),encoding='utf-8').read(4000)
-        if 'noindex' not in _h and 'http-equiv="refresh"' not in _h: _rel.append(_pre+_f)
-_rel.sort(key=lambda r:(r.replace('vi/',''),r.startswith('vi/')))
-_sm=''.join(f'<url><loc>{_loc(r)}</loc><xhtml:link rel="alternate" hreflang="en" href="{_loc(r.replace("vi/",""))}"/><xhtml:link rel="alternate" hreflang="vi" href="{_loc("vi/"+r.replace("vi/",""))}"/></url>' for r in _rel)
+_rel=[]   # page file names that are public (not noindex, not a redirect), checked on the English copy
+for _f in sorted(os.listdir(OUT)):
+    if not _f.endswith('.html') or _f=='404.html': continue
+    _h=open(os.path.join(OUT,_f),encoding='utf-8').read(4000)
+    if 'noindex' not in _h and 'http-equiv="refresh"' not in _h: _rel.append(_f)
+def _alts(f): return ''.join(f'<xhtml:link rel="alternate" hreflang="{l}" href="{_loc(("" if l=="en" else l+"/")+f)}"/>' for l in LANGS)
+_sm=''.join(f'<url><loc>{_loc(("" if l=="en" else l+"/")+f)}</loc>{_alts(f)}</url>' for f in _rel for l in LANGS)
 open(os.path.join(OUT,'sitemap.xml'),'w',encoding='utf-8').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">'+_sm+'</urlset>\n')
 open(os.path.join(OUT,'robots.txt'),'w').write(f'User-agent: *\nAllow: /\nSitemap: {_base}sitemap.xml\n')
 _home=open(os.path.join(OUT,'index.html'),encoding='utf-8').read()
 _nf=('<section class="about"><h1>Page not found</h1><p>This page is not here. Maybe it was a lie and it popped.</p>'
-     '<p lang="vi"><b>Không tìm thấy trang.</b> Trang này không có ở đây. Chắc là một lời nói dối và nó đã nổ mất rồi.</p><p><a class="btn" href="/">Home</a> <a class="btn ghost" href="/vi/" lang="vi">Trang chủ</a></p></section>')
+     '<p lang="vi"><b>Không tìm thấy trang.</b> Trang này không có ở đây. Chắc là một lời nói dối và nó đã nổ mất rồi.</p><p>'
+     +' '.join(f'<a class="btn{"" if l=="en" else " ghost"}" href="/{"" if l=="en" else l+"/"}" lang="{l}">{LANG_NAMES[l]}</a>' for l in LANGS)+'</p></section>')
 _nf=re.sub(r'<main>.*</main>','<main>'+_nf.replace('\\','\\\\')+'</main>',_home,flags=re.S)
 _nf=re.sub(r'<title>[^<]*</title>','<title>Page not found – Brickhaven Tales</title><meta name="robots" content="noindex">',_nf,count=1)
 _nf=re.sub(r'(href|src)="(?!https?:|/|#|mailto:)([^"]*)"',r'\1="/\2"',_nf)   # a 404 can be served at any depth: make links absolute
@@ -215,4 +233,4 @@ _nf=re.sub(r' aria-current="page"','',_nf)   # no menu item is the current page
 _nf=re.sub(r'<link rel="(canonical|alternate)"[^>]*>|<meta property="og:url"[^>]*>','',_nf)   # a 404 has no address of its own
 open(os.path.join(OUT,'404.html'),'w',encoding='utf-8').write(_nf)
 shutil.copy(os.path.join(ROOT,'assets','img','favicon.ico'),os.path.join(OUT,'favicon.ico'))   # browsers also ask for /favicon.ico
-print(f'built {OUT} (en + vi): {len(OUTS)} public episodes, {len(SOON)} upcoming, {len(SP_OUT)}+{len(SP_SOON)} long videos (as of {now:%Y-%m-%d %H:%M} GMT+7)')
+print(f'built {OUT} ({" + ".join(LANGS)}): {len(OUTS)} public episodes, {len(SOON)} upcoming, {len(SP_OUT)}+{len(SP_SOON)} long videos (as of {now:%Y-%m-%d %H:%M} GMT+7)')

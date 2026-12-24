@@ -56,7 +56,7 @@
       r.addEventListener('change', function () {
         if (r.getAttribute('data-img')) main.src = r.getAttribute('data-img');
         var v = P.variants[r.value], pe = prod.querySelector('[data-price]');
-        if (v && v.price != null && P.platform === 'kofi' && pe) pe.textContent = fmt(v.price) + (D.lang === 'vi' ? ' mỗi tháng' : ' per month');
+        if (v && v.price != null && P.platform === 'kofi' && pe) pe.textContent = fmt(v.price) + ' ' + (T.per_month || 'per month');
       });
     });
     function chosen() { var r = prod.querySelector('input[name=variant]:checked') || prod.querySelector('input[name=variant]'); return r ? r.value : slug; }

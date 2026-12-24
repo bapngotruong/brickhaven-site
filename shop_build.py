@@ -18,7 +18,7 @@ EN = {
     'browse': 'Browse the shop', 'see_all': 'See all', 'view': 'View',
     'sl': {'label': 'Featured products', 'prev': 'Previous product', 'next': 'Next product', 'pause': 'Pause the slideshow', 'play': 'Play the slideshow',
            'goto': 'Show product {n}', 'view': 'See this'},
-    'photo': 'Show photo: {name}',
+    'photo': 'Show photo: {name}', 'from': 'from {price}', 'need_js': 'JavaScript is needed for the cart.', 'need_js_page': 'JavaScript is needed here.',
     'soon_note': 'The shop is opening soon. You can look around and fill a cart; payment happens on itch.io, Ko-fi, Shopee or TikTok Shop once those stores are live. This website never takes payment and never asks for your name, email or address.',
     'how_title': 'How buying works', 'how': [
         'Add things to your cart. The cart is saved only in this browser.',
@@ -62,7 +62,7 @@ EN = {
         'em_dl': 'Your download link is in the Ko-fi email and under Purchases in your Ko-fi account.',
         'em_print': 'We will pack your printed items and ship them through the marketplace. Tracking appears in the Shopee or TikTok Shop app.',
         'em_bye': 'Every lie becomes a block. Every order helps make the next episode.', 'em_sig': 'Brickhaven Tales',
-        'direct_title': 'Checkout opens soon', 'item': 'Item',
+        'direct_title': 'Checkout opens soon', 'item': 'Item', 'per_month': 'per month',
     },
     # VietQR checkout, accounts and the owner's order page (assets/pay.js); used only once site.pay is filled in
     'pay': {
@@ -111,17 +111,20 @@ def opens(item, now, VN):
     d = item.get('available_from')
     return not d or datetime.fromisoformat(d + 'T07:00').replace(tzinfo=VN) <= now
 
-def pages(root, S, VI, vi, now, VN):
-    """Return [(filename, title, body, extra_head)] for one language."""
+INTL = ('zh', 'ja', 'ko')   # languages read mostly outside Vietnam: no VietQR checkout, stores only (Ko-fi, itch.io)
+
+def pages(root, S, L, lang, now, VN):
+    """Return [(filename, title, body, extra_head)] for one language. L: data/<lang>.json ({} for English)."""
     D = load(root)
-    U = dict(EN); V = VI.get('shop', {}) if vi else {}
-    if vi:
+    vi = lang == 'vi'; loc = lang != 'en'; intl = lang in INTL
+    U = dict(EN); V = L.get('shop', {}) if loc else {}
+    if loc:
         for k, v in V.get('ui', {}).items():
             if k == 'pay' and isinstance(v, dict):   # two levels: pay.js
                 U[k] = dict(U[k], **{a: b for a, b in v.items() if a != 'js'}, js=dict(U[k]['js'], **v.get('js', {})))
             else:
                 U[k] = dict(U[k], **v) if isinstance(v, dict) and isinstance(U.get(k), dict) else v
-    J = U['js']; P = '../' if vi else ''
+    J = U['js']; P = '../' if loc else ''
     shop_cfg = S.get('shop', {}); itch = S.get('game', {}).get('itch', '')
 
     def price(x, note=None):
@@ -131,11 +134,11 @@ def pages(root, S, VI, vi, now, VN):
         return s + (' ' + U['per'].get(note, note) if note else '')
 
     def loc_cat(c):
-        t = V.get('categories', {}).get(c['id'], {}) if vi else {}
+        t = V.get('categories', {}).get(c['id'], {}) if loc else {}
         return dict(c, name=t.get('name', c['name']), blurb=t.get('blurb', c['blurb']))
 
     def loc(p):
-        t = V.get('products', {}).get(p['slug'], {}) if vi else {}
+        t = V.get('products', {}).get(p['slug'], {}) if loc else {}
         q = dict(p)
         for k in ('name', 'summary', 'details', 'delivery', 'compare_note', 'price_note_text'):
             if k in t: q[k] = t[k]
@@ -174,9 +177,9 @@ def pages(root, S, VI, vi, now, VN):
 
     # data for assets/shop.js: everything the cart needs, already localised
     PAY = S.get('pay', {}) or {}
-    pay_on = bool(PAY.get('supabase_url') and PAY.get('supabase_anon_key'))
+    pay_on = bool(PAY.get('supabase_url') and PAY.get('supabase_anon_key')) and not intl   # VietQR needs a Vietnamese bank app
     PJ = U['pay']['js']
-    data = {'lang': 'vi' if vi else 'en', 'stores': U['stores'], 'ui': J, 'products': {},
+    data = {'lang': lang, 'stores': U['stores'], 'ui': J, 'products': {},
             'pay': ({'url': PAY['supabase_url'].rstrip('/'), 'key': PAY['supabase_anon_key'], 'ui': PJ, 'base': P, 'ship_days': PAY.get('ship_days', 2)} if pay_on else None)}
     for p in prods:
         data['products'][p['slug']] = {
@@ -197,7 +200,7 @@ def pages(root, S, VI, vi, now, VN):
                 f'{E(U["cart"])} <span class="cartcount" data-cart-count>0</span></a></nav>')
     def card(p):
         pr = price(p['price'], p.get('price_note'))
-        if p.get('kind') == 'membership': pr = ('from ' if not vi else 'từ ') + pr
+        if p.get('kind') == 'membership': pr = U['from'].format(price=pr)
         return (f'<a class="pcard" href="product-{p["slug"]}.html">{img(p["image"], p["name"])}<div class="pcb"><span class="store">{E(U["stores"][p["platform"]])}</span>'
                 f'<h3>{E(p["name"])}</h3><p>{E(p["summary"])}</p><span class="price">{E(pr)}</span></div></a>')
     def grid(ps): return '<div class="pgrid">' + ''.join(card(p) for p in ps) + '</div>'
@@ -215,6 +218,7 @@ def pages(root, S, VI, vi, now, VN):
     # how many trailing words of each name are set in italics ("Acrylic <i>keychains</i>", "Bộ thẻ <i>nhân vật</i>")
     TAIL = ({'character-cards': 2, 'die-cut-stickers': 2, 'phone-wallpapers': 2} if vi else {'character-cards': 2, 'die-cut-stickers': 2})
     def two(slug, n):
+        if intl: return E(n)   # Chinese, Japanese and Korean have no word spaces and no real italics: the name stays whole
         w = n.replace('Brickhaven: ', '').split(' ')
         k = min(TAIL.get(slug, 1), len(w) - 1) if len(w) > 1 else 0
         head, tail = ' '.join(w[:len(w) - k]), ' '.join(w[len(w) - k:])
@@ -288,21 +292,31 @@ def pages(root, S, VI, vi, now, VN):
     # ---------------------------------------------------------------- browser-only pages (filled in by assets/shop.js)
     for fn, key, title in [('cart.html', 'cart', U['cart']), ('checkout.html', 'checkout', U['checkout']), ('order.html', 'order', U['order']),
                            ('download.html', 'download', U['download']), ('track.html', 'track', U['track']), ('email-sample.html', 'email', U['email'])]:
-        body = subnav('cart.html' if key in ('cart', 'checkout') else '') + f'<section class="flow" data-page="{key}"><h1>{E(title)}</h1><div data-view><noscript><p>JavaScript is needed for the cart.</p></noscript></div></section>' + legal + data_tag
+        body = subnav('cart.html' if key in ('cart', 'checkout') else '') + f'<section class="flow" data-page="{key}"><h1>{E(title)}</h1><div data-view><noscript><p>{E(U["need_js"])}</p></noscript></div></section>' + legal + data_tag
         out.append((fn, title, body, head_auth if key == 'checkout' else head))
     # ---------------------------------------------------------------- accounts, owner page, legal pages
     PU = U['pay']
     if PAY:   # privacy and terms are always online (Google sign-in links to them); account and owner pages need payments set up
         for fn, key in [('privacy.html', 'privacy'), ('terms.html', 'terms')]:
-            doc = legal_doc(key, vi, PAY)
+            doc = legal_doc(key, vi, PAY) if not intl else legal_tr(V.get('legal', {}), key, PAY) or legal_doc(key, False, PAY)
             if not pay_on: doc = (doc[0], re.sub(r'<a href="account\.html">([^<]*)</a>', r'\1', doc[1]))   # no account page yet
             out.append((fn, doc[0], subnav('') + f'<section class="legal"><h1>{E(doc[0])}</h1>{doc[1]}</section>' + legal + data_tag, head))
     if not pay_on: return out
     for fn, key, title, extra in [('account.html', 'account', PU['account'], ''), ('admin.html', 'admin', PU['admin'], '<meta name="robots" content="noindex">')]:
-        body = subnav('') + f'<section class="flow" data-page="{key}"><h1>{E(title)}</h1><div data-view><noscript><p>JavaScript is needed here.</p></noscript></div></section>' + legal + data_tag
+        body = subnav('') + f'<section class="flow" data-page="{key}"><h1>{E(title)}</h1><div data-view><noscript><p>{E(U["need_js_page"])}</p></noscript></div></section>' + legal + data_tag
         out.append((fn, title, body, extra + head_auth))
     return out
 
+
+def legal_tr(T, key, PAY):
+    """(title, html) of privacy/terms from a translation (data/<lang>.json shop.legal), with a note that the Vietnamese text prevails."""
+    t = T.get(key)
+    if not t: return None
+    mail = E(PAY.get('contact_email') or 'hello@brickhaventales.com'); seller = E(PAY.get('seller') or '')
+    f = dict(mail=mail, days=int(PAY.get('ship_days', 2)), ret=int(PAY.get('return_days', 7)), seller=seller or 'Brickhaven Tales',
+             seller_paren=(' (' + seller + ')') if seller else '', upd='24/12/2026')
+    note = f'<p class="hint">{T.get("note", "")} <a href="../vi/{key}.html" lang="vi">Tiếng Việt</a></p>'
+    return (t['title'], note + t['html'].format(**f))
 
 def legal_doc(key, vi, PAY):
     """(title, html) for privacy.html / terms.html. Plain facts about how this shop works; to be reviewed by someone qualified."""

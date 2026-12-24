@@ -1,0 +1,559 @@
+{
+ "site": {
+  "slogan": "方块小镇。怪规矩。大反转。",
+  "rule": "在 Brickhaven，你说的每一句谎话，都会变成一块发光的方块，压在你头上。永远。"
+ },
+ "ui": {
+  "nav": {
+   "index.html": "首页",
+   "episodes.html": "剧集",
+   "characters.html": "角色",
+   "game.html": "游戏",
+   "shop.html": "商店",
+   "about.html": "关于"
+  },
+  "watch": "在 YouTube 观看",
+  "all_eps": "全部剧集",
+  "latest": "最新：第 {n} 集《{title}》",
+  "episode": "第 {n} 集",
+  "meet": "认识小镇居民",
+  "more_chars": "了解更多角色 →",
+  "three_kinds": "三种故事",
+  "newest": "最新剧集",
+  "soon": "即将上线",
+  "long_title": "长视频",
+  "long_label": "长视频 · {len}",
+  "birthday": "生日",
+  "time": "越南时间 07:00（GMT+7）",
+  "date_time": "{date} {time}",
+  "eps_title": "剧集",
+  "eps_intro": "每天越南时间 07:00（GMT+7）在 YouTube Shorts 上线新一集，随后发布到 TikTok、Instagram 和 Threads。YouTube 上有英语、越南语、菲律宾语、印尼语、印地语和葡萄牙语字幕。",
+  "chars_title": "角色",
+  "chars_intro": "Brickhaven 的每个人都把自己的谎话顶在头上。有的人顶着一整座塔。",
+  "shop_title": "商店",
+  "shop_soon": "Brickhaven 商店正在筹备中：壁纸、贴纸、涂色页、漫画书等等。关注频道，开张时第一时间知道。",
+  "game_label": "游戏 · 即将推出",
+  "game_title": "Brickhaven: Lie or Not?",
+  "game_intro": [
+   "一款在手机上玩的小游戏，故事发生在 Brickhaven。一位居民说了一句话，由你来判断：是真话还是谎话？",
+   "如果是谎话，一块发光的方块会落到那人头上，上面刻着他刚说的话。如果是真话，什么都不会发生。每个答案都会告诉你背后的规则。"
+  ],
+  "game_soon": "即将推出。关注频道，可以玩的时候第一时间知道。",
+  "game_itch": "在 itch.io 获取",
+  "redirect": "商店暂未开放，正在带你回到首页…",
+  "about_title": "关于 Brickhaven Tales",
+  "about": [
+   "Brickhaven Tales 是一部原创动画短篇系列，故事发生在 Brickhaven。这是一个方块小镇，有一条奇怪的规矩：你说的每一句谎话，都会变成一块发光的方块压在你头上。永远。",
+   "每个角色、每个故事、每段音乐，连同小镇本身，都是为这部系列从零做起的。",
+   "想打个招呼？在下方任意社交平台给我们发消息吧。"
+  ],
+  "footer": "所有角色、故事以及 Brickhaven 小镇均为原创。",
+  "page_titles": {
+   "episodes.html": "剧集",
+   "characters.html": "角色",
+   "game.html": "Brickhaven: Lie or Not?",
+   "shop.html": "商店",
+   "about.html": "关于"
+  },
+  "arrives": "{date} 登场",
+  "someone_new": "有一位新角色即将来到 Brickhaven。",
+  "prev_char": "上一个角色",
+  "next_char": "下一个角色",
+  "pause_auto": "暂停自动切换",
+  "play_auto": "继续自动切换",
+  "whole_town": "全镇居民",
+  "language": "语言"
+ },
+ "series": {
+  "Zero Blocks": "Milo、Viv，以及一句谎话到底值多少。",
+  "Strange Rules": "Plumb 镇长的新规矩，以及它们怎么搞砸的。",
+  "Brickhaven Mysteries": "Gus 老爷爷、一扇红门，和小镇最古老的秘密。"
+ },
+ "cast": {
+  "milo": {
+   "name": "Milo",
+   "tag": "从零开始的男孩",
+   "bio": "安静、温和，有种不声不响的幽默。镇上每个人头上都顶着一座谎话塔。Milo 一开始一块都没有，这背后是有原因的。",
+   "series": "Zero Blocks"
+  },
+  "juno": {
+   "name": "Juno",
+   "tag": "爱打听的那个",
+   "bio": "机灵、手脚快、谁都怀疑，关键时刻很勇敢。Brickhaven 要是有什么秘密，Juno 早就在挖了。",
+   "series": "所有系列"
+  },
+  "rex": {
+   "name": "Rex",
+   "tag": "镇上最高的塔",
+   "bio": "沉稳、善良、话不多，头上有 300 多块方块。全镇都以为他是史上最大的骗子。下结论之前，先读读他的方块。",
+   "series": "Strange Rules"
+  },
+  "viv": {
+   "name": "Viv Goldwell",
+   "tag": "谎话镀金的女孩",
+   "bio": "自信、好胜，有点爱炫耀。她的方块都涂成了金色，看起来像奖杯。",
+   "series": "Zero Blocks"
+  },
+  "mayor": {
+   "name": "Plumb 镇长",
+   "tag": "定规矩的人",
+   "bio": "开朗、爱演，最爱发布公告。每条新镇规都“很好玩”。镇上的人可不一定这么想。",
+   "series": "Strange Rules"
+  },
+  "gus": {
+   "name": "Gus 老爷爷",
+   "tag": "扫方块的人",
+   "bio": "每天清晨扫广场，说话慢吞吞，一句一句像打哑谜。他的毛线帽从来不摘。嗯，几乎从来不摘。",
+   "series": "Brickhaven Mysteries"
+  },
+  "truong": {
+   "name": "Truong",
+   "tag": "二十岁，零方块",
+   "bio": "嗓门大、阳光、一刻都停不下来：冬天溜冰、打池塘冰球，夏天踢足球、跑步。头上一块方块都没有，所以全镇都以为他从没说过谎。看看他许下承诺之后会发生什么。",
+   "series": "Strange Rules"
+  }
+ },
+ "episodes": {
+  "1": {
+   "title": "没有方块的男孩",
+   "logline": "Brickhaven 的每个孩子头上都顶着一座谎话方块塔。Milo 一块都没有。Juno 确信他在隐瞒什么。"
+  },
+  "2": {
+   "title": "最高的骗子",
+   "logline": "Rex 头顶 312 块方块，是全镇最高的塔。Juno 确信他是史上最大的骗子……直到她读了每一块上写的字。"
+  },
+  "3": {
+   "title": "镀金的谎话",
+   "logline": "Viv 的方块涂成了金色，大家都把她当公主捧着，Milo 的素色方块看起来很寒酸。然后，下雨了。"
+  },
+  "4": {
+   "title": "承诺规定",
+   "logline": "Plumb 镇长禁止方块超过 100 块的人参加小镇集市，Rex 被挡在门外。可镇长自己的方块，上面写的全是同一句话……"
+  },
+  "5": {
+   "title": "Gus 的毛线帽下",
+   "logline": "扫地的 Gus 老爷爷从不摘下毛线帽。直到风替他摘了。"
+  },
+  "6": {
+   "title": "午夜新年愿望",
+   "logline": "镇长让全镇在午夜大声喊出新年承诺。在 Brickhaven，做不到的承诺可不能随便说。"
+  },
+  "7": {
+   "title": "不是我",
+   "logline": "Rex 的每一块方块上都写着 IT WAS ME（是我干的）。他答应不再替别人背锅。然后一个雪球砸倒了镇长的新牌子。"
+  },
+  "8": {
+   "title": "亲手做的礼物",
+   "logline": "新年早上，Viv 送给 Milo 一份闪亮的礼物，说是在最好的店里买的。POP！"
+  },
+  "9": {
+   "title": "永远不要打开红门",
+   "logline": "Gus 老爷爷的工坊后面有一扇谁都不许打开的红门。Juno 打开了它，发现一块谎话方块放在石头上，不在任何人头上。"
+  },
+  "10": {
+   "title": "不说就完了",
+   "logline": "新规定：每个人都必须说“我爱新规定！”。全镇都说了。POP。POP。POP。然后 Juno 问了镇长一个问题。"
+  },
+  "11": {
+   "title": "方块下的名字",
+   "logline": "Juno 和 Milo 偷偷溜回红门里，抬起了小镇的第一块谎话方块。下面刻着一个名字。"
+  },
+  "12": {
+   "title": "两真一假",
+   "logline": "Viv 想玩“两真一假”，在一个每句谎话都藏不住的小镇。"
+  },
+  "13": {
+   "title": "数字规定",
+   "logline": "新规定：每个人都要挂一块牌子，写上自己的方块数。Rex 的牌子上写着 313。"
+  },
+  "14": {
+   "title": "最老的证人",
+   "logline": "Juno 和 Milo 去问 Gus 老爷爷，第一块方块下的名字是谁刻的。不是他刻的。但他当时在场……"
+  },
+  "15": {
+   "title": "只是朋友？",
+   "logline": "Viv 用一顶巨大的毛线帽把整摞方块都藏了起来。Milo 找到了她。"
+  },
+  "16": {
+   "title": "好好吃"
+  },
+  "18": {
+   "title": "这么大"
+  },
+  "19": {
+   "title": "二十岁，零方块"
+  }
+ },
+ "specials": {
+  "compilation-1-15": {
+   "title": "每句谎话都变成方块（第 1–15 集）",
+   "logline": "15 集按顺序一次看完：Milo、Rex、Viv、Gus 老爷爷、Plumb 镇长的规矩，还有第一块谎话下面的名字。"
+  },
+  "the-first-lie": {
+   "title": "Brickhaven 的第一句谎话"
+  }
+ },
+ "shop": {
+  "ui": {
+   "shop": "商店",
+   "cart": "购物车",
+   "checkout": "结账",
+   "order": "订单摘要",
+   "download": "你的下载",
+   "track": "追踪实体订单",
+   "email": "确认邮件示例",
+   "banner_alt": "Brickhaven 商店：Brickhaven Tales 的六位角色印在商品卡片上",
+   "title": "Brickhaven 商店",
+   "intro": "游戏、壁纸、贴纸和纪念品，来自那个每句谎话都会变成方块的小镇。",
+   "browse": "逛逛商店",
+   "photo": "查看图片：{name}",
+   "from": "{price} 起",
+   "sl": {
+    "label": "精选商品",
+    "prev": "上一件商品",
+    "next": "下一件商品",
+    "pause": "暂停轮播",
+    "play": "播放轮播",
+    "goto": "查看第 {n} 件商品",
+    "view": "看看这件"
+   },
+   "see_all": "查看全部",
+   "view": "查看",
+   "soon_note": "商店即将开张。你可以先逛逛、把东西加进购物车；等 itch.io、Ko-fi、Shopee 或 TikTok Shop 上的店铺开张后，就在那里付款。本网站从不收款，也从不索取你的姓名、邮箱或地址。",
+   "how_title": "购买流程",
+   "how": [
+    "把商品加入购物车。购物车只保存在这个浏览器里。",
+    "结账时，购物车会按店铺分开：游戏在 itch.io，数字下载和会员在 Ko-fi，实体商品在 Shopee 或 TikTok Shop（目前只配送越南境内）。",
+    "你在对应的店铺付款，由它发送收据、下载链接或包裹。"
+   ],
+   "free": "免费",
+   "price_soon": "价格即将公布",
+   "per": {
+    "per coffee": "/ 杯",
+    "per month": "/ 月"
+   },
+   "add": "加入购物车",
+   "added": "已加入购物车",
+   "qty": "数量",
+   "choose": "选择",
+   "coffees": "咖啡杯数",
+   "buy_on": "在 {store} 购买",
+   "join_on": "在 {store} 加入",
+   "tip_on": "在 {store} 支持",
+   "download_free": "免费下载",
+   "go_cart": "去购物车",
+   "details": "详情",
+   "delivery": "交付方式",
+   "sold_on": "售卖平台",
+   "sku": "商品编号",
+   "mockup": "这是根据印刷文件制作的效果图。开售前会换成实物样品照片。",
+   "print_delivery": "小批量印制，由我们通过 Shopee 或 TikTok Shop 发货。付款、地址和物流追踪由平台处理。目前只配送越南境内。",
+   "print_price": "首批印刷报价确定后，价格会在 Shopee 和 TikTok Shop 上公布。",
+   "perks": "你会得到",
+   "stores": {
+    "itch": "itch.io",
+    "kofi": "Ko-fi",
+    "marketplace": "Shopee / TikTok Shop",
+    "shopee": "Shopee",
+    "tiktok": "TikTok Shop",
+    "free": "本网站"
+   },
+   "compare": "单独购买",
+   "js": {
+    "empty": "购物车是空的。",
+    "continue": "继续购物",
+    "remove": "删除",
+    "subtotal": "小计",
+    "total_known": "已定价商品合计",
+    "to_checkout": "去结账",
+    "cart_note": "购物车只保存在这个浏览器里，不会发送到任何地方。",
+    "group": "在 {store} 售卖",
+    "group_print": "在 Shopee / TikTok Shop 售卖",
+    "items": "{n} 件",
+    "checkout_intro": "每个店铺分别收款，所以下面按店铺把购物车分开了。本网站不收款，也不询问你的姓名、邮箱或地址：这些由你付款的店铺负责。",
+    "next_itch": "itch.io 收款后，马上把游戏给你。",
+    "next_kofi": "Ko-fi 收款后，用邮件发送下载链接。",
+    "next_print": "Shopee 或 TikTok Shop 收取货款和地址，然后我们打包发货（目前只配送越南境内）。",
+    "place": "下单",
+    "pay_on": "去 {store} 付款",
+    "opens": "在新标签页打开 {store}。",
+    "soon": "结账即将开放，没有扣任何钱。",
+    "soon_long": "{store} 店铺还没开张，所以没有扣款，也没有保存你的任何信息。你的购物车还在。",
+    "order_intro": "这是你订购的内容。这份摘要只保存在这个浏览器里。",
+    "ref": "参考编号（仅此浏览器）",
+    "date": "日期",
+    "next": "接下来会怎样",
+    "see_download": "数字商品：会收到什么",
+    "see_track": "实体商品：怎么追踪",
+    "see_email": "看一封确认邮件示例",
+    "back_cart": "返回购物车",
+    "no_order": "还没有订单。结账后，你最近一次的订单摘要会显示在这里。",
+    "price_soon": "价格即将公布",
+    "free": "免费",
+    "qty": "数量",
+    "each": "/ 件",
+    "example": "示例",
+    "sample": "样例",
+    "dl_intro": "数字商品由 Ko-fi 交付，不是本网站。付款后 Ko-fi 会马上给你发一封带下载链接的邮件；文件也会一直保留在你 Ko-fi 账户的 Purchases 里。",
+    "dl_kofi": "打开 Ko-fi",
+    "dl_none": "你最近的订单里没有数字商品。",
+    "dl_free": "从本网站免费下载",
+    "tr_intro": "实体商品通过 Shopee 和 TikTok Shop 销售。平台会在它的 App 里给你真实的物流单号和进度。下面的时间线只是步骤示例。",
+    "tr_steps": [
+     "待处理：我们已收到订单，正在打包。",
+     "已发货：包裹已交给快递，平台会显示物流单号。",
+     "已完成：包裹已送达。"
+    ],
+    "tr_none": "你最近的订单里没有实体商品。",
+    "em_note": "仅为示例。Brickhaven Tales 不发送邮件。真正的收据来自你付款的店铺（itch.io、Ko-fi、Shopee 或 TikTok Shop）。",
+    "em_subject": "主题：感谢你在 Brickhaven Tales 下单",
+    "em_hi": "你好，",
+    "em_body": "感谢你支持 Brickhaven Tales。以下是你订购的内容：",
+    "em_dl": "下载链接在 Ko-fi 的邮件里，也在你 Ko-fi 账户的 Purchases 里。",
+    "em_print": "我们会打包你的实体商品，通过平台发货。物流信息会显示在 Shopee 或 TikTok Shop 的 App 里。",
+    "em_bye": "每句谎话都会变成方块。每一笔订单都在帮我们做出下一集。",
+    "em_sig": "Brickhaven Tales",
+    "direct_title": "结账即将开放",
+    "item": "商品",
+    "per_month": "/ 月"
+   },
+   "pay": {
+    "account": "我的账户",
+    "privacy": "隐私政策",
+    "terms": "配送、退换货与条款"
+   },
+   "need_js": "购物车需要启用 JavaScript。",
+   "need_js_page": "此页面需要启用 JavaScript。"
+  },
+  "categories": {
+   "game": {
+    "name": "游戏",
+    "blurb": "Brickhaven: Lie or Not?，一款在手机和电脑上玩的真假判断小游戏。"
+   },
+   "digital": {
+    "name": "数字下载",
+    "blurb": "壁纸、贴纸和角色卡。付款后 Ko-fi 会马上用邮件把文件发给你。"
+   },
+   "print": {
+    "name": "实体商品",
+    "blurb": "贴纸、亚克力钥匙扣和立牌、明信片、马克杯、笔记本和海报，小批量印制，在 Shopee 和 TikTok Shop 销售（目前只配送越南境内）。"
+   },
+   "support": {
+    "name": "支持频道",
+    "blurb": "请小镇喝杯咖啡，或者成为会员，提前看新一集和幕后内容。"
+   }
+  },
+  "products": {
+   "lie-or-not": {
+    "name": "Brickhaven: Lie or Not?",
+    "summary": "完整版游戏：30 关真话还是谎话，在一个每句谎话都会变成方块的小镇。",
+    "details": [
+     "30 关。一位居民说一句话，由你判断是真话还是谎话。",
+     "是谎话？一块发光的方块会落到他头上，上面刻着那句话。每个答案都会告诉你背后的规则。",
+     "手机和电脑浏览器都能玩。由 itch.io 销售和交付。"
+    ],
+    "delivery": "付款后，itch.io 会马上给你游戏页面和下载密钥。"
+   },
+   "phone-wallpapers": {
+    "name": "壁纸包",
+    "summary": "十张壁纸：六张手机壁纸，每个角色一张，外加四张 4K 电脑壁纸。",
+    "details": [
+     "6 张手机壁纸，1440 x 3120 px：Milo、Juno、Rex、Viv、Plumb 镇长、Gus 老爷爷。",
+     "4 张电脑壁纸，3840 x 2160 px：全员、Milo、Juno、Rex。",
+     "PNG 文件。仅供个人使用，请勿转售或分享文件。"
+    ],
+    "delivery": "付款后 Ko-fi 会马上用邮件发送下载链接，也会保留在你的 Ko-fi 购买记录里。"
+   },
+   "digital-stickers": {
+    "name": "数字贴纸包",
+    "summary": "十二张透明背景 PNG 贴纸，可用于笔记、聊天和视频剪辑。",
+    "details": [
+     "12 个透明背景 PNG 文件。",
+     "六张角色卡和六个徽章，包括 ZERO BLOCKS、313、POP! 和 I'M NOT CRYING。",
+     "仅供个人使用，请勿转售或分享文件。"
+    ],
+    "delivery": "付款后 Ko-fi 会马上用邮件发送下载链接，也会保留在你的 Ko-fi 购买记录里。"
+   },
+   "character-cards": {
+    "name": "角色卡套装",
+    "summary": "六张用 Blender 渲染的高清角色卡，外加一张全员宽幅卡。",
+    "details": [
+     "6 张角色卡，2400 x 3600 px PNG，圆角透明。",
+     "1 张全员卡，4800 x 2400 px PNG。",
+     "和剧集使用同一套 3D 模型渲染。",
+     "仅供个人使用，请勿转售或分享文件。"
+    ],
+    "delivery": "付款后 Ko-fi 会马上用邮件发送下载链接，也会保留在你的 Ko-fi 购买记录里。"
+   },
+   "digital-bundle": {
+    "name": "Brickhaven 数字合集",
+    "summary": "三个数字包一次拿齐：壁纸、贴纸和角色卡。",
+    "compare_note": "单独购买共 $11",
+    "details": [
+     "壁纸包（10 个文件）。",
+     "数字贴纸包（12 个文件）。",
+     "角色卡套装（7 个文件）。",
+     "仅供个人使用，请勿转售或分享文件。"
+    ],
+    "delivery": "付款后 Ko-fi 会马上用邮件发送下载链接，也会保留在你的 Ko-fi 购买记录里。"
+   },
+   "free-wallpaper": {
+    "name": "免费壁纸：全员",
+    "summary": "一张全员小尺寸手机壁纸，可在这里免费下载。",
+    "details": [
+     "1 个 JPG 文件，720 x 1560 px。",
+     "个人使用免费。"
+    ],
+    "delivery": "直接从本页下载。"
+   },
+   "die-cut-stickers": {
+    "name": "异形切割乙烯贴纸",
+    "summary": "覆膜乙烯贴纸，约 6–7 厘米：六张角色卡和六个徽章。",
+    "details": [
+     "乙烯材质，覆膜，沿形状切割并留白边。",
+     "最长边约 6–7 厘米。",
+     "适合贴在笔记本电脑、手机壳、水瓶和手账上。"
+    ],
+    "variants": {
+     "STK-MAYOR": "Plumb 镇长",
+     "STK-313": "“313”徽章",
+     "STK-LIE": "“Every Lie = 1 Block”徽章",
+     "STK-CRY": "“I'm Not Crying”徽章",
+     "STK-POP": "“POP!”徽章",
+     "STK-ZERO": "“Zero Blocks”徽章",
+     "STK-DOOR": "“Never Open”徽章",
+     "STK-GUS": "Gus 老爷爷"
+    }
+   },
+   "sticker-sheet": {
+    "name": "A5 贴纸页",
+    "summary": "一张 A5 贴纸页，十枚半切贴纸：六位角色和四个徽章。",
+    "details": [
+     "A5，14.8 x 21 厘米，乙烯材质。",
+     "10 枚半切贴纸：可以一枚一枚撕下来。"
+    ],
+    "variants": {
+     "SHT-A5": "A5 贴纸页"
+    }
+   },
+   "acrylic-keychains": {
+    "name": "亚克力钥匙扣",
+    "summary": "3 毫米透明亚克力钥匙扣，约 5–6 厘米，每个角色一款。",
+    "details": [
+     "3 毫米透明亚克力，UV 印刷带白底层。",
+     "约 5–6 厘米，配金属环和扣。"
+    ],
+    "variants": {
+     "KEY-MAYOR": "Plumb 镇长",
+     "KEY-GUS": "Gus 老爷爷"
+    }
+   },
+   "acrylic-standees": {
+    "name": "亚克力立牌",
+    "summary": "透明亚克力桌面立牌，约 12 厘米高，带插槽底座。",
+    "details": [
+     "3 毫米透明亚克力，UV 印刷带白底层。",
+     "约 12 厘米高，底座 6 x 3 厘米。"
+    ],
+    "variants": {
+     "STD-MAYOR": "Plumb 镇长",
+     "STD-GUS": "Gus 老爷爷"
+    }
+   },
+   "postcards": {
+    "name": "明信片",
+    "summary": "10 x 15 厘米厚卡纸明信片，每个角色一张。",
+    "details": [
+     "10 x 15 厘米，300–350 克卡纸，双面印刷。",
+     "正面哑光，背面可书写。"
+    ],
+    "variants": {
+     "PC-MAYOR": "Plumb 镇长",
+     "PC-GUS": "Gus 老爷爷"
+    }
+   },
+   "mugs": {
+    "name": "马克杯",
+    "summary": "白色 11 盎司陶瓷马克杯，环绕式图案。",
+    "details": [
+     "11 盎司（约 330 毫升）白色陶瓷。",
+     "环绕印刷。"
+    ],
+    "variants": {
+     "MUG-CAST": "全员",
+     "MUG-LIE": "“Every Lie = 1 Block”",
+     "MUG-DOOR": "“Never Open the Red Door”"
+    }
+   },
+   "notebooks": {
+    "name": "A5 笔记本",
+    "summary": "A5 笔记本，覆膜卡纸封面：Milo 的“Zero Blocks”和 Juno 的“Case Notes”。",
+    "details": [
+     "A5，300 克覆膜封面。",
+     "横线或点阵内页（页数以商品页为准）。"
+    ],
+    "variants": {
+     "NB-MILO": "Milo 的“Zero Blocks”",
+     "NB-JUNO": "Juno 的“Case Notes”"
+    }
+   },
+   "posters": {
+    "name": "A3 海报",
+    "summary": "全员和各角色的 A3 海报。",
+    "details": [
+     "A3，29.7 x 42 厘米，150–200 克铜版纸。",
+     "卷筒寄出。"
+    ],
+    "variants": {
+     "POS-CAST": "全员",
+     "POS-MAYOR": "Plumb 镇长",
+     "POS-GUS": "Gus 老爷爷"
+    }
+   },
+   "coffee": {
+    "name": "请小镇喝杯咖啡",
+    "summary": "在 Ko-fi 上一次性打赏。选几杯咖啡都行（每杯 $3）。",
+    "details": [
+     "在 Ko-fi 一次性付款，每杯 $3。",
+     "每一杯咖啡都会用来做更多剧集。",
+     "在 Ko-fi 不需要注册账户。"
+    ],
+    "delivery": "Ko-fi 收款并给你发收据。"
+   },
+   "membership": {
+    "name": "Brickhaven 会员",
+    "summary": "Ko-fi 上的月度会员，随时可在 Ko-fi 取消。",
+    "details": [
+     "由 Ko-fi 按月扣费。随时可在你的 Ko-fi 账户取消。"
+    ],
+    "delivery": "Ko-fi 每月收款，并让你查看会员专属帖子。",
+    "variants": {
+     "KOFI-TOWNSFOLK": "小镇居民",
+     "KOFI-SWEEPER": "扫方块的人"
+    },
+    "perks": {
+     "KOFI-TOWNSFOLK": [
+      "每集新剧提前 24 小时观看（Ko-fi 会员专属帖子）。",
+      "会员专属帖子。"
+     ],
+     "KOFI-SWEEPER": [
+      "包含小镇居民的全部内容。",
+      "每月一篇幕后帖子：已上线剧集的场景、绑定和剧本草稿。",
+      "每月一张会员专属壁纸。"
+     ]
+    }
+   }
+  },
+  "legal": {
+   "note": "本页为翻译版本，仅供参考。如有不一致，以越南语版本为准。",
+   "privacy": {
+    "title": "隐私政策",
+    "html": "<p class=\"hint\">更新于 {upd}。</p>\n<h2>谁保管数据</h2><p>Brickhaven Tales{seller_paren}。联系方式：<a href=\"mailto:{mail}\">{mail}</a>。</p>\n<h2>我们收集什么，用来做什么</h2><ul>\n<li>邮箱：用于登录、查看订单和下载。使用 Google 登录时，我们会收到 Google 发送的邮箱和显示名称。</li>\n<li>姓名、电话和地址：仅用于含实体商品的订单，用来送货。</li>\n<li>订单：商品、金额、付款时间和 payOS 交易编号，用于送货、退换货和记账。</li></ul>\n<p>本网站从不接触你的银行卡或银行账户：你在自己的银行 App 里转账。没有广告，没有追踪工具，我们从不出售数据，也从不为广告分享数据。</p>\n<h2>谁替我们处理数据</h2><ul><li>Supabase：账户和订单。</li><li>payOS：VietQR 二维码和到账通知。</li><li>Google：商店的订单表格（订单号、商品、金额、状态；不含你的姓名或地址），以及你选择的 Google 登录。</li><li>Resend：登录和收据邮件。</li><li>快递公司：运单上的姓名、电话和地址。</li></ul>\n<h2>保存多久</h2><p>订单完成或取消 90 天后，姓名、电话和地址会自动删除；未付款订单在 7 天后删除。金额和商品信息会保留用于记账。</p>\n<h2>你的权利</h2><p>你可以查看、更正和删除你的数据，也可以撤回同意。可以在<a href=\"account.html\">账户页面</a>删除账户，或给我们发邮件。依据越南《个人数据保护法》（91/2025/QH15）。</p>\n<h2>浏览器存储</h2><p>你的购物车保存在你的浏览器里（localStorage）。登录后，浏览器会保留登录状态，让你不用重复登录。</p>"
+   },
+   "terms": {
+    "title": "配送、退换货与条款",
+    "html": "<p class=\"hint\">更新于 {upd}。</p>\n<h2>卖家</h2><p>{seller}。邮箱：<a href=\"mailto:{mail}\">{mail}</a>。</p>\n<h2>付款</h2><p>越南境内的顾客通过 payOS 用 VietQR 银行转账付款；钱直接进入商店的银行账户，到账后订单会自动确认。二维码 15 分钟后失效。价格以越南盾计。越南境外的顾客请在 Ko-fi 购买数字商品。</p>\n<h2>数字商品</h2><p>付款后，下载链接会立即出现在你的<a href=\"account.html\">账户页面</a>。仅供个人使用，请勿转售或分享文件。数字商品不退款，除非文件损坏：告诉我们，我们会发一个可用的文件。</p>\n<h2>实体商品与配送</h2><p>付款后 {days} 个工作日内发货，配送越南全境。统一运费；实体商品满结账页所示金额免运费。发货后，物流单号会显示在你的账户页面。</p>\n<h2>退换货</h2><p>商品有印刷瑕疵、损坏或图案发错时，我们会换货或退款。请在收货后 {ret} 天内附上照片，发邮件到上面的地址告诉我们。不接受因改变主意的退货。</p>\n<h2>取消订单</h2><p>想取消尚未发货的实体订单，请给我们发邮件：我们会把钱转回给你。</p>"
+   }
+  }
+ }
+}
