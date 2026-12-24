@@ -18,6 +18,14 @@
    "shopee": "",
    "tiktok": ""
   },
+  "pay": {
+   "supabase_url": "",
+   "supabase_anon_key": "",
+   "contact_email": "hello@brickhaventales.com",
+   "ship_days": 2,
+   "return_days": 7,
+   "seller": ""
+  },
   "game": {
    "name": "Brickhaven: Lie or Not?",
    "itch": ""

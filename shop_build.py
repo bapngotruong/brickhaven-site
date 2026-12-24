@@ -61,6 +61,44 @@ EN = {
         'em_bye': 'Every lie becomes a block. Every order helps make the next episode.', 'em_sig': 'Brickhaven Tales',
         'direct_title': 'Checkout opens soon', 'item': 'Item',
     },
+    # VietQR checkout, accounts and the owner's order page (assets/pay.js); used only once site.pay is filled in
+    'pay': {
+        'account': 'My account', 'admin': 'Orders (owner)', 'privacy': 'Privacy policy', 'terms': 'Shipping, returns and terms',
+        'vnd_label': 'VietQR (Vietnam)', 'sold_vqr': 'Sold here by VietQR (Vietnam) and on {store}',
+        'how': ['Add things to your cart. The cart is saved only in this browser.',
+                'In Vietnam: pay for downloads and printed items right here by VietQR. Sign in with your email first; your account keeps your orders and downloads.',
+                'Elsewhere, or for the game and memberships: you pay on itch.io or Ko-fi, and they send your receipt and download.'], 'print_delivery_vqr': 'Pay by VietQR on this website (customers in Vietnam), or buy on Shopee or TikTok Shop. We ship within {days} working days.',
+        'js': {
+            'checkout_intro': 'Customers in Vietnam can pay for downloads and printed items right here by VietQR. The game, tips and memberships are paid on itch.io or Ko-fi.',
+            'group': 'Pay by VietQR (Vietnam)', 'group_note': 'Scan the QR with any Vietnamese banking app. The money goes straight to our bank account through payOS; this website never sees your bank details.',
+            'intl': 'Outside Vietnam? Use the Ko-fi button for digital items.', 'not_vqr': 'Not available by VietQR',
+            'login_first': 'Sign in to pay by VietQR. Your account keeps your orders and downloads.', 'login_btn': 'Sign in or create an account',
+            'ship_title': 'Delivery address (printed items)', 'name': 'Full name', 'phone': 'Phone', 'address': 'Address (house number, street, ward, district)', 'province': 'Province / city', 'note': 'Note for us (optional)',
+            'shipping': 'Shipping', 'ship_free': 'Free', 'total': 'Total', 'free_from': 'Free shipping for printed items from {amount}.',
+            'consent': 'I agree to the {terms} and the {privacy}, and to Brickhaven Tales keeping my name, phone and address to deliver this order.',
+            'pay_btn': 'Pay {amount} by VietQR', 'paying': 'Creating your QR…', 'redirect': 'You will see the QR on payOS. It expires in 15 minutes.',
+            'err_login': 'Please sign in again.', 'err_consent': 'Please tick the box to agree.', 'err_ship_name': 'Please enter your full name.', 'err_ship_phone': 'Please enter a Vietnamese mobile number (10 digits).',
+            'err_ship_address': 'Please enter the full address.', 'err_ship_province': 'Please enter the province or city.', 'err_out_of_stock': '{item} is out of stock.', 'err_no_price': '{item} has no price yet.',
+            'err_unknown_sku': '{item} cannot be bought by VietQR.', 'err_too_many_pending': 'You have unpaid orders. Pay or wait 30 minutes, then try again.', 'err_generic': 'Something went wrong. Nothing was charged. Please try again in a moment.',
+            'out': 'Out of stock', 'in_vnd': 'In VND',
+            # account
+            'signin': 'Sign in', 'signup': 'Create account', 'email': 'Email', 'password': 'Password', 'send_code': 'Email me a sign-in code', 'code': '6-digit code', 'verify': 'Sign in with the code',
+            'code_sent': 'We sent a code to {email}. It may take a minute; check spam too.', 'or': 'or', 'google': 'Continue with Google', 'with_password': 'Use a password instead', 'with_code': 'Use an email code instead',
+            'forgot': 'Forgot password?', 'reset_sent': 'We sent a password reset link to {email}.', 'new_password': 'New password (at least 8 characters)', 'save_password': 'Save password', 'password_saved': 'Password saved.',
+            'signed_in_as': 'Signed in as {email}', 'signout': 'Sign out', 'my_orders': 'My orders', 'no_orders': 'No orders yet.', 'back_shop': 'Back to the shop',
+            'order': 'Order', 'placed': 'Placed', 'status': 'Status', 'downloads': 'Downloads', 'link_hours': 'Links work for {h} hours. Come back here for fresh ones.', 'tracking': 'Tracking number',
+            'pay_now': 'Pay now', 'cancelled_note': 'You left the payment page. Nothing was charged; your cart is still here.', 'checking': 'Checking the payment…',
+            'st_pending': 'Waiting for payment', 'st_expired': 'QR expired (not paid)', 'st_paid': 'Paid', 'st_processing': 'Paid · being packed', 'st_shipped': 'Shipped', 'st_completed': 'Completed', 'st_cancelled': 'Cancelled', 'st_refunded': 'Returned',
+            'late': 'Paid after the QR expired: we received it and will process the order.',
+            'delete': 'Delete my account', 'delete_confirm': 'Type DELETE to confirm. Your account, name, phone and address are erased; order amounts stay for our accounts without your name. Downloads will no longer be available.',
+            'delete_open': 'You have a printed order on its way. You can delete the account once it has arrived.', 'deleted': 'Your account was deleted.',
+            'err_auth': 'Could not sign in: {msg}', 'closed': 'Accounts open soon.',
+            # admin
+            'adm_title': 'Orders', 'adm_filter': 'Show', 'adm_all': 'All (except expired)', 'adm_save': 'Save', 'adm_ship': 'Mark shipped', 'adm_done': 'Mark completed', 'adm_cancel': 'Cancel', 'adm_refund': 'Returned',
+            'adm_forbidden': 'This page is only for the shop owner.', 'adm_tracking': 'Tracking number', 'adm_cancel_note': 'Cancelling a paid order does not refund it: transfer the money back from your banking app first.',
+            'adm_saved': 'Saved. The sheet was updated.', 'adm_customer': 'Customer', 'adm_items': 'Items',
+        },
+    },
 }
 
 def load(root):
@@ -76,7 +114,10 @@ def pages(root, S, VI, vi, now, VN):
     U = dict(EN); V = VI.get('shop', {}) if vi else {}
     if vi:
         for k, v in V.get('ui', {}).items():
-            U[k] = dict(U[k], **v) if isinstance(v, dict) and isinstance(U.get(k), dict) else v
+            if k == 'pay' and isinstance(v, dict):   # two levels: pay.js
+                U[k] = dict(U[k], **{a: b for a, b in v.items() if a != 'js'}, js=dict(U[k]['js'], **v.get('js', {})))
+            else:
+                U[k] = dict(U[k], **v) if isinstance(v, dict) and isinstance(U.get(k), dict) else v
     J = U['js']; P = '../' if vi else ''
     shop_cfg = S.get('shop', {}); itch = S.get('game', {}).get('itch', '')
 
@@ -129,13 +170,21 @@ def pages(root, S, VI, vi, now, VN):
         return path if os.path.exists(os.path.join(root, path)) else p['image']
 
     # data for assets/shop.js: everything the cart needs, already localised
-    data = {'lang': 'vi' if vi else 'en', 'stores': U['stores'], 'ui': J, 'products': {}}
+    PAY = S.get('pay', {}) or {}
+    pay_on = bool(PAY.get('supabase_url') and PAY.get('supabase_anon_key'))
+    PJ = U['pay']['js']
+    data = {'lang': 'vi' if vi else 'en', 'stores': U['stores'], 'ui': J, 'products': {},
+            'pay': ({'url': PAY['supabase_url'].rstrip('/'), 'key': PAY['supabase_anon_key'], 'ui': PJ, 'base': P, 'ship_days': PAY.get('ship_days', 2)} if pay_on else None)}
     for p in prods:
         data['products'][p['slug']] = {
             'name': p['name'], 'platform': p['platform'], 'price': p['price'], 'image': P + p['image'], 'url': f'product-{p["slug"]}.html',
-            'links': links(p), 'variants': {v['sku']: {'name': v['name'], 'price': v.get('price', p['price']), 'image': P + vimg(p, v), 'links': links(p, v)} for v in p['variants']}}
+            'links': links(p), 'variants': {v['sku']: {'name': v['name'], 'price': v.get('price', p['price']), 'image': P + vimg(p, v), 'links': links(p, v)} for v in p['variants']},
+            'vsku': p.get('sku'), 'category': p['category']}
     data_tag = '<script id="shop-data" type="application/json">' + json.dumps(data, ensure_ascii=False).replace('</', '<\\/') + '</script>'
     head = f'<link rel="stylesheet" href="{P}assets/shop.css"><script src="{P}assets/shop.js" defer></script>'
+    head_auth = head + (f'<script src="{P}assets/vendor/supabase.js" defer></script><script src="{P}assets/pay.js" defer></script>' if pay_on else '')   # library first: deferred scripts run in order
+    if pay_on: head += f'<script src="{P}assets/pay.js" defer></script>'
+    legal = (f'<p class="shoplegal"><a href="account.html">{E(U["pay"]["account"])}</a> · <a href="terms.html">{E(U["pay"]["terms"])}</a> · <a href="privacy.html">{E(U["pay"]["privacy"])}</a></p>' if pay_on else '')
 
     def subnav(cur):
         items = [('shop.html', U['shop'])] + [(f'shop-{c["id"]}.html', c['name']) for c in cats]
@@ -148,7 +197,8 @@ def pages(root, S, VI, vi, now, VN):
         return (f'<a class="pcard" href="product-{p["slug"]}.html">{img(p["image"], p["name"])}<div class="pcb"><span class="store">{E(U["stores"][p["platform"]])}</span>'
                 f'<h3>{E(p["name"])}</h3><p>{E(p["summary"])}</p><span class="price">{E(pr)}</span></div></a>')
     def grid(ps): return '<div class="pgrid">' + ''.join(card(p) for p in ps) + '</div>'
-    note = '' if any_link else f'<p class="shopnote">{E(U["soon_note"])}</p>'
+    note = '' if (any_link or pay_on) else f'<p class="shopnote">{E(U["soon_note"])}</p>'
+    if pay_on: U['how'] = U['pay']['how']
 
     out = []
     # ---------------------------------------------------------------- home of the shop
@@ -195,19 +245,74 @@ def pages(root, S, VI, vi, now, VN):
         extra = ''
         if p['platform'] == 'marketplace':
             extra = f'<p class="mock">{E(U["mockup"])}</p>'
-            delivery = U['print_delivery'] + ' ' + U['print_price']
+            delivery = U['pay']['print_delivery_vqr'].format(days=PAY.get('ship_days', 2)) if pay_on else U['print_delivery'] + ' ' + U['print_price']
         else:
             delivery = p.get('delivery', '')
         skus = f'<p class="skus">{E(U["sku"])}: ' + ', '.join(E(v['sku']) for v in p['variants']) + '</p>' if p['platform'] == 'marketplace' else ''
         body = (subnav(f'shop-{cat["id"]}.html') + f'<p class="crumbs"><a href="shop.html">{E(U["shop"])}</a> › <a href="shop-{cat["id"]}.html">{E(cat["name"])}</a></p>'
                 f'<section class="product" data-slug="{E(p["slug"])}"><div class="gallery">{img(p["image"], p["name"], "mainimg", 900, 900, lazy=False)}<div class="thumbs">{thumbs}</div>{extra}</div>'
-                f'<div class="pinfo"><span class="store">{E(U["sold_on"])} {E(st)}</span><h1>{E(p["name"])}</h1><p class="lead">{E(p["summary"])}</p>'
-                f'<p class="price big" data-price>{E(pr)}{cmp}</p><form class="buy" onsubmit="return false">{vpick}{action}</form>'
-                f'<h2>{E(U["details"])}</h2><ul>' + ''.join(f'<li>{E(x)}</li>' for x in p['details']) + f'</ul>{perks}<h2>{E(U["delivery"])}</h2><p>{E(delivery)}</p>{skus}</div></section>' + data_tag)
+                f'<div class="pinfo"><span class="store">{E(U["pay"]["sold_vqr"].format(store=st) if pay_on and p["category"] in ("digital", "print") and p["platform"] != "free" else U["sold_on"] + " " + st)}</span><h1>{E(p["name"])}</h1><p class="lead">{E(p["summary"])}</p>'
+                f'<p class="price big" data-price data-usd="{"" if p["price"] is None else p["price"]}">{E(pr)}{cmp}</p>' + (f'<p class="vnd" data-vnd hidden><span>{E(U["pay"]["vnd_label"])}:</span> <b></b></p>' if pay_on and p['category'] in ('digital', 'print') and p['platform'] != 'free' else '') + f'<form class="buy" onsubmit="return false">{vpick}{action}</form>'
+                f'<h2>{E(U["details"])}</h2><ul>' + ''.join(f'<li>{E(x)}</li>' for x in p['details']) + f'</ul>{perks}<h2>{E(U["delivery"])}</h2><p>{E(delivery)}</p>{skus}</div></section>' + legal + data_tag)
         out.append((f'product-{p["slug"]}.html', p['name'], body, head))
     # ---------------------------------------------------------------- browser-only pages (filled in by assets/shop.js)
     for fn, key, title in [('cart.html', 'cart', U['cart']), ('checkout.html', 'checkout', U['checkout']), ('order.html', 'order', U['order']),
                            ('download.html', 'download', U['download']), ('track.html', 'track', U['track']), ('email-sample.html', 'email', U['email'])]:
-        body = subnav('cart.html' if key in ('cart', 'checkout') else '') + f'<section class="flow" data-page="{key}"><h1>{E(title)}</h1><div data-view><noscript><p>JavaScript is needed for the cart.</p></noscript></div></section>' + data_tag
-        out.append((fn, title, body, head))
+        body = subnav('cart.html' if key in ('cart', 'checkout') else '') + f'<section class="flow" data-page="{key}"><h1>{E(title)}</h1><div data-view><noscript><p>JavaScript is needed for the cart.</p></noscript></div></section>' + legal + data_tag
+        out.append((fn, title, body, head_auth if key == 'checkout' else head))
+    # ---------------------------------------------------------------- accounts, owner page, legal pages
+    PU = U['pay']
+    if not pay_on: return out   # account, owner and legal pages exist only once payments are set up
+    for fn, key, title, extra in [('account.html', 'account', PU['account'], ''), ('admin.html', 'admin', PU['admin'], '<meta name="robots" content="noindex">')]:
+        body = subnav('') + f'<section class="flow" data-page="{key}"><h1>{E(title)}</h1><div data-view><noscript><p>JavaScript is needed here.</p></noscript></div></section>' + legal + data_tag
+        out.append((fn, title, body, extra + head_auth))
+    for fn, key in [('privacy.html', 'privacy'), ('terms.html', 'terms')]:
+        doc = legal_doc(key, vi, PAY)
+        out.append((fn, doc[0], subnav('') + f'<section class="legal"><h1>{E(doc[0])}</h1>{doc[1]}</section>' + legal + data_tag, head))
     return out
+
+
+def legal_doc(key, vi, PAY):
+    """(title, html) for privacy.html / terms.html. Plain facts about how this shop works; to be reviewed by someone qualified."""
+    mail = E(PAY.get('contact_email') or 'hello@brickhaventales.com'); days = int(PAY.get('ship_days', 2)); ret = int(PAY.get('return_days', 7))
+    seller = E(PAY.get('seller') or '')
+    upd = '24/12/2026'
+    if key == 'privacy':
+        if vi:
+            return ('Chính sách bảo mật', f'''<p class="hint">Cập nhật {upd}.</p>
+<h2>Ai giữ dữ liệu</h2><p>Brickhaven Tales{(' (' + seller + ')') if seller else ''}. Liên hệ: <a href="mailto:{mail}">{mail}</a>.</p>
+<h2>Thu những gì, để làm gì</h2><ul>
+<li>Email: để bạn đăng nhập, xem đơn và tải file đã mua. Nếu đăng nhập bằng Google, tụi mình nhận email và tên hiển thị Google gửi.</li>
+<li>Họ tên, số điện thoại, địa chỉ: chỉ khi đơn có đồ in, để giao hàng.</li>
+<li>Đơn hàng: món đã mua, số tiền, thời điểm thanh toán, mã giao dịch payOS. Dùng để giao hàng, đổi trả và ghi sổ sách.</li></ul>
+<p>Trang web không thu số thẻ hay số tài khoản của bạn: bạn chuyển khoản trong app ngân hàng của mình. Không có quảng cáo, không có công cụ theo dõi, không bán hay chia sẻ dữ liệu để quảng cáo.</p>
+<h2>Ai xử lý giúp</h2><ul><li>Supabase: lưu tài khoản và đơn hàng.</li><li>payOS: tạo mã VietQR và báo khi tiền về.</li><li>Google: bảng tính quản lý đơn của shop (mã đơn, món, số tiền, trạng thái; không có tên hay địa chỉ của bạn), và đăng nhập Google nếu bạn chọn.</li><li>Resend: gửi email đăng nhập và biên nhận.</li><li>Đơn vị vận chuyển: nhận tên, số điện thoại, địa chỉ in trên phiếu gửi hàng.</li></ul>
+<h2>Giữ bao lâu</h2><p>Họ tên, số điện thoại, địa chỉ được xóa tự động 90 ngày sau khi đơn hoàn thành hoặc bị hủy. Đơn không thanh toán bị xóa thông tin sau 7 ngày. Số tiền và món hàng được giữ cho sổ sách kế toán.</p>
+<h2>Quyền của bạn</h2><p>Bạn có quyền xem, sửa, xóa dữ liệu và rút lại sự đồng ý. Tự xóa tài khoản trong trang <a href="account.html">Tài khoản</a>, hoặc gửi email cho tụi mình. Theo Luật Bảo vệ dữ liệu cá nhân số 91/2025/QH15.</p>
+<h2>Lưu trữ trên trình duyệt</h2><p>Giỏ hàng lưu trong trình duyệt của bạn (localStorage). Khi đăng nhập, trình duyệt giữ phiên đăng nhập để bạn không phải đăng nhập lại.</p>''')
+        return ('Privacy policy', f'''<p class="hint">Updated {upd}.</p>
+<h2>Who keeps the data</h2><p>Brickhaven Tales{(' (' + seller + ')') if seller else ''}. Contact: <a href="mailto:{mail}">{mail}</a>.</p>
+<h2>What we collect and why</h2><ul>
+<li>Email: to sign you in and show your orders and downloads. With Google sign-in we receive the email and display name Google sends.</li>
+<li>Name, phone and address: only for orders with printed items, to deliver them.</li>
+<li>Orders: items, amounts, payment time and the payOS transaction reference, for delivery, returns and our accounts.</li></ul>
+<p>This website never sees your card or bank account: you transfer in your own banking app. No ads, no trackers, and we never sell or share data for advertising.</p>
+<h2>Who processes it for us</h2><ul><li>Supabase: accounts and orders.</li><li>payOS: the VietQR code and the payment notice.</li><li>Google: the shop's order sheet (order code, items, amounts, status; not your name or address), and Google sign-in if you choose it.</li><li>Resend: sign-in and receipt emails.</li><li>The courier: name, phone and address on the shipping label.</li></ul>
+<h2>How long</h2><p>Name, phone and address are deleted automatically 90 days after an order is completed or cancelled; unpaid orders after 7 days. Amounts and items are kept for our accounts.</p>
+<h2>Your rights</h2><p>You can see, correct and delete your data and withdraw consent. Delete your account on the <a href="account.html">account page</a> or email us. Under Vietnam's Personal Data Protection Law (91/2025/QH15).</p>
+<h2>Browser storage</h2><p>Your cart is stored in your browser (localStorage). When you sign in, the browser keeps the session so you stay signed in.</p>''')
+    if vi:
+        return ('Giao hàng, đổi trả và điều khoản', f'''<p class="hint">Cập nhật {upd}.</p>
+<h2>Người bán</h2><p>{seller or 'Brickhaven Tales'}. Email: <a href="mailto:{mail}">{mail}</a>.</p>
+<h2>Thanh toán</h2><p>Khách ở Việt Nam trả bằng chuyển khoản VietQR qua payOS; tiền về thẳng tài khoản ngân hàng của shop. Đơn được xác nhận tự động khi tiền về. Mã QR hết hạn sau 15 phút. Giá tính bằng đồng Việt Nam. Khách ở nước ngoài mua đồ tải về trên Ko-fi.</p>
+<h2>Đồ tải về</h2><p>Link tải hiện trong trang <a href="account.html">Tài khoản</a> ngay khi thanh toán xong. File chỉ dùng cho cá nhân, không bán lại hay chia sẻ. Vì là hàng số, đồ tải về không đổi trả, trừ khi file lỗi: báo cho tụi mình để nhận file khác.</p>
+<h2>Đồ in và giao hàng</h2><p>Gửi trong {days} ngày làm việc sau khi thanh toán, giao toàn quốc. Phí ship đồng giá, miễn ship cho đồ in từ mức hiện ở trang thanh toán. Mã vận đơn hiện trong trang Tài khoản khi hàng đã gửi.</p>
+<h2>Đổi trả</h2><p>Đổi hàng khi lỗi in, vỡ hoặc giao sai mẫu. Báo trong {ret} ngày kể từ khi nhận hàng, kèm ảnh, qua email trên. Tụi mình gửi hàng thay thế hoặc hoàn tiền bằng chuyển khoản. Không đổi trả vì đổi ý.</p>
+<h2>Hủy đơn</h2><p>Muốn hủy đơn đồ in chưa gửi, email cho tụi mình: tiền được chuyển khoản hoàn lại.</p>''')
+    return ('Shipping, returns and terms', f'''<p class="hint">Updated {upd}.</p>
+<h2>Seller</h2><p>{seller or 'Brickhaven Tales'}. Email: <a href="mailto:{mail}">{mail}</a>.</p>
+<h2>Payment</h2><p>Customers in Vietnam pay by VietQR bank transfer through payOS; the money goes straight to the shop's bank account and the order is confirmed automatically when it arrives. The QR expires after 15 minutes. Prices are in Vietnamese dong. Outside Vietnam, digital items are sold on Ko-fi.</p>
+<h2>Digital items</h2><p>Download links appear on your <a href="account.html">account page</a> as soon as you have paid. Personal use only; please do not resell or share the files. Digital items are not refundable unless a file is broken: tell us and we will send a working one.</p>
+<h2>Printed items and shipping</h2><p>Shipped within {days} working days after payment, anywhere in Vietnam. One flat shipping fee; free for printed items above the amount shown at checkout. The tracking number appears on your account page once shipped.</p>
+<h2>Returns</h2><p>We replace or refund items with print defects, damage or the wrong design. Tell us within {ret} days of delivery, with photos, at the email above. No returns for change of mind.</p>
+<h2>Cancelling</h2><p>To cancel a printed order that has not shipped, email us: we transfer the money back.</p>''')

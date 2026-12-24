@@ -80,6 +80,7 @@
   function render() {
     if (!flow) return;
     var page = flow.getAttribute('data-page'), items = cart(), h = '';
+    if (['cart', 'checkout', 'order', 'download', 'track', 'email'].indexOf(page) < 0) return;   // account / admin: assets/pay.js
     if (page === 'cart') {
       if (!items.length) h = '<p>' + T.empty + '</p><p><a class="btn" href="shop.html">' + T.continue + '</a></p>';
       else {
@@ -94,7 +95,7 @@
     if (page === 'checkout') {
       if (!items.length) h = '<p>' + T.empty + '</p><p><a class="btn" href="shop.html">' + T.continue + '</a></p>';
       else {
-        h = '<p>' + T.checkout_intro + '</p>';
+        h = D.pay ? '<p>' + D.pay.ui.checkout_intro + '</p><div data-vietqr></div>' : '<p>' + T.checkout_intro + '</p>';
         groups(items).forEach(function (g) {
           var st = subtotal(g.lines);
           h += '<div class="group"><h2>' + esc(gname(g.key)) + '</h2><ul class="lines">' + g.lines.map(function (l) { return lineHtml(l, false); }).join('') + '</ul>' +
@@ -147,6 +148,7 @@
         (hasK ? '<p>' + T.em_dl + '</p>' : '') + (hasM ? '<p>' + T.em_print + '</p>' : '') + '<p>' + T.em_bye + '</p><p>' + T.em_sig + '</p></div>';
     }
     view.innerHTML = h; count();
+    document.dispatchEvent(new Event('bh:render'));
   }
   if (view) view.addEventListener('click', function (e) {
     var t = e.target, c = cart(), i;
