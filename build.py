@@ -79,7 +79,7 @@ def build(lang):
         return f'''<!DOCTYPE html><html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{E(title)}</title><meta name="description" content="{E(desc)}">
 <link rel="alternate" hreflang="en" href="{url}{fn}"><link rel="alternate" hreflang="vi" href="{url}vi/{fn}">
-<meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}"><meta property="og:image" content="{P}assets/img/banner.jpg">
+<meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}"><meta property="og:image" content="{url}assets/img/banner.jpg"><meta property="og:image:width" content="1600"><meta property="og:image:height" content="900"><meta property="og:url" content="{url}{"vi/" if vi else ""}{"" if fn=="index.html" else fn[:-5]}"><meta property="og:type" content="website"><meta property="og:site_name" content="Brickhaven Tales"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="{P}assets/img/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="{P}assets/img/favicon-32.png"><link rel="icon" type="image/png" sizes="192x192" href="{P}assets/img/favicon-192.png"><link rel="apple-touch-icon" href="{P}assets/img/apple-touch-icon.png"><link rel="stylesheet" href="{P}assets/style.css">{head}</head><body>
 <header class="top"><a class="brand" href="index.html"><img src="{P}assets/img/logo.png" alt="" width="44" height="44"><span>Brickhaven Tales</span></a><nav>{nav}{sw}</nav></header>
 <main>{body}</main>
@@ -144,6 +144,19 @@ def build(lang):
 
 if os.path.exists(OUT): shutil.rmtree(OUT)
 shutil.copytree(os.path.join(ROOT,'assets'),os.path.join(OUT,'assets'))
+# Keep unreleased pictures off the site until they go public: a new character's render before 07:00 on
+# their debut day, thumbnails of episodes and long videos that are not out yet, and social slides are unaffected.
+for c in D['cast']:
+    if c.get('from') and public_at({'date':c['from']})>now:
+        for ext in ('png','jpg','webp'):
+            f=os.path.join(OUT,'assets','img','cast',f"{c['id']}.{ext}")
+            if os.path.exists(f): os.remove(f)
+for e in SOON:
+    f=os.path.join(OUT,'assets','img','eps',f"ep{e['n']:02d}.jpg")
+    if os.path.exists(f): os.remove(f)
+for e in SP_SOON:
+    f=os.path.join(OUT,'assets','img','specials',f"{e['id']}.jpg")
+    if os.path.exists(f): os.remove(f)
 build('en'); build('vi')
 open(os.path.join(OUT,'.nojekyll'),'w').close()
 shutil.copy(os.path.join(ROOT,'assets','img','favicon.ico'),os.path.join(OUT,'favicon.ico'))   # browsers also ask for /favicon.ico
