@@ -1,0 +1,41 @@
+name: Deploy payment functions
+# Run by hand: Actions -> Deploy payment functions -> Run workflow.
+# Needs the repository secret SUPABASE_ACCESS_TOKEN (a personal access token from Supabase -> Account -> Access Tokens).
+# The functions' own secrets (payOS, Google, Resend keys) live in Supabase -> Edge Functions -> Secrets, never here.
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: supabase-deploy
+  cancel-in-progress: false
+env:
+  PROJECT_REF: ilqvnkgrofrnwoiyxrqa   # not secret: it is part of the public project URL
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: supabase/setup-cli@v1
+        with:
+          version: 3.8.0   # pinned: CLI flags change between major versions
+      - name: Check the access token is set
+        env:
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+        run: |
+          if [ -z "$SUPABASE_ACCESS_TOKEN" ]; then echo "::error::Add the repository secret SUPABASE_ACCESS_TOKEN first (Settings -> Secrets and variables -> Actions)."; exit 1; fi
+      - name: Deploy (customers and owner sign in with Supabase Auth)
+        env:
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+        run: |
+          for f in catalog create-order my-order admin-orders delete-account; do
+            supabase functions deploy "$f" --remote="$PROJECT_REF" --use-api --yes
+          done
+      - name: Deploy the payOS webhook (payOS's signature is its authentication, so no Supabase JWT)
+        env:
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+        run: supabase functions deploy payos-webhook --remote="$PROJECT_REF" --use-api --yes --no-verify-jwt
+      - name: Smoke test
+        run: |
+          code=$(curl -s -o /dev/null -w "%{http_code}" "https://$PROJECT_REF.supabase.co/functions/v1/payos-webhook")
+          echo "payos-webhook GET -> $code (200 expected)"; [ "$code" = "200" ]
