@@ -20,6 +20,8 @@ def _cast_now(c):   # before 07:00 on their debut day a new character shows as a
     if 'from' not in c or public_at({'date':c['from']})<=now: return c
     return dict(id=c['id'],img='mystery',name='???',tag='',bio='',series=c['series'],mystery=c['from'])
 CAST=[_cast_now(c) for c in D['cast']]
+import hashlib   # ?v=<content hash> on our CSS/JS so browsers fetch the new file right after a deploy instead of a cached old one
+VER={f:hashlib.sha1(open(os.path.join(ROOT,'assets',f),'rb').read()).hexdigest()[:8] for f in ('style.css','chars.js')}
 CAST_COLORS={'milo':'#ffe27a','juno':'#d2b3f5','rex':'#97e0b0','viv':'#ffc1dc','mayor':'#eab0dd','gus':'#9fdbe6','truong':'#a9cdff','mystery':'#3a3670'}   # card colour per character (from their clothes)
 CAST_HEAD={'milo':19,'juno':26,'rex':31,'viv':33,'mayor':14,'gus':6,'truong':4,'mystery':4}   # % from the top of each render where the head starts: the list thumbnails centre on the face
 SP_SOON=[e for e in D.get('specials',[]) if e not in SP_OUT]
@@ -82,7 +84,7 @@ def build(lang):
 <title>{E(title)}</title><meta name="description" content="{E(desc)}">
 <link rel="alternate" hreflang="en" href="{url}{fn}"><link rel="alternate" hreflang="vi" href="{url}vi/{fn}">
 <meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}"><meta property="og:image" content="{url}assets/img/banner.jpg"><meta property="og:image:width" content="1600"><meta property="og:image:height" content="900"><meta property="og:url" content="{url}{"vi/" if vi else ""}{"" if fn=="index.html" else fn[:-5]}"><meta property="og:type" content="website"><meta property="og:site_name" content="Brickhaven Tales"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="{P}assets/img/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="{P}assets/img/favicon-32.png"><link rel="icon" type="image/png" sizes="192x192" href="{P}assets/img/favicon-192.png"><link rel="apple-touch-icon" href="{P}assets/img/apple-touch-icon.png"><link rel="stylesheet" href="{P}assets/style.css">{head}</head><body class="p-{fn[:-5]}">
+<link rel="icon" href="{P}assets/img/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="{P}assets/img/favicon-32.png"><link rel="icon" type="image/png" sizes="192x192" href="{P}assets/img/favicon-192.png"><link rel="apple-touch-icon" href="{P}assets/img/apple-touch-icon.png"><link rel="stylesheet" href="{P}assets/style.css?v={VER["style.css"]}">{head}</head><body class="p-{fn[:-5]}">
 <header class="top"><a class="brand" href="index.html"><img src="{P}assets/img/logo.png" alt="" width="44" height="44"><span>Brickhaven Tales</span></a><nav>{nav}{sw}</nav></header>
 <main>{body}</main>
 <footer><div class="soc">{soc}</div><p>{E(U["footer"])} © {now.year} Brickhaven Tales.</p></footer>
@@ -157,7 +159,7 @@ def build(lang):
 <div class="cz-ctrl"><button type="button" class="cz-prev" aria-label="{prev}">←</button><div class="cz-dots">{''.join(f'<button type="button" data-i="{i}" aria-label="{i+1}"></button>' for i in range(len(CAST)))}</div><button type="button" class="cz-next" aria-label="{nxt}">→</button></div>
 <div class="cz-body"><div class="cz-infos" aria-live="polite">{''.join(x[1] for x in P3)}</div>
 <aside class="cz-list"><h2>{"Cả thị trấn" if vi else "The whole town"}</h2><ul>{''.join(x[2] for x in P3)}</ul></aside></div></div>
-<script src="{P}assets/chars.js" defer></script></section>'''
+<script src="{P}assets/chars.js?v={VER["chars.js"]}" defer></script></section>'''
     G=S.get('game',{}); itch=G.get('itch','')
     game=(f'<section class="about"><h1>{E(U["game_title"])}</h1>'+''.join(f'<p>{E(p)}</p>' for p in U['game_intro'])
           +(f'<p><a class="btn" href="{E(itch)}" rel="noopener">{E(U["game_itch"])}</a></p>' if itch else f'<p class="note">{E(U["game_soon"])}</p>')+'</section>')
