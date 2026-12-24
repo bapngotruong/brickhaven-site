@@ -232,14 +232,18 @@ html[lang="vi"] .hero h1{line-height:1.12}
 
 /* ---------- Bright daytime look (whole site) ---------- */
 body{background:#ffe9e4}
-body::before{background:
+body::before{background:radial-gradient(60% 45% at 50% 30%,rgba(255,255,255,.9),transparent 70%),linear-gradient(165deg,#fff3d1 0%,#ffe0ec 48%,#d9efff 100%)}
+/* candy dots only along the left and right edges, so they never sit next to text */
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;transform:translateZ(0);
+  background:
   radial-gradient(circle at 12% 18%,rgba(255,200,40,.55) 0 7px,transparent 8px),
   radial-gradient(circle at 88% 26%,rgba(255,122,182,.45) 0 9px,transparent 10px),
   radial-gradient(circle at 78% 72%,rgba(127,214,194,.55) 0 8px,transparent 9px),
-  radial-gradient(circle at 20% 80%,rgba(169,140,255,.45) 0 6px,transparent 7px),
-  radial-gradient(60% 45% at 50% 30%,rgba(255,255,255,.9),transparent 70%),
-  linear-gradient(165deg,#fff3d1 0%,#ffe0ec 48%,#d9efff 100%);
-  background-size:520px 520px,560px 560px,600px 600px,540px 540px,100% 100%,100% 100%}
+  radial-gradient(circle at 20% 80%,rgba(169,140,255,.45) 0 6px,transparent 7px);
+  background-size:520px 520px,560px 560px,600px 600px,540px 540px;
+  -webkit-mask-image:linear-gradient(90deg,#000 0,#000 calc(50% - 600px),transparent calc(50% - 560px),transparent calc(50% + 560px),#000 calc(50% + 600px));
+  mask-image:linear-gradient(90deg,#000 0,#000 calc(50% - 600px),transparent calc(50% - 560px),transparent calc(50% + 560px),#000 calc(50% + 600px))}
+@media (max-width:1240px){body::after{display:none}}
 a,footer a{color:var(--link)}
 .btn,.btn.ghost,nav a,.brand,.cz-list a{color:var(--text)}
 .btn{color:var(--line)}
