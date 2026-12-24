@@ -39,6 +39,7 @@
       "Muốn chào tụi mình? Nhắn tin qua bất kỳ kênh mạng xã hội nào ở cuối trang."
     ],
     "footer": "Toàn bộ nhân vật, câu chuyện và thị trấn Brickhaven đều là sáng tác gốc.",
+    "cta_title": "Mỗi sáng một tập mới, lúc 07:00.", "cta_next": "Tập tiếp theo: Tập {n}, {title} · {date}", "f_watch": "Khám phá", "f_follow": "Theo dõi thị trấn",
     "page_titles": {"episodes.html": "Các tập", "characters.html": "Nhân vật", "game.html": "Brickhaven: Lie or Not?", "shop.html": "Cửa hàng", "about.html": "Giới thiệu"}
   },
   "series": {

@@ -28,6 +28,7 @@ SHOP_ON=bool(S.get('shop_enabled',False))   # shop hidden until 500 subscribers:
 import shop_build
 PAGES=['index.html','episodes.html','characters.html','game.html','shop.html','about.html']
 NAV=[p for p in PAGES if SHOP_ON or p!='shop.html']
+CUBE='<i class="f1"></i><i class="f2"></i><i class="f3"></i><i class="f4"></i><i class="f5"></i><i class="f6"></i>'   # one 3D lie block (CSS)
 SOCIAL=[('youtube','YouTube'),('tiktok','TikTok'),('instagram','Instagram'),('threads','Threads')]
 EN_UI={'nav':dict(zip(PAGES,['Home','Episodes','Characters','Game','Shop','About'])),'switch_label':'Tiếng Việt','watch':'Watch on YouTube',
  'all_eps':'All episodes','latest':'Latest: Episode {n}, {title}','episode':'Episode {n}','meet':'Meet the town','more_chars':'More about the characters →',
@@ -37,7 +38,8 @@ EN_UI={'nav':dict(zip(PAGES,['Home','Episodes','Characters','Game','Shop','About
  'shop_soon':'The Brickhaven shop is being built: wallpapers, stickers, colouring pages, a comic book and more. Follow the channel to hear when it opens.',
  'about_title':'About Brickhaven Tales','about':[f'Brickhaven Tales is an original animated series of short stories set in Brickhaven, a blocky little town with one strange rule: {S["rule"][len("In Brickhaven, "):]}',
  'Every character, story, piece of music and the town itself are made from scratch for this series.','Want to say hello? Send a message on any of our social channels below.'],
- 'footer':'All characters, stories and the town of Brickhaven are original.','page_titles':dict(zip(PAGES[1:],['Episodes','Characters','Brickhaven: Lie or Not?','Shop','About'])),
+ 'footer':'All characters, stories and the town of Brickhaven are original.',
+ 'cta_title':'A new episode every morning at 07:00.','cta_next':'Next: Episode {n}, {title} · {date}','f_watch':'Explore','f_follow':'Follow the town','page_titles':dict(zip(PAGES[1:],['Episodes','Characters','Brickhaven: Lie or Not?','Shop','About'])),
  'game_label':'Game · Coming soon','game_title':'Brickhaven: Lie or Not?',
  'game_intro':['A quick game for your phone, set in Brickhaven. A townsperson says one thing. You decide: truth or lie?',
   'If it was a lie, a glowing block drops onto their head, with their words carved on it. If it was true, nothing happens. Every answer comes with the rule behind it.'],
@@ -76,14 +78,21 @@ def build(lang):
         sw=f'<a class="lang" href="{other}" hreflang="{"en" if vi else "vi"}" lang="{"en" if vi else "vi"}">{U["switch_label"]}</a>'
         soc=''.join(f'<a href="{E(S["links"][k])}" rel="noopener">{t}</a>' for k,t in SOCIAL if S['links'].get(k))
         desc=rule+' '+slogan
+        flinks=''.join(f'<a href="{h}">{U["nav"][h]}</a>' for h in NAV)
+        nxt=ep(SOON[0]) if SOON else None
+        cta='' if head else (f'<section class="cta"><div class="ctabox"><div class="cube3 sm" aria-hidden="true">{CUBE}</div><div><h2>{E(U["cta_title"])}</h2>'
+             +(f'<p>{E(U["cta_next"].format(n=nxt["n"],title=nxt["title"],date=fmt(nxt["date"])))}</p>' if nxt else '')
+             +f'<p class="ctabtn"><a class="btn" href="{E(S["links"]["youtube"])}" rel="noopener">{U["watch"]}</a> <a class="btn ghost" href="episodes.html">{U["all_eps"]}</a></p></div></div></section>')
         return f'''<!DOCTYPE html><html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{E(title)}</title><meta name="description" content="{E(desc)}">
 <link rel="alternate" hreflang="en" href="{url}{fn}"><link rel="alternate" hreflang="vi" href="{url}vi/{fn}">
 <meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}"><meta property="og:image" content="{P}assets/img/banner.jpg">
 <link rel="icon" href="{P}assets/img/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="{P}assets/img/favicon-32.png"><link rel="icon" type="image/png" sizes="192x192" href="{P}assets/img/favicon-192.png"><link rel="apple-touch-icon" href="{P}assets/img/apple-touch-icon.png"><link rel="stylesheet" href="{P}assets/style.css">{head}</head><body>
 <header class="top"><a class="brand" href="index.html"><img src="{P}assets/img/logo.png" alt="" width="44" height="44"><span>Brickhaven Tales</span></a><nav>{nav}{sw}</nav></header>
-<main>{body}</main>
-<footer><div class="soc">{soc}</div><p>{E(U["footer"])} © {now.year} Brickhaven Tales.</p></footer>
+<main>{body}</main>{cta}
+<footer><div class="fwrap"><div class="fbrand"><a class="brand" href="index.html"><img src="{P}assets/img/logo.png" alt="" width="44" height="44" loading="lazy"><span>Brickhaven Tales</span></a><p>{E(rule)}</p></div>
+<div class="fcol"><h2>{E(U["f_watch"])}</h2>{flinks}</div><div class="fcol soc"><h2>{E(U["f_follow"])}</h2>{soc}</div></div>
+<p class="fine">{E(U["footer"])} © {now.year} Brickhaven Tales.</p></footer>
 </body></html>'''
     def lp(e): return f'<p>{E(e["logline"])}</p>' if e.get('logline') else ''
     def ep_card(e):
@@ -112,14 +121,18 @@ def build(lang):
         return (f'<div class="cast"><img src="{P}assets/img/cast/{c["id"]}.png" alt="{E(c["name"])}" loading="lazy"><h3>{E(c["name"])}</h3>'
                 f'<p class="tagline">{E(c["tag"])}</p>{bio}{"<span class=tag>"+E(c["series"])+"</span>" if full else ""}</div>')
     latest=ep(OUTS[-1]) if OUTS else None
-    player=('<div class="player"><div class="tower" aria-hidden="true"><span></span><span></span><span class="drop"></span></div><iframe src="https://www.youtube-nocookie.com/embed/'+E(latest["youtube"])+'" title="'+E(latest["title"])+'" allow="encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe><p>'
+    player=('<div class="player"><div class="tower" aria-hidden="true"><div class="stack"><div class="cb">'+CUBE+'</div><div class="cb">'+CUBE+'</div><div class="cb drop">'+CUBE+'</div></div></div><iframe src="https://www.youtube-nocookie.com/embed/'+E(latest["youtube"])+'" title="'+E(latest["title"])+'" allow="encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe><p>'
             +E(U['latest'].format(n=latest['n'],title=latest['title']))+'</p></div>') if latest else ''
     def rule_html(r):   # the last sentence ("Forever." / "Mãi mãi.") glows like a lie block
         i=r.rstrip('.').rfind('. ')
         return E(r) if i<0 else E(r[:i+1])+' <span class="glow">'+E(r[i+2:])+'</span>'
     hero=f'''<section class="hero"><div class="herotext"><h1>{rule_html(rule)}</h1><p class="slogan">{E(slogan)}</p>
 <p><a class="btn" href="{E(S["links"]["youtube"])}" rel="noopener">{U["watch"]}</a> <a class="btn ghost" href="episodes.html">{U["all_eps"]}</a></p></div>
-{player}</section>'''
+{player}</section><script>/* tilt the 3D lie tower toward the pointer (mouse only, skipped with reduced motion) */
+(()=>{{const t=document.querySelector('.tower'),h=document.querySelector('.hero');if(!t||!h||!matchMedia('(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)').matches)return;
+let raf=0;h.addEventListener('pointermove',e=>{{const r=h.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{{t.style.transform=`rotateX(${{(-y*14).toFixed(2)}}deg) rotateY(${{(x*20).toFixed(2)}}deg)`}})}});
+h.addEventListener('pointerleave',()=>{{t.style.transform=''}})}})()</script>'''
     blurb=lambda s: VI['series'].get(s['name'],s['blurb']) if vi else s['blurb']
     soonlist=lambda xs,h: (f'<{h}>{U["soon"]}</{h}><ul class="soon">'+''.join(soon_row(e) for e in xs)+'</ul>') if xs else ''
     home=hero+f'''<section><h2>{U["meet"]}</h2><div class="castrow">{''.join(cast_card(c) for c in CAST)}</div><p class="more"><a href="characters.html">{U["more_chars"]}</a></p></section>

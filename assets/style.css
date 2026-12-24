@@ -70,16 +70,25 @@ section>p{color:var(--muted)}
 .hero h1{font-size:clamp(2.3rem,4.6vw,3.7rem);line-height:1.04;text-shadow:4px 4px 0 var(--line);margin-bottom:.35em}
 .hero h1 .glow{display:inline-block;color:var(--amber);text-shadow:4px 4px 0 var(--line),0 0 28px var(--glow)}
 .slogan{font-size:clamp(1.1rem,1.8vw,1.35rem);font-weight:800;color:var(--muted);max-width:40ch}
-.player{justify-self:center;width:min(100%,320px);position:relative;padding-top:96px}
+.player{justify-self:center;width:min(100%,320px);position:relative;padding-top:170px}
 .player iframe{position:relative;width:100%;aspect-ratio:9/16;border:3px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow-lift);background:#000;display:block}
 .player p{font-weight:800;text-align:center;margin:1em 0 0;color:var(--muted)}
 
-/* glowing lie blocks */
-.tower{position:absolute;left:50%;top:0;transform:translateX(-50%);display:flex;flex-direction:column-reverse;align-items:center;gap:3px}
-.tower span{display:block;width:44px;height:30px;border-radius:7px;background:linear-gradient(180deg,#ffe27a,var(--amber) 45%,var(--amber2));
- border:2px solid rgba(5,4,15,.55);box-shadow:inset 0 2px 0 rgba(255,255,255,.55),0 0 22px var(--glow)}
-.tower span:nth-child(2){transform:translateX(3px) rotate(-2deg)}
-.tower .drop{transform:translateX(-2px) rotate(3deg)}
+/* 3D lie blocks: pure CSS cubes, only transform/opacity animate (compositor, 60fps) */
+.cb,.cube3{--s:50px;position:absolute;width:var(--s);height:var(--s);transform-style:preserve-3d}
+.cb i,.cube3 i{position:absolute;inset:0;border:2px solid rgba(5,4,15,.7);border-radius:3px;backface-visibility:hidden;
+ background:linear-gradient(160deg,#ffd84a,var(--amber) 50%,var(--amber2));box-shadow:inset 0 2px 0 rgba(255,255,255,.5),0 0 22px var(--glow)}
+.cb .f1,.cube3 .f1{transform:translateZ(calc(var(--s)/2))}
+.cb .f2,.cube3 .f2{transform:rotateY(180deg) translateZ(calc(var(--s)/2))}
+.cb .f3,.cube3 .f3{transform:rotateY(90deg) translateZ(calc(var(--s)/2));background:linear-gradient(160deg,#e08a12,#b8650a);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08),0 0 22px var(--glow)}
+.cb .f4,.cube3 .f4{transform:rotateY(-90deg) translateZ(calc(var(--s)/2));background:linear-gradient(160deg,#e08a12,#b8650a)}
+.cb .f5,.cube3 .f5{transform:rotateX(90deg) translateZ(calc(var(--s)/2));background:linear-gradient(160deg,#fff2b0,#ffe27a)}
+.cb .f6,.cube3 .f6{transform:rotateX(-90deg) translateZ(calc(var(--s)/2));background:#b5680c}
+.player{perspective:900px;perspective-origin:50% 60px}
+.tower{position:absolute;left:50%;top:0;width:50px;height:156px;margin-left:-25px;transform-style:preserve-3d;transition:transform 600ms var(--ease-out)}
+.stack{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateX(-18deg) rotateY(-32deg)}
+.cb:nth-child(1){top:104px}.cb:nth-child(2){top:54px}.cb.drop{top:4px}
+.cube3.sm{--s:64px;position:relative;flex:none;transform:rotateX(-20deg) rotateY(-35deg);margin:10px 18px}
 
 /* buttons */
 .btn{display:inline-block;background:var(--amber);color:var(--line);font-weight:900;text-decoration:none;padding:13px 24px;border:3px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);margin:4px 8px 4px 0;
@@ -141,14 +150,44 @@ button.btn:disabled,.btn[aria-disabled=true]{opacity:.55;cursor:not-allowed;tran
 .about{max-width:760px}
 .about p{font-size:1.08rem}
 
-footer{border-top:3px solid var(--line);background:var(--bg2);color:var(--text);text-align:center;padding:36px 16px}
-footer a{color:var(--amber);font-weight:800;margin:0 10px}footer p{color:var(--muted);font-size:.9rem}
+/* call to action before the footer */
+.cta{max-width:1180px;margin:0 auto;padding:clamp(32px,6vw,72px) clamp(16px,4vw,48px) clamp(40px,7vw,88px);border:0}
+.ctabox{display:flex;align-items:center;gap:clamp(18px,4vw,48px);padding:clamp(24px,4vw,48px);border:3px solid var(--line);border-radius:calc(var(--radius) + 8px);box-shadow:var(--shadow-lift);
+ background:radial-gradient(80% 120% at 0% 50%,rgba(255,200,40,.18),transparent 60%),linear-gradient(135deg,var(--surface2),var(--surface))}
+.ctabox h2{margin:0 0 .25em;font-size:clamp(1.6rem,3.4vw,2.6rem)}
+.ctabox p{margin:0;color:var(--muted);font-weight:700}.ctabox .ctabtn{margin-top:1em}
+
+/* footer */
+footer{border-top:3px solid var(--line);background:var(--bg2);color:var(--text);padding:clamp(36px,5vw,56px) clamp(16px,4vw,48px) 28px}
+.fwrap{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:clamp(24px,4vw,56px)}
+.fbrand p{color:var(--muted);max-width:36ch;margin:.8em 0 0}
+.fcol h2{font-family:"Nunito",sans-serif;font-size:.85rem;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 .9em}
+.fcol a{display:block;color:var(--text);text-decoration:none;font-weight:800;padding:4px 0;width:max-content}
+.fcol a:hover{color:var(--amber)}
+.fine{max-width:1180px;margin:clamp(28px,4vw,44px) auto 0;padding-top:20px;border-top:1px solid var(--faint);color:var(--muted);font-size:.88rem}
+html[lang="vi"] .fcol h2{font-family:"Nunito",sans-serif;font-weight:900;letter-spacing:.08em}
+@media (max-width:700px){.fwrap{grid-template-columns:1fr 1fr}.fbrand{grid-column:1/-1}.ctabox{flex-direction:column;align-items:flex-start;text-align:left}}
+
+/* scroll: each block rises into place as it enters the screen; section titles get a small lie block that drops in.
+   Scroll-driven animations run on the compositor; browsers without them just show everything. */
+main section:not(.hero)>h2::before,main section:not(.hero)>h1::before{content:"";display:inline-block;width:.5em;height:.38em;margin-right:.35em;vertical-align:.14em;border-radius:3px;
+ background:linear-gradient(160deg,#ffd84a,var(--amber) 50%,var(--amber2));box-shadow:0 0 14px var(--glow)}
+@supports (animation-timeline:view()){@media (prefers-reduced-motion:no-preference){
+ main section:not(.hero)>:is(h1,h2,h3,p,.eps,.castrow,.castgrid,.series,.soon,.note,.pgrid,.cattiles),.ctabox{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 55%}
+ main section:not(.hero)>:is(h1,h2)::before{animation:blockdrop linear both;animation-timeline:view();animation-range:entry 10% entry 70%}
+ @keyframes rise{from{opacity:0;transform:translateY(28px)}}
+ @keyframes blockdrop{from{opacity:0;transform:translateY(-1.2em) rotate(-25deg)}70%{opacity:1}}
+}}
 
 /* one authored moment: the newest lie drops onto the tower once, then the opening settles */
 @media (prefers-reduced-motion:no-preference){
- .tower .drop{animation:drop 900ms cubic-bezier(.55,0,1,.45) 350ms both,land 420ms var(--ease-out) 1250ms forwards}
- @keyframes drop{from{transform:translate(-2px,-80px) rotate(-14deg);opacity:0}40%{opacity:1}to{transform:translateX(-2px) rotate(3deg);opacity:1}}
- @keyframes land{0%{transform:translateX(-2px) rotate(3deg) scale(1.18,.8)}60%{transform:translateX(-2px) rotate(3deg) scale(.96,1.05)}100%{transform:translateX(-2px) rotate(3deg) scale(1)}}
+ .stack{animation:spin 18s linear infinite}
+ @keyframes spin{from{transform:rotateX(-18deg) rotateY(0)}to{transform:rotateX(-18deg) rotateY(360deg)}}
+ .cube3.sm{animation:spin2 14s linear infinite}
+ @keyframes spin2{from{transform:rotateX(-20deg) rotateY(0)}to{transform:rotateX(-20deg) rotateY(-360deg)}}
+ .tower .drop{animation:drop 800ms cubic-bezier(.55,0,1,.45) 350ms both,land 420ms var(--ease-out) 1150ms forwards}
+ @keyframes drop{from{transform:translateY(-130px) rotateY(80deg)}to{transform:none}}
+ @keyframes land{0%{transform:scale3d(1.16,.82,1.16)}60%{transform:scale3d(.96,1.05,.96)}100%{transform:none}}
  .herotext h1,.herotext .slogan,.herotext p:has(.btn){transition:opacity 700ms var(--ease-out),transform 700ms var(--ease-out),filter 700ms var(--ease-out)}
  @starting-style{.herotext h1,.herotext .slogan,.herotext p:has(.btn){opacity:0;transform:translateY(16px);filter:blur(6px)}}
  .herotext .slogan{transition-delay:90ms}.herotext p:has(.btn){transition-delay:160ms}
