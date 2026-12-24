@@ -20,7 +20,9 @@ SP_SOON=[e for e in D.get('specials',[]) if e not in SP_OUT]
 E=html.escape; S=D['site']
 def thumb(n):
     p=f'assets/img/eps/ep{n:02d}.jpg'; return p if os.path.exists(os.path.join(ROOT,p)) else None
+SHOP_ON=bool(S.get('shop_enabled',False))   # shop paused until 500 subscribers: shop.html then only redirects home
 PAGES=['index.html','episodes.html','characters.html','shop.html','about.html']
+NAV=[p for p in PAGES if SHOP_ON or p!='shop.html']
 SOCIAL=[('youtube','YouTube'),('tiktok','TikTok'),('instagram','Instagram'),('threads','Threads')]
 EN_UI={'nav':dict(zip(PAGES,['Home','Episodes','Characters','Shop','About'])),'switch_label':'Tiếng Việt','watch':'Watch on YouTube',
  'all_eps':'All episodes','latest':'Latest: Episode {n}, {title}','episode':'Episode {n}','meet':'Meet the town','more_chars':'More about the characters →',
@@ -30,7 +32,7 @@ EN_UI={'nav':dict(zip(PAGES,['Home','Episodes','Characters','Shop','About'])),'s
  'shop_soon':'The Brickhaven shop is being built: wallpapers, stickers, colouring pages, a comic book and more. Follow the channel to hear when it opens.',
  'about_title':'About Brickhaven Tales','about':[f'Brickhaven Tales is an original animated series of short stories set in Brickhaven, a blocky little town with one strange rule: {S["rule"][len("In Brickhaven, "):]}',
  'Every character, story, piece of music and the town itself are made from scratch for this series.','Want to say hello? Send a message on any of our social channels below.'],
- 'footer':'All characters, stories and the town of Brickhaven are original.','page_titles':dict(zip(PAGES[1:],['Episodes','Characters','Shop','About']))}
+ 'footer':'All characters, stories and the town of Brickhaven are original.','page_titles':dict(zip(PAGES[1:],['Episodes','Characters','Shop','About'])),'redirect':'The shop is closed for now. Taking you to the home page…'}
 
 def build(lang):
     vi=lang=='vi'; U=VI['ui'] if vi else EN_UI; P='../' if vi else ''   # P: path back to the site root
@@ -45,7 +47,7 @@ def build(lang):
         t=VI.get('specials',{}).get(e['id'],{}); return dict(e,title=t.get('title',e['title']),orig=e['title'],logline=t.get('logline',e.get('logline','')) if e.get('logline') else '')
     def cast(c): return dict(c,**VI['cast'].get(c['id'],{})) if vi else c
     def page(fn,title,body):
-        nav=''.join(f'<a href="{h}"{" aria-current=\"page\"" if h==fn else ""}>{U["nav"][h]}</a>' for h in PAGES)
+        nav=''.join(f'<a href="{h}"{" aria-current=\"page\"" if h==fn else ""}>{U["nav"][h]}</a>' for h in NAV)
         other=f'../{fn}' if vi else f'vi/{fn}'; url=S['url'].rstrip('/')+'/'
         sw=f'<a class="lang" href="{other}" hreflang="{"en" if vi else "vi"}" lang="{"en" if vi else "vi"}">{U["switch_label"]}</a>'
         soc=''.join(f'<a href="{E(S["links"][k])}" rel="noopener">{t}</a>' for k,t in SOCIAL if S['links'].get(k))
@@ -105,7 +107,12 @@ def build(lang):
     d=os.path.join(OUT,'vi') if vi else OUT; os.makedirs(d,exist_ok=True)
     for fn,body in zip(PAGES,[home,eps,chars,shop,about]):
         title=S['name']+' – '+slogan if fn=='index.html' else U['page_titles'][fn]+' – '+S['name']
-        open(os.path.join(d,fn),'w',encoding='utf-8').write(page(fn,title,body))
+        html_out=page(fn,title,body)
+        if fn=='shop.html' and not SHOP_ON:   # keep old links working: send visitors home
+            html_out=(f'<!DOCTYPE html><html lang="{lang}"><head><meta charset="utf-8"><meta name="robots" content="noindex">'
+                      f'<meta http-equiv="refresh" content="0; url=index.html"><link rel="canonical" href="{S["url"].rstrip("/")}/{"vi/" if vi else ""}index.html">'
+                      f'<title>{E(S["name"])}</title></head><body><p><a href="index.html">{E(U["redirect"])}</a></p></body></html>')
+        open(os.path.join(d,fn),'w',encoding='utf-8').write(html_out)
 
 if os.path.exists(OUT): shutil.rmtree(OUT)
 shutil.copytree(os.path.join(ROOT,'assets'),os.path.join(OUT,'assets'))
