@@ -82,7 +82,7 @@ EN = {
             'err_unknown_sku': '{item} cannot be bought by VietQR.', 'err_too_many_pending': 'You have unpaid orders. Pay or wait 30 minutes, then try again.', 'err_generic': 'Something went wrong. Nothing was charged. Please try again in a moment.',
             'out': 'Out of stock', 'in_vnd': 'In VND',
             # account
-            'signin': 'Sign in', 'signup': 'Create account', 'email': 'Email', 'password': 'Password', 'send_code': 'Email me a sign-in code', 'code': '6-digit code', 'verify': 'Sign in with the code',
+            'signin': 'Sign in', 'signup': 'Create account', 'email': 'Email', 'password': 'Password', 'send_code': 'Email me a sign-in code', 'code': 'Code from the email', 'verify': 'Sign in with the code',
             'code_sent': 'We sent a code to {email}. It may take a minute; check spam too.', 'or': 'or', 'google': 'Continue with Google', 'with_password': 'Use a password instead', 'with_code': 'Use an email code instead',
             'forgot': 'Forgot password?', 'reset_sent': 'We sent a password reset link to {email}.', 'new_password': 'New password (at least 8 characters)', 'save_password': 'Save password', 'password_saved': 'Password saved.',
             'signed_in_as': 'Signed in as {email}', 'signout': 'Sign out', 'my_orders': 'My orders', 'no_orders': 'No orders yet.', 'back_shop': 'Back to the shop',

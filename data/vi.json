@@ -241,7 +241,7 @@
           "email": "Email",
           "password": "Mật khẩu",
           "send_code": "Gửi mã đăng nhập qua email",
-          "code": "Mã 6 số",
+          "code": "Mã trong email",
           "verify": "Đăng nhập bằng mã",
           "code_sent": "Mã đã gửi tới {email}. Có thể mất một phút, nhớ xem cả mục Spam.",
           "or": "hoặc",
