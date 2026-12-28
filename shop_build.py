@@ -18,7 +18,7 @@ EN = {
     'browse': 'Browse the shop', 'see_all': 'See all', 'view': 'View',
     'sl': {'label': 'Featured products', 'prev': 'Previous product', 'next': 'Next product', 'pause': 'Pause the slideshow', 'play': 'Play the slideshow',
            'goto': 'Show product {n}', 'view': 'See this'},
-    'photo': 'Show photo: {name}', 'from': 'from {price}', 'need_js': 'JavaScript is needed for the cart.', 'need_js_page': 'JavaScript is needed here.',
+    'photo': 'Show photo: {name}', 'from': 'from {price}', 'need_js': 'JavaScript is needed for the cart.', 'closed': 'The shop is closed for now. You can still look around, but nothing can be bought at the moment.', 'need_js_page': 'JavaScript is needed here.',
     'soon_note': 'The shop is opening soon. You can look around and fill a cart; payment happens on itch.io, Ko-fi, Shopee or TikTok Shop once those stores are live. This website never takes payment and never asks for your name, email or address.',
     'how_title': 'How buying works', 'how': [
         'Add things to your cart. The cart is saved only in this browser.',
@@ -177,9 +177,10 @@ def pages(root, S, L, lang, now, VN):
 
     # data for assets/shop.js: everything the cart needs, already localised
     PAY = S.get('pay', {}) or {}
-    pay_on = bool(PAY.get('supabase_url') and PAY.get('supabase_anon_key')) and not intl   # VietQR needs a Vietnamese bank app
+    closed = bool(S.get('shop_closed'))   # site.shop_closed: pages stay up, every way to buy is switched off
+    pay_on = bool(PAY.get('supabase_url') and PAY.get('supabase_anon_key')) and not intl and not closed   # VietQR needs a Vietnamese bank app
     PJ = U['pay']['js']
-    data = {'lang': lang, 'stores': U['stores'], 'ui': J, 'products': {},
+    data = {'lang': lang, 'stores': U['stores'], 'ui': J, 'products': {}, 'closed': U['closed'] if closed else None,
             'pay': ({'url': PAY['supabase_url'].rstrip('/'), 'key': PAY['supabase_anon_key'], 'ui': PJ, 'base': P, 'ship_days': PAY.get('ship_days', 2)} if pay_on else None)}
     for p in prods:
         data['products'][p['slug']] = {
@@ -197,14 +198,14 @@ def pages(root, S, L, lang, now, VN):
         items = [('shop.html', U['shop'])] + [(f'shop-{c["id"]}.html', c['name']) for c in cats]
         a = ''.join(f'<a href="{h}"{" aria-current=page" if h == cur else ""}>{E(t)}</a>' for h, t in items)
         return (f'<nav class="shopnav" aria-label="{E(U["shop"])}">{a}<a class="cartlink" href="cart.html"{" aria-current=page" if cur == "cart.html" else ""}>'
-                f'{E(U["cart"])} <span class="cartcount" data-cart-count>0</span></a></nav>')
+                f'{E(U["cart"])} <span class="cartcount" data-cart-count>0</span></a></nav>' + (f'<p class="shopclosed" role="status">{E(U["closed"])}</p>' if closed else ''))
     def card(p):
         pr = price(p['price'], p.get('price_note'))
         if p.get('kind') == 'membership': pr = U['from'].format(price=pr)
         return (f'<a class="pcard" href="product-{p["slug"]}.html">{img(p["image"], p["name"])}<div class="pcb"><span class="store">{E(U["stores"][p["platform"]])}</span>'
                 f'<h3>{E(p["name"])}</h3><p>{E(p["summary"])}</p><span class="price">{E(pr)}</span></div></a>')
     def grid(ps): return '<div class="pgrid">' + ''.join(card(p) for p in ps) + '</div>'
-    note = '' if (any_link or pay_on) else f'<p class="shopnote">{E(U["soon_note"])}</p>'
+    note = '' if (any_link or pay_on or closed) else f'<p class="shopnote">{E(U["soon_note"])}</p>'
     if pay_on: U['how'] = U['pay']['how']
 
     out = []
@@ -241,7 +242,7 @@ def pages(root, S, L, lang, now, VN):
               f'<button type="button" class="sl-play" aria-label="{E(SL["pause"])}"><span aria-hidden="true"></span></button></div></div></section>') if feat else ''
     tiles = '<div class="cattiles" id="cats">' + ''.join(
         f'<a class="cattile" href="shop-{c["id"]}.html">{img(by_cat[c["id"]][0]["image"], "", w=300, h=300) if by_cat[c["id"]] else ""}<h3>{E(c["name"])}</h3><p>{E(c["blurb"])}</p></a>' for c in cats) + '</div>'
-    how = f'<section><h2>{E(U["how_title"])}</h2><ol class="how">' + ''.join(f'<li>{E(x)}</li>' for x in U['how']) + '</ol></section>'
+    how = '' if closed else f'<section><h2>{E(U["how_title"])}</h2><ol class="how">' + ''.join(f'<li>{E(x)}</li>' for x in U['how']) + '</ol></section>'
     secs = ''.join(f'<section><div class="sechead"><h2>{E(c["name"])}</h2><a href="shop-{c["id"]}.html">{E(U["see_all"])} →</a></div>{grid(by_cat[c["id"]][:4])}</section>' for c in cats if by_cat[c['id']])
     out.append(('shop.html', U['title'], subnav('shop.html') + banner + note + f'<section>{tiles}</section>' + secs + how + data_tag, head))
     # ---------------------------------------------------------------- category pages
@@ -276,6 +277,7 @@ def pages(root, S, L, lang, now, VN):
         else:
             action = (f'<label class="qty">{E(U["qty"])} <input type="number" name="qty" min="1" max="20" value="1"></label>'
                       f'<button type="button" class="btn" data-add>{E(U["add"])}</button><p class="addmsg" role="status" hidden>{E(U["added"])} · <a href="cart.html">{E(U["go_cart"])}</a></p>')
+        if closed and p['platform'] != 'free': action = ''
         extra = ''
         if p['platform'] == 'marketplace':
             extra = f'<p class="mock">{E(U["mockup"])}</p>'

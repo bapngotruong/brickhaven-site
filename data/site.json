@@ -11,6 +11,7 @@
    "threads": "https://www.threads.net/@brickhaventales"
   },
   "shop_enabled": true,
+    "shop_closed": true,
   "shop": {
    "kofi": "",
    "gumroad": "",

@@ -89,10 +89,11 @@
           h += '<div class="group"><h2>' + esc(gname(g.key)) + '</h2><ul class="lines">' + g.lines.map(function (l) { return lineHtml(l, true, idxOf(items, l)); }).join('') + '</ul>' +
             '<p class="sub">' + T.subtotal + ': <b>' + (st.s || !st.unknown ? fmt(st.s) : T.price_soon) + '</b>' + (st.unknown && st.s ? ' + ' + T.price_soon : '') + '</p></div>';
         });
-        h += '<p class="note">' + T.cart_note + '</p><p><a class="btn" href="checkout">' + T.to_checkout + '</a> <a class="btn ghost" href="shop">' + T.continue + '</a></p>';
+        h += '<p class="note">' + T.cart_note + '</p><p>' + (D.closed ? '' : '<a class="btn" href="checkout">' + T.to_checkout + '</a> ') + '<a class="btn ghost" href="shop">' + T.continue + '</a></p>';
       }
     }
-    if (page === 'checkout') {
+    if (page === 'checkout' && D.closed) h = '<p>' + esc(D.closed) + '</p><p><a class="btn" href="cart">' + T.back_cart + '</a></p>';   // site.shop_closed
+    else if (page === 'checkout') {
       if (!items.length) h = '<p>' + T.empty + '</p><p><a class="btn" href="shop">' + T.continue + '</a></p>';
       else {
         h = D.pay ? '<p>' + D.pay.ui.checkout_intro + '</p><div data-vietqr></div>' : '<p>' + T.checkout_intro + '</p>';

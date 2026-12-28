@@ -344,7 +344,8 @@
     "terms": "배송, 반품 및 이용약관"
    },
    "need_js": "장바구니를 쓰려면 JavaScript를 켜 주세요.",
-   "need_js_page": "이 페이지는 JavaScript가 필요합니다."
+   "need_js_page": "이 페이지는 JavaScript가 필요합니다.",
+   "closed": "숍은 잠시 문을 닫았습니다. 상품은 둘러볼 수 있지만 지금은 구매할 수 없습니다."
   },
   "categories": {
    "game": {

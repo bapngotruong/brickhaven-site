@@ -344,7 +344,8 @@
     "terms": "配送・返品・利用規約"
    },
    "need_js": "カートを使うにはJavaScriptを有効にしてください。",
-   "need_js_page": "このページにはJavaScriptが必要です。"
+   "need_js_page": "このページにはJavaScriptが必要です。",
+   "closed": "ショップは現在お休み中です。商品は見られますが、今は購入できません。"
   },
   "categories": {
    "game": {

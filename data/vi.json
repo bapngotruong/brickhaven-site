@@ -124,6 +124,7 @@
       "intro": "Game, hình nền, sticker và đồ lưu niệm từ thị trấn nơi mỗi lời nói dối thành một khối.",
       "browse": "Xem cửa hàng",
       "photo": "Xem ảnh: {name}",
+      "closed": "Cửa hàng đang tạm đóng. Bạn vẫn xem sản phẩm được, nhưng hiện chưa mua được.",
       "need_js": "Cần bật JavaScript để dùng giỏ hàng.",
       "need_js_page": "Trang này cần bật JavaScript.",
       "from": "từ {price}",

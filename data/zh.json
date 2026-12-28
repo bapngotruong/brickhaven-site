@@ -344,7 +344,8 @@
     "terms": "配送、退换货与条款"
    },
    "need_js": "购物车需要启用 JavaScript。",
-   "need_js_page": "此页面需要启用 JavaScript。"
+   "need_js_page": "此页面需要启用 JavaScript。",
+   "closed": "商店暂时关闭。你仍然可以随便看看，但目前无法购买。"
   },
   "categories": {
    "game": {
