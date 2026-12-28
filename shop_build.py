@@ -231,7 +231,9 @@ def pages(root, S, L, lang, now, VN):
         f'<span class="sl-name">{two(p["slug"], p["name"])}</span><span class="sl-go">{E(SL["view"])} →</span></a>' for i, p in enumerate(feat))
     dots_html = ''.join(f'<button type="button" data-i="{i}" aria-label="{E(SL["goto"].format(n=i + 1))}"></button>' for i in range(len(feat)))
     banner = (f'<section class="sl" aria-roledescription="carousel" aria-label="{E(SL["label"])}" data-pause="{E(SL["pause"])}" data-play="{E(SL["play"])}">'
-              f'<div class="sl-head"><h1>{E(U["title"])}</h1><p>{E(U["intro"])}</p></div>'
+              f'<div class="sl-head"><div><h1>{E(U["title"])}</h1><p>{E(U["intro"])}</p></div>'
+              f'<picture class="sl-town"><source srcset="{P}assets/img/anim/town.webp" media="(prefers-reduced-motion: no-preference)">'
+              f'<img src="{P}assets/img/anim/town-still.webp" alt="" width="640" height="230"></picture></div>'
               f'<div class="sl-stage"><span class="sl-deco d1"></span><span class="sl-deco d2"></span><span class="sl-deco d3"></span>{cards_html}</div>'
               f'<div class="sl-foot"><div class="sl-titles" aria-live="off">{titles_html}</div>'
               f'<div class="sl-ctrl"><button type="button" class="sl-prev" aria-label="{E(SL["prev"])}">←</button><div class="sl-dots">{dots_html}</div>'

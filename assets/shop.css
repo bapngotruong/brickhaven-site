@@ -172,3 +172,8 @@ button.btn{font:inherit;font-weight:900;cursor:pointer}
 /* slider: the no-JS scroll row snaps; once it is a stage, stop snapping or the browser re-snaps it 280px off-centre on load */
 .sl-on .sl-stage{scroll-snap-type:none}.sl-on .sl-card{scroll-snap-align:none}
 .sl-dots button{position:relative}.sl-dots button::before{content:"";position:absolute;inset:-8px -6px}   /* 24px tap area around each small dot */
+/* Shop header: the six townsfolk hopping beside the title (still image under reduced motion) */
+.sl-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);align-items:end;gap:12px 28px}
+.sl-town{display:block;align-self:end}
+.sl-town img{display:block;width:100%;height:auto}
+@media (max-width:760px){.sl-head{grid-template-columns:1fr}.sl-town{max-width:280px;width:100%;margin:0 auto -8px}}
