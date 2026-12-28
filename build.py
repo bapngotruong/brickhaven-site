@@ -58,6 +58,15 @@ EN_UI={'nav':dict(zip(PAGES,['Home','Episodes','Characters','Game','Shop','About
  'date_time':'{date}, {time}','arrives':'Arrives {date}','someone_new':'Someone new is coming to Brickhaven.','prev_char':'Previous character','next_char':'Next character',
  'pause_auto':'Pause autoplay','play_auto':'Resume autoplay','whole_town':'The whole town','language':'Language'}
 
+# Phone tab bar (glass, bottom of the screen): one line icon per page; the pill springs from the last page's tab to this one
+_svg=lambda d:f'<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">{d}</svg>'
+TAB_ICON={'index.html':_svg('<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/>'),
+ 'episodes.html':_svg('<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9l5 3-5 3z"/>'),
+ 'characters.html':_svg('<rect x="7" y="3" width="10" height="9" rx="2"/><path d="M4 21v-3a5 5 0 015-5h6a5 5 0 015 5v3"/>'),
+ 'game.html':_svg('<rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 11v3M5.5 12.5h3"/><circle cx="16" cy="11.5" r=".6"/><circle cx="18" cy="13.5" r=".6"/>'),
+ 'shop.html':_svg('<path d="M5 8h14l-1 12H6z"/><path d="M9 8a3 3 0 016 0"/>'),
+ 'about.html':_svg('<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>')}
+TABJS="<script>(function(){var t=document.querySelector('.tabbar');if(!t)return;var i=+getComputedStyle(t).getPropertyValue('--i'),k='bh-tab',p=sessionStorage.getItem(k);sessionStorage.setItem(k,i);if(p!==null&&+p!==i&&i>=0&&+p>=0&&!matchMedia('(prefers-reduced-motion: reduce)').matches){t.style.setProperty('--i',p);t.classList.add('still');requestAnimationFrame(function(){requestAnimationFrame(function(){t.classList.remove('still');t.style.setProperty('--i',i)})})}})()</script>"
 LANGJS="<script>document.addEventListener('click',function(e){var d=document.querySelector('details.langs[open]');if(d&&!d.contains(e.target))d.removeAttribute('open')});document.addEventListener('keydown',function(e){var d=document.querySelector('details.langs[open]');if(d&&e.key==='Escape'){d.removeAttribute('open');d.querySelector('summary').focus()}})</script>"   # closes the language menu on an outside click or Escape
 
 def clean_urls(html):
@@ -106,6 +115,7 @@ def build(lang):
 <meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}">{"" if "og:image" in head else OGIMG.format(url=url)}<meta property="og:url" content="{url}{pre}{"" if fn=="index.html" else fn[:-5]}"><meta property="og:type" content="website"><meta property="og:site_name" content="Brickhaven Tales"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="{P}assets/img/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="{P}assets/img/favicon-32.png"><link rel="icon" type="image/png" sizes="192x192" href="{P}assets/img/favicon-192.png"><link rel="apple-touch-icon" href="{P}assets/img/apple-touch-icon.png"><link rel="stylesheet" href="{P}assets/style.css?v={VER["style.css"]}">{head}</head><body class="p-{fn[:-5]}">
 <header class="top"><a class="brand" href="index.html"><img src="{P}assets/img/logo-icon.png" alt="" width="44" height="44"><span>Brickhaven Tales</span></a><nav>{nav}{sw}</nav></header>
+<nav class="tabbar" aria-label="{E(U.get("menu","Menu"))}" style="--n:{len(NAV)};--i:{NAV.index(cur) if cur in NAV else -1}">{''.join(f'<a href="{h}"{" aria-current=\"page\"" if h==cur else ""}>{TAB_ICON.get(h,"")}<span>{U["nav"][h]}</span></a>' for h in NAV)}<span class="pill" aria-hidden="true"></span></nav>{TABJS}
 <main>{body}</main>
 <footer><div class="soc">{soc}</div><p>{E(U["footer"])} © {now.year} Brickhaven Tales.</p></footer>
 {LANGJS}

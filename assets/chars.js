@@ -4,7 +4,8 @@
 (()=>{const z=document.querySelector('.cz');if(!z)return;document.documentElement.classList.add('cz-on');
 const cards=[...z.querySelectorAll('.cz-card')],infos=[...z.querySelectorAll('.cz-info')],dots=[...z.querySelectorAll('.cz-dots button')],rows=[...z.querySelectorAll('.cz-list button')],N=cards.length;
 const title=z.querySelector('.cz-title'),play=z.querySelector('.cz-play');
-const RM=matchMedia('(prefers-reduced-motion: reduce)').matches,EASE='cubic-bezier(.23,1,.32,1)',T=600,EVERY=5000;
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches,EVERY=5000,SPRING=getComputedStyle(document.documentElement).getPropertyValue('--spring').trim();
+const EASE=SPRING&&CSS.supports('transition-timing-function',SPRING)?SPRING:'cubic-bezier(.23,1,.32,1)',T=SPRING?690:600;   /* same spring as the CSS */
 let cur=Math.max(0,infos.findIndex(x=>'#'+x.id===location.hash)),first=true;
 const mkTitle=c=>{const s=document.createElement('span');s.className='cz-t';const b=document.createElement('b');b.textContent=c.dataset.name;const i=document.createElement('i');i.textContent=c.dataset.it;s.append(b,' ',i);return s};
 const swapTitle=(dir)=>{const n=mkTitle(cards[cur]);const old=[...title.children];title.append(n);
