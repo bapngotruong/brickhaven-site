@@ -150,7 +150,7 @@ def build(lang):
         return (f'<div class="cast"><img src="{P}assets/img/cast/{c["id"]}.png" alt="{E(c["name"])}" loading="lazy"><h3>{E(c["name"])}</h3>'
                 f'<p class="tagline">{E(c["tag"])}</p>{bio}{"<span class=tag>"+E(c["series"])+"</span>" if full else ""}</div>')
     latest=ep(OUTS[-1]) if OUTS else None
-    player=('<div class="player"><div class="tower" aria-hidden="true"><span></span><span></span><span class="drop"></span></div><iframe src="https://www.youtube-nocookie.com/embed/'+E(latest["youtube"])+'" title="'+E(latest["title"])+'" allow="encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe><p>'
+    player=('<div class="player"><picture class="tower" aria-hidden="true"><source srcset="'+P+'assets/img/anim/blocks.webp" media="(prefers-reduced-motion: no-preference)"><img src="'+P+'assets/img/anim/blocks-still.webp" alt="" width="60" height="240"></picture><iframe src="https://www.youtube-nocookie.com/embed/'+E(latest["youtube"])+'" title="'+E(latest["title"])+'" allow="encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe><p>'
             +E(U['latest'].format(n=latest['n'],title=latest['title']))+'</p></div>') if latest else ''
     def rule_html(r):   # the last sentence ("Forever." / "Mãi mãi.") glows like a lie block
         m=re.match(r'^(.*(?:\. |。))(.+)$',r)   # also the Chinese/Japanese full stop, which has no space after it
