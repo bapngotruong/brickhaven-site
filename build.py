@@ -180,8 +180,8 @@ def build(lang):
               +(f'<h3>{U["soon"]}</h3><ul class="soon">'+''.join(sp_soon_row(e) for e in SP_SOON)+'</ul>' if SP_SOON else '')+'</section>')
     def anim_imgs(img):   # looping 3D clip (only the card in front plays it) over a still from the same render
         if not os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)),'assets','img','anim',img+'.webp')): return ''
-        return (f'<img class="cz-st" src="{P}assets/img/anim/{img}-still.webp" alt="" draggable="false">'
-                f'<img class="cz-an" src="{P}assets/img/anim/{img}.webp" alt="" draggable="false" loading="lazy">')
+        return (f'<img class="cz-st" src="{P}assets/img/anim/{img}-still.webp" alt="" draggable="false" width="480" height="640">'
+                f'<img class="cz-an" src="{P}assets/img/anim/{img}.webp" alt="" draggable="false" width="420" height="560">')
     def cz_parts(c,i):   # one character in the characters carousel: card picture, info block, list row
         col=CAST_COLORS.get('mystery' if c.get('mystery') else c['id'],'#ffd76a')
         if c.get('mystery'):

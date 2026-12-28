@@ -179,7 +179,7 @@ html[lang="vi"] .hero h1{line-height:1.12}
 .cz-list{display:none}
 .cz-on .cz-stage{display:block;position:relative;height:460px;touch-action:pan-y;user-select:none;-webkit-user-select:none;overflow:hidden;margin:0 -20px}
 .cz-card{position:absolute;left:50%;top:40px;width:340px;height:340px;margin-left:-170px;border:3px solid var(--line);border-radius:64px;background:radial-gradient(90% 70% at 30% 20%,rgba(255,255,255,.45),transparent 60%),var(--c);box-shadow:var(--shadow-lift);padding:0;cursor:pointer;transition:transform 520ms var(--ease-out),opacity 380ms var(--ease-out);will-change:transform}
-.cz-card img{position:absolute;left:50%;bottom:-38px;height:400px;width:auto;transform:translateX(-50%);filter:drop-shadow(0 18px 14px rgba(5,4,15,.5));pointer-events:none}
+.cz-card img{position:absolute;left:0;right:0;margin:0 auto;bottom:-38px;height:400px;width:auto;filter:drop-shadow(0 18px 14px rgba(5,4,15,.5));pointer-events:none}
 .cz-card[data-pos="0"]{z-index:3}
 .cz-card[data-pos="0"] img{animation:float 3.6s ease-in-out infinite}
 .cz-card[data-pos="1"]{transform:translateX(118%) scale(.6);opacity:.55;z-index:2}
@@ -187,7 +187,7 @@ html[lang="vi"] .hero h1{line-height:1.12}
 .cz-card[data-pos="2"]{transform:translateX(200%) scale(.45);opacity:0;z-index:1;pointer-events:none}
 .cz-card[data-pos="-2"]{transform:translateX(-200%) scale(.45);opacity:0;z-index:1;pointer-events:none}
 .cz-card[data-pos="3"],.cz-card[data-pos="-3"]{transform:scale(.3);opacity:0;pointer-events:none}
-@keyframes float{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(-10px)}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
 .cz-deco{position:absolute;z-index:4;border:3px solid var(--line);border-radius:6px;background:linear-gradient(160deg,#ffe27a,var(--amber) 55%,var(--amber2));box-shadow:0 0 18px var(--glow);pointer-events:none}
 .cz-deco.d1{width:30px;height:30px;left:calc(50% - 205px);top:70px;transform:rotate(-14deg)}
 .cz-deco.d2{width:20px;height:20px;left:calc(50% + 180px);top:56px;transform:rotate(18deg)}
@@ -368,3 +368,4 @@ footer .soc{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 4px}
 .promo-snd{position:absolute;right:12px;bottom:12px;width:48px;height:48px;border-radius:50%;border:3px solid var(--line);background:var(--surface2);box-shadow:3px 3px 0 var(--line);font-size:1.2rem;cursor:pointer;display:grid;place-items:center;transition:transform var(--spring-snap-t,200ms) var(--spring,ease)}
 .promo-snd:active{transform:scale(.9)}
 .promo-snd[aria-pressed=true]{background:var(--amber)}
+.cz-card .cz-st,.cz-card .cz-an{aspect-ratio:3/4;width:auto}
