@@ -157,7 +157,7 @@ def build(lang):
 {player}</section>'''
     blurb=lambda s: L.get('series',{}).get(s['name'],s['blurb']) if loc else s['blurb']
     soonlist=lambda xs,h: (f'<{h}>{U["soon"]}</{h}><ul class="soon">'+''.join(soon_row(e) for e in xs)+'</ul>') if xs else ''
-    home=hero+f'''<section><h2>{U["meet"]}</h2><div class="castrow">{''.join(cast_card(c) for c in CAST)}</div><p class="more"><a href="characters.html">{U["more_chars"]}</a></p></section>
+    home=hero+f'''<section><h2>{U["meet"]}</h2><picture class="town"><source srcset="{P}assets/img/anim/town.webp" media="(prefers-reduced-motion: no-preference)"><img src="{P}assets/img/anim/town-still.webp" alt="" width="640" height="230" loading="lazy"></picture><div class="castrow">{''.join(cast_card(c) for c in CAST)}</div><p class="more"><a href="characters.html">{U["more_chars"]}</a></p></section>
 <section><h2>{U["three_kinds"]}</h2><div class="series">{''.join(f'<div><h3>{E(s["name"])}</h3><p>{E(blurb(s))}</p></div>' for s in D["series"])}</div></section>
 <section><h2>{U["newest"]}</h2><div class="eps">{''.join(ep_card(e) for e in OUTS[::-1][:4])}</div>{soonlist(SOON[:3],'h3')}</section>'''
     eps=f'''<section><h1>{U["eps_title"]}</h1><p>{E(U["eps_intro"])}</p>
@@ -165,6 +165,10 @@ def build(lang):
     if SP_OUT or SP_SOON:
         eps+=(f'<section><h2>{U["long_title"]}</h2>'+(f'<div class="eps wide">{"".join(sp_card(e) for e in SP_OUT)}</div>' if SP_OUT else '')
               +(f'<h3>{U["soon"]}</h3><ul class="soon">'+''.join(sp_soon_row(e) for e in SP_SOON)+'</ul>' if SP_SOON else '')+'</section>')
+    def anim_imgs(img):   # looping 3D clip (only the card in front plays it) over a still from the same render
+        if not os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)),'assets','img','anim',img+'.webp')): return ''
+        return (f'<img class="cz-st" src="{P}assets/img/anim/{img}-still.webp" alt="" draggable="false">'
+                f'<img class="cz-an" src="{P}assets/img/anim/{img}.webp" alt="" draggable="false" loading="lazy">')
     def cz_parts(c,i):   # one character in the characters carousel: card picture, info block, list row
         col=CAST_COLORS.get('mystery' if c.get('mystery') else c['id'],'#ffd76a')
         if c.get('mystery'):
@@ -176,7 +180,7 @@ def build(lang):
                 b=datetime.fromisoformat('2024-'+c['birthday']); body+=f'<p class="bday">{U["birthday"]}: {b.strftime(BDAYF[lang])}</p>'
             body+=f'<span class="tag">{E(c["series"])}</span>'
         src=f'{P}assets/img/cast/{img}.png'; slug='c-'+(c['id'] if not c.get('mystery') else 'new')
-        card=f'<button type="button" class="cz-card" data-i="{i}" data-name="{E(name)}" data-it="{E(tag)}" style="--c:{col}" aria-label="{E(name)}" tabindex="-1"><img src="{src}" alt="" draggable="false"{"" if i<2 else " loading=lazy"}></button>'
+        card=f'<button type="button" class="cz-card" data-i="{i}" data-name="{E(name)}" data-it="{E(tag)}" style="--c:{col}" aria-label="{E(name)}" tabindex="-1">{anim_imgs(img) or f'<img src="{src}" alt="" draggable="false"{"" if i<2 else " loading=lazy"}>'}</button>'
         info=(f'<article class="cz-info" data-i="{i}" id="{slug}" style="--c:{col}"><img class="cz-mini" src="{src}" alt="{E(alt)}" loading="lazy">'
               f'<p class="cz-count">{i+1:02d} / {len(CAST):02d}</p><h2 class="cz-name">{E(name)}</h2><p class="tagline">{E(tag)}</p>{body}</article>')
         fy=min(100,max(0,round((CAST_HEAD.get(img,10)+11)*1.2-8)))

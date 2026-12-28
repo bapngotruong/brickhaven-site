@@ -361,3 +361,10 @@ html[lang=ja] :is(h1,h2,h3,p){word-break:auto-phrase;overflow-wrap:anywhere}   /
 @media (max-width:360px){.brand span{display:none}}
 footer .soc{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 4px}
 @media (max-width:360px){.cz-ctrl{gap:6px}.cz-ctrl>button,.cz-play{width:42px;height:42px}.cz-dots{gap:2px}}
+/* ---------- 3D toy loops (Blender renders of the series' own character rigs) ---------- */
+.cz-card .cz-an{display:none}
+.cz-card[data-pos="0"] .cz-an{display:block}
+.cz-card[data-pos="0"] .cz-st{visibility:hidden}
+@media (prefers-reduced-motion:reduce){.cz-card .cz-an{display:none!important}.cz-card .cz-st{visibility:visible!important}}
+.town{display:block;max-width:760px;margin:-6px auto 10px}
+.town img{display:block;width:100%;height:auto;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 30%);mask-image:linear-gradient(to bottom,transparent 0,#000 30%)}
