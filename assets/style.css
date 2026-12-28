@@ -369,3 +369,8 @@ footer .soc{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 4px}
 .promo-snd:active{transform:scale(.9)}
 .promo-snd[aria-pressed=true]{background:var(--amber)}
 .cz-card .cz-st,.cz-card .cz-an{aspect-ratio:3/4;width:auto}
+/* floating blocks = the film's own lie block render (3 angles) instead of flat CSS squares */
+.cz-deco{border:0;border-radius:0;background:url(img/anim/block1.webp) center/contain no-repeat;box-shadow:none;filter:drop-shadow(0 0 10px rgba(255,214,60,.65)) drop-shadow(0 8px 6px rgba(27,24,56,.18))}
+.cz-deco.d1{width:40px;height:40px}
+.cz-deco.d2{width:28px;height:28px;background-image:url(img/anim/block2.webp)}
+.cz-deco.d3{width:34px;height:34px;background-image:url(img/anim/block3.webp)}
