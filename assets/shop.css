@@ -135,11 +135,11 @@ button.btn{font:inherit;font-weight:900;cursor:pointer}
 .sl-on .sl-card[data-pos="-2"]{transform:translateX(-220%) scale(.5);opacity:0;pointer-events:none}
 .sl-on .sl-card[data-pos="3"],.sl-on .sl-card[data-pos="-3"]{transform:scale(.3);opacity:0;pointer-events:none}
 .sl-on .sl-card[data-pos="1"],.sl-on .sl-card[data-pos="-1"]{cursor:pointer}
-.sl-on .sl-deco{display:block;position:absolute;z-index:4;border:3px solid var(--line);border-radius:6px;background:linear-gradient(160deg,#ffe27a,var(--amber) 55%,var(--amber2));
- box-shadow:2px 2px 0 var(--line),0 0 18px var(--glow);animation:bob 4s ease-in-out infinite;pointer-events:none}
-.sl-deco.d1{width:28px;height:28px;left:calc(50% - 196px);top:58px;transform:rotate(-14deg)}
-.sl-deco.d2{width:18px;height:18px;left:calc(50% + 176px);top:42px;transform:rotate(18deg);animation-delay:-1.3s}
-.sl-deco.d3{width:22px;height:22px;left:calc(50% + 184px);top:300px;transform:rotate(-8deg);animation-delay:-2.6s}
+.sl-on .sl-deco{display:block;position:absolute;z-index:4;border:0;border-radius:0;background:url(img/anim/block1.webp) center/contain no-repeat;box-shadow:none;
+ filter:drop-shadow(0 0 10px rgba(255,214,60,.65)) drop-shadow(0 8px 6px rgba(27,24,56,.18));animation:bob 4s ease-in-out infinite;pointer-events:none}   /* the film's lie-block material */
+.sl-deco.d1{width:36px;height:36px;left:calc(50% - 196px);top:58px;transform:rotate(-14deg)}
+.sl-deco.d2{width:24px;height:24px;background-image:url(img/anim/block2.webp);left:calc(50% + 176px);top:42px;transform:rotate(18deg);animation-delay:-1.3s}
+.sl-deco.d3{width:28px;height:28px;background-image:url(img/anim/block3.webp);left:calc(50% + 184px);top:300px;transform:rotate(-8deg);animation-delay:-2.6s}
 .sl-on .sl-foot{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;flex-wrap:wrap;margin:4px 0 20px}
 .sl-titles{position:relative;flex:1 1 420px;min-height:7.2rem;overflow:hidden}
 .sl-title{position:absolute;left:0;right:0;bottom:0;display:block;text-decoration:none;color:var(--text);opacity:0;pointer-events:none;
