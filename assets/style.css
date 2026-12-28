@@ -366,5 +366,9 @@ footer .soc{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 4px}
 .cz-card[data-pos="0"] .cz-an{display:block}
 .cz-card[data-pos="0"] .cz-st{visibility:hidden}
 @media (prefers-reduced-motion:reduce){.cz-card .cz-an{display:none!important}.cz-card .cz-st{visibility:visible!important}}
-.town{display:block;max-width:760px;margin:-6px auto 10px}
-.town img{display:block;width:100%;height:auto;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 30%);mask-image:linear-gradient(to bottom,transparent 0,#000 30%)}
+/* ---------- Home: square promo clip ---------- */
+.promo{position:relative;max-width:min(520px,100%);margin:4px auto 22px;border:3px solid var(--line);border-radius:28px;overflow:hidden;box-shadow:6px 6px 0 var(--line);background:#fff3d1;aspect-ratio:1}
+.promo video{display:block;width:100%;height:100%;object-fit:cover}
+.promo-snd{position:absolute;right:12px;bottom:12px;width:48px;height:48px;border-radius:50%;border:3px solid var(--line);background:var(--surface2);box-shadow:3px 3px 0 var(--line);font-size:1.2rem;cursor:pointer;display:grid;place-items:center;transition:transform var(--spring-snap-t,200ms) var(--spring,ease)}
+.promo-snd:active{transform:scale(.9)}
+.promo-snd[aria-pressed=true]{background:var(--amber)}

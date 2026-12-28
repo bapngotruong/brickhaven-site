@@ -56,7 +56,8 @@ EN_UI={'nav':dict(zip(PAGES,['Home','Episodes','Characters','Game','Shop','About
   'If it was a lie, a glowing block drops onto their head, with their words carved on it. If it was true, nothing happens. Every answer comes with the rule behind it.'],
  'game_soon':'Coming soon. Follow the channel to hear when you can play.','game_itch':'Get it on itch.io','redirect':'The shop is closed for now. Taking you to the home page…',
  'date_time':'{date}, {time}','arrives':'Arrives {date}','someone_new':'Someone new is coming to Brickhaven.','prev_char':'Previous character','next_char':'Next character',
- 'pause_auto':'Pause autoplay','play_auto':'Resume autoplay','whole_town':'The whole town','language':'Language'}
+ 'pause_auto':'Pause autoplay','play_auto':'Resume autoplay','whole_town':'The whole town','language':'Language','sound_on':'Sound on','sound_off':'Sound off',
+ 'promo_alt':'Promo clip: six Brickhaven townsfolk take turns jumping, waving and dancing'}
 
 # Phone tab bar (glass, bottom of the screen): one line icon per page; the pill springs from the last page's tab to this one
 _svg=lambda d:f'<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">{d}</svg>'
@@ -157,7 +158,17 @@ def build(lang):
 {player}</section>'''
     blurb=lambda s: L.get('series',{}).get(s['name'],s['blurb']) if loc else s['blurb']
     soonlist=lambda xs,h: (f'<{h}>{U["soon"]}</{h}><ul class="soon">'+''.join(soon_row(e) for e in xs)+'</ul>') if xs else ''
-    home=hero+f'''<section><h2>{U["meet"]}</h2><picture class="town"><source srcset="{P}assets/img/anim/town.webp" media="(prefers-reduced-motion: no-preference)"><img src="{P}assets/img/anim/town-still.webp" alt="" width="640" height="230" loading="lazy"></picture><div class="castrow">{''.join(cast_card(c) for c in CAST)}</div><p class="more"><a href="characters.html">{U["more_chars"]}</a></p></section>
+    def promo_video():   # square promo clip: muted autoplay loop while on screen, sound toggle; poster only under reduced motion
+        v='vi' if lang=='vi' else 'en'
+        return (f'<figure class="promo"><video muted loop playsinline preload="none" poster="{P}assets/promo/town-{v}.jpg" data-src="{P}assets/promo/town-{v}.mp4" width="720" height="720" aria-label="{E(U["promo_alt"])}"></video>'
+                f'<button type="button" class="promo-snd" aria-pressed="false" data-on="{E(U["sound_on"])}" data-off="{E(U["sound_off"])}" aria-label="{E(U["sound_on"])}"><span aria-hidden="true">🔇</span></button></figure>'
+                "<script>(function(){var f=document.querySelector('.promo');if(!f)return;var v=f.querySelector('video'),b=f.querySelector('.promo-snd');"
+                "var rm=matchMedia('(prefers-reduced-motion: reduce)').matches;"
+                "function load(){if(!v.src){v.src=v.dataset.src}}"
+                "if(rm){v.controls=true;v.preload='none';v.addEventListener('play',load,{once:true});b.hidden=true;return}"
+                "new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){load();v.play().catch(function(){})}else v.pause()})},{threshold:.25}).observe(v);"
+                "b.onclick=function(){v.muted=!v.muted;var on=!v.muted;b.setAttribute('aria-pressed',on);b.setAttribute('aria-label',on?b.dataset.off:b.dataset.on);b.firstChild.textContent=on?'🔊':'🔇';if(on)v.play().catch(function(){})}})()</script>")
+    home=hero+f'''<section><h2>{U["meet"]}</h2>{promo_video()}<div class="castrow">{''.join(cast_card(c) for c in CAST)}</div><p class="more"><a href="characters.html">{U["more_chars"]}</a></p></section>
 <section><h2>{U["three_kinds"]}</h2><div class="series">{''.join(f'<div><h3>{E(s["name"])}</h3><p>{E(blurb(s))}</p></div>' for s in D["series"])}</div></section>
 <section><h2>{U["newest"]}</h2><div class="eps">{''.join(ep_card(e) for e in OUTS[::-1][:4])}</div>{soonlist(SOON[:3],'h3')}</section>'''
     eps=f'''<section><h1>{U["eps_title"]}</h1><p>{E(U["eps_intro"])}</p>

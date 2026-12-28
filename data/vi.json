@@ -6,6 +6,9 @@
   "ui": {
     "nav": {"index.html": "Trang chủ", "episodes.html": "Các tập", "characters.html": "Nhân vật", "game.html": "Trò chơi", "shop.html": "Cửa hàng", "about.html": "Giới thiệu"},
     "switch_label": "English",
+    "sound_on": "Bật tiếng",
+    "sound_off": "Tắt tiếng",
+    "promo_alt": "Clip giới thiệu: sáu cư dân Brickhaven lần lượt nhảy, vẫy tay và nhảy múa",
     "watch": "Xem trên YouTube",
     "all_eps": "Tất cả các tập",
     "latest": "Mới nhất: Tập {n}, {title}",
