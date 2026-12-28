@@ -1,0 +1,3 @@
+Brickhaven: Lie or Not? - (c) Brickhaven Tales. Characters and world are original.
+Fonts: Luckiest Guy (Apache License 2.0), Nunito (SIL Open Font License 1.1); licenses in fonts/.
+All sounds and music are synthesized in the browser. No tracking, no cookies; progress is saved in localStorage.

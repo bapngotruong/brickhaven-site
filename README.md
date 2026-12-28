@@ -37,8 +37,9 @@ python3 tools/serve.py site 8000
 `tools/serve.py` maps `/shop` to `shop.html` the way GitHub Pages does; plain `python3 -m http.server` would answer 404 for links without `.html`.
 
 ## Game page
-`game.html` (and `vi/game.html`) introduces the game *Brickhaven: Lie or Not?*, marked "Coming soon".
-Put the itch.io page in `site.game.itch` once it exists: the page then shows a button to it. No playable demo is embedded until the channel owner approves one.
+`game.html` (and the same page in every language) introduces the game *Brickhaven: Lie or Not?* and links to the free demo at `/play/` (owner's OK, 28/12/2026).
+- `play/` is the demo exactly as built in the private repo (`game/dist/demo/`: cases 1–2 and 10 Quick Play lines, about 3.7 MB). Never copy `dist/full/` here: this repository is public. To update it, rebuild there and replace the whole folder.
+- Put the itch.io page in `site.game.itch` once it exists: the page then also shows a button to the full game, and the "coming soon" note goes away. Put the same link in the game's own `game/config.json` and rebuild, so the button inside the demo appears too.
 
 ## Shop
 `site.shop_enabled` is `true` (owner's decision, 24/12/2026): Shop is in the menu in both languages.

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1d2340">
+<title>Brickhaven: Lie or Not?</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <!-- title -->
+  <section id="s-title" class="screen active">
+    <div class="title-art"><video id="title-vid" muted playsinline loop autoplay preload="auto"></video></div>
+    <div class="title-box">
+      <h1>Brickhaven:<br><span>Lie or Not?</span></h1>
+      <p class="sub" data-i18n="subtitle"></p>
+      <p class="rule" data-i18n="ruleLine"></p>
+      <button id="btn-cases" class="big primary" data-i18n="cases"></button>
+      <p id="cases-sub" class="mode-sub"></p>
+      <button id="btn-play" class="big secondary" data-i18n="quick"></button>
+      <p id="quick-best" class="mode-sub"></p>
+      <button id="btn-restart" class="link hidden" data-i18n="restart"></button>
+      <p class="note" data-i18n="canonNote"></p>
+    </div>
+  </section>
+  <!-- level -->
+  <section id="s-level" class="screen">
+    <header class="hud">
+      <button id="btn-home" class="chip back" aria-label="Back">‹</button>
+      <span id="hud-level"></span>
+      <span class="hud-rule" data-i18n="ruleShort"></span>
+      <span id="hud-score"></span>
+    </header>
+    <div class="timeline"><div id="timebar"></div></div>
+    <div class="stage">
+      <video id="v0" class="clip" muted playsinline preload="auto"></video>
+      <video id="v1" class="clip back" muted playsinline preload="auto"></video>
+      <img id="portrait" class="hidden" alt="">
+      <div id="counter" class="counter"><span class="cube"></span><b id="count">0</b></div>
+      <div id="drop" class="block hidden"><span id="drop-text"></span></div>
+      <div id="bubble" class="bubble"><b id="who"></b><span id="line"></span></div>
+    </div>
+    <div class="answer" id="answer">
+      <button id="btn-truth" class="big truth" data-i18n="truth"></button>
+      <button id="btn-lie" class="big lie" data-i18n="lie"></button>
+    </div>
+    <div class="result hidden" id="result">
+      <p id="verdict" class="verdict"></p>
+      <div id="engraved" class="engraved hidden"><div class="block big-block"><span id="engraved-text"></span></div></div>
+      <p id="why" class="why"></p>
+      <button id="btn-next" class="big primary" data-i18n="next"></button>
+    </div>
+  </section>
+  <!-- end -->
+  <section id="s-end" class="screen">
+    <div class="end-box">
+      <h2 id="end-title"></h2>
+      <p id="end-score" class="end-score"></p>
+      <p id="end-text"></p>
+      <a id="btn-buy" class="big primary btn" target="_blank" rel="noopener" data-i18n="getAll"></a>
+      <a id="btn-watch" class="big secondary btn" target="_blank" rel="noopener"></a>
+      <button id="btn-again" class="link" data-i18n="playAgain"></button>
+      <button id="btn-end-home" class="link" data-i18n="back"></button>
+    </div>
+  </section>
+  <!-- case list -->
+  <section id="s-cases" class="screen">
+    <header class="hud"><button id="btn-cases-home" class="chip back" aria-label="Back">‹</button><span data-i18n="cases"></span><span></span></header>
+    <div id="case-list" class="case-list"></div>
+  </section>
+  <!-- one case -->
+  <section id="s-case" class="screen">
+    <header class="hud">
+      <button id="btn-case-back" class="chip back" aria-label="Back">‹</button>
+      <span id="case-title" class="case-title"></span>
+      <span id="case-left" class="case-left"></span>
+    </header>
+    <div class="stage" id="case-stage">
+      <video id="cv0" class="clip" muted playsinline preload="auto"></video>
+      <video id="cv1" class="clip back" muted playsinline preload="auto"></video>
+      <img id="cportrait" class="hidden" alt="">
+      <p class="case-rule" data-i18n="ruleShort"></p>
+      <div id="hook" class="hook hidden"><b id="hook-text"></b><span id="hook-intro"></span></div>
+      <div id="ccounter" class="counter hidden"><span class="cube"></span><b id="ccount">0</b></div>
+      <div id="cbubble" class="bubble hidden"><b id="cq"></b><span id="ca"></span></div>
+      <p class="whatif" data-i18n="whatIf"></p>
+    </div>
+    <div id="suspects" class="suspects"></div>
+    <div id="qpanel" class="qpanel"></div>
+    <div class="case-actions">
+      <button id="btn-notes" class="big secondary small" data-i18n="notebook"></button>
+      <button id="btn-accuse" class="big lie small" data-i18n="accuse"></button>
+    </div>
+    <div id="notes" class="sheet hidden"><div class="sheet-box"><h3 data-i18n="notebook"></h3><div id="notes-list"></div><button id="btn-notes-close" class="big secondary small" data-i18n="close"></button></div></div>
+    <div id="accuse" class="sheet hidden"><div class="sheet-box"><h3 id="acc-title"></h3><div id="acc-opts" class="acc-opts"></div><button id="btn-acc-cancel" class="link" data-i18n="cancel"></button></div></div>
+    <div id="verdict-box" class="sheet hidden"><div class="sheet-box"><h3 id="vb-title"></h3><p id="vb-stars" class="stars"></p><p id="vb-text"></p><button id="btn-vb" class="big primary small"></button></div></div>
+  </section>
+  <div class="corner">
+    <button id="btn-lang" class="chip" aria-label="Language">VI</button>
+    <button id="btn-sound" class="chip" aria-label="Sound">♪</button>
+  </div>
+</div>
+<script src="config.js"></script>
+<script src="levels.js"></script>
+<script src="cases_data.js"></script>
+<script src="audio.js"></script>
+<script src="game.js"></script>
+<script src="cases.js"></script>
+</body>
+</html>

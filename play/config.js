@@ -1,0 +1,1 @@
+window.BH_CONFIG={"edition": "demo", "itchUrl": "ITCH_URL", "channelUrl": "https://www.youtube.com/channel/UCszmwOU1Zb23XoVX6JGm_Ig", "latestLongUrl": "https://www.youtube.com/channel/UCszmwOU1Zb23XoVX6JGm_Ig/videos"};

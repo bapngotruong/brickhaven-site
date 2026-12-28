@@ -51,10 +51,12 @@ EN_UI={'nav':dict(zip(PAGES,['Home','Episodes','Characters','Game','Shop','About
  'about_title':'About Brickhaven Tales','about':[f'Brickhaven Tales is an original animated series of short stories set in Brickhaven, a blocky little town with one strange rule: {S["rule"][len("In Brickhaven, "):]}',
  'Every character, story, piece of music and the town itself are made from scratch for this series.','Want to say hello? Send a message on any of our social channels below.'],
  'footer':'All characters, stories and the town of Brickhaven are original.','page_titles':dict(zip(PAGES[1:],['Episodes','Characters','Brickhaven: Lie or Not?','Shop','About'])),
- 'game_label':'Game · Coming soon','game_title':'Brickhaven: Lie or Not?',
- 'game_intro':['A quick game for your phone, set in Brickhaven. A townsperson says one thing. You decide: truth or lie?',
-  'If it was a lie, a glowing block drops onto their head, with their words carved on it. If it was true, nothing happens. Every answer comes with the rule behind it.'],
- 'game_soon':'Coming soon. Follow the channel to hear when you can play.','game_itch':'Get it on itch.io','redirect':'The shop is closed for now. Taking you to the home page…',
+ 'game_label':'Game · Free demo','game_title':'Brickhaven: Lie or Not?',
+ 'game_intro':['A detective game for your phone, set in Brickhaven, where every lie drops a glowing block onto the liar\'s head.',
+  'Something has gone missing in town. Question the suspects, watch whose stack grows, read the words carved on each block, then name the culprit.',
+  'The free demo has 2 cases and 10 Quick Play lines. The full game has 8 cases.'],
+ 'game_soon':'The full game is coming soon to itch.io. Follow the channel to hear when it opens.','game_itch':'Get the full game on itch.io',
+ 'game_play':'Play the free demo','game_note':'Plays right in your phone\'s browser. Your progress stays on your device. The game is in English and Vietnamese.','redirect':'The shop is closed for now. Taking you to the home page…',
  'date_time':'{date}, {time}','arrives':'Arrives {date}','someone_new':'Someone new is coming to Brickhaven.','prev_char':'Previous character','next_char':'Next character',
  'pause_auto':'Pause autoplay','play_auto':'Resume autoplay','whole_town':'The whole town','language':'Language','sound_on':'Sound on','sound_off':'Sound off',
  'promo_alt':'Promo clip: six Brickhaven townsfolk take turns jumping, waving and dancing'}
@@ -208,7 +210,8 @@ def build(lang):
 <script src="{P}assets/chars.js?v={VER["chars.js"]}" defer></script></section>'''
     G=S.get('game',{}); itch=G.get('itch','')
     game=(f'<section class="about"><h1>{E(U["game_title"])}</h1>'+''.join(f'<p>{E(p)}</p>' for p in U['game_intro'])
-          +(f'<p><a class="btn" href="{E(itch)}" rel="noopener">{E(U["game_itch"])}</a></p>' if itch else f'<p class="note">{E(U["game_soon"])}</p>')+'</section>')
+          +f'<p><a class="btn" href="{P}play/">{E(U["game_play"])}</a>'+(f'<a class="btn ghost" href="{E(itch)}" rel="noopener">{E(U["game_itch"])}</a>' if itch else '')+'</p>'
+          +f'<p>{E(U["game_note"])}</p>'+('' if itch else f'<p class="note">{E(U["game_soon"])}</p>')+'</section>')
     about=f'<section class="about"><h1>{U["about_title"]}</h1>'+''.join(f'<p>{E(p)}</p>' for p in U['about'])+'</section>'
     d=os.path.join(OUT,lang) if loc else OUT; os.makedirs(d,exist_ok=True)
     for fn,body in zip([p for p in PAGES if p!='shop.html'],[home,eps,chars,game,about]):
@@ -219,6 +222,7 @@ def build(lang):
 
 if os.path.exists(OUT): shutil.rmtree(OUT)
 shutil.copytree(os.path.join(ROOT,'assets'),os.path.join(OUT,'assets'))
+shutil.copytree(os.path.join(ROOT,'play'),os.path.join(OUT,'play'))   # free demo of the game, built in the private repo (game/dist/demo)
 # Keep unreleased pictures off the site until they go public: a new character's render before 07:00 on
 # their debut day, thumbnails of episodes and long videos that are not out yet, and social slides are unaffected.
 for c in D['cast']:

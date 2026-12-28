@@ -26,14 +26,17 @@
     "chars_intro": "Ai ở Brickhaven cũng đội lời nói dối của mình trên đầu. Có người đội cả một cái tháp.",
     "shop_title": "Cửa hàng",
     "shop_soon": "Cửa hàng Brickhaven đang được làm: hình nền, sticker, tranh tô màu, truyện tranh và vài thứ khác. Theo dõi kênh để biết khi nào mở.",
-    "game_label": "Trò chơi · Sắp ra mắt",
+    "game_label": "Trò chơi · Chơi thử miễn phí",
     "game_title": "Brickhaven: Lie or Not?",
     "game_intro": [
-      "Một trò chơi nhỏ chơi trên điện thoại, lấy bối cảnh Brickhaven. Một người trong thị trấn nói một câu. Bạn đoán xem: thật hay dối?",
-      "Nếu là lời nói dối, một khối phát sáng rơi lên đầu người đó, trên khối khắc đúng câu vừa nói. Nếu là sự thật thì không có gì xảy ra. Mỗi lượt đoán đều kèm luật giải thích vì sao."
+      "Trò chơi thám tử chơi trên điện thoại, lấy bối cảnh Brickhaven, nơi mỗi lời nói dối làm một khối phát sáng rơi lên đầu người nói.",
+      "Trong thị trấn có thứ bị mất. Bạn hỏi các nghi phạm, xem chồng khối của ai cao thêm, đọc chữ khắc trên từng khối, rồi chỉ ra thủ phạm.",
+      "Bản chơi thử miễn phí có 2 vụ và 10 câu Chơi nhanh. Bản đầy đủ có 8 vụ."
     ],
-    "game_soon": "Sắp ra mắt. Theo dõi kênh để biết khi nào chơi được.",
+    "game_soon": "Bản đầy đủ sắp có trên itch.io. Theo dõi kênh để biết khi nào mở bán.",
     "game_itch": "Tải trên itch.io",
+    "game_play": "Chơi thử miễn phí",
+    "game_note": "Chơi ngay trên trình duyệt điện thoại. Tiến độ chỉ lưu trên máy của bạn. Game có tiếng Anh và tiếng Việt.",
     "redirect": "Cửa hàng đang tạm đóng. Đang chuyển bạn về trang chủ…",
     "about_title": "Về Brickhaven Tales",
     "about": [
