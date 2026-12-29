@@ -20,8 +20,8 @@
    "tiktok": ""
   },
   "pay": {
-   "supabase_url": "",
-   "supabase_anon_key": "",
+   "supabase_url": "https://ilqvnkgrofrnwoiyxrqa.supabase.co",
+   "supabase_anon_key": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImlscXZua2dyb2ZybndvaXl4cnFhIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgwODA4MzIsImV4cCI6MjExMzY1NjgzMn0.QxQ7FQM3SZ9b5npAVUJ2D8rY_ZZLTkJClBGlrJhYhX0",
    "contact_email": "hello@brickhaventales.com",
    "ship_days": 2,
    "return_days": 7,
