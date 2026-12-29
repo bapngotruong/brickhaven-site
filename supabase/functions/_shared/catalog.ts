@@ -15,8 +15,8 @@ export async function loadCatalog(db: SupabaseClient, fresh = false): Promise<Ma
   for (const r of data ?? []) {
     const s = sheet.get(r.sku);
     const active = r.active && (!r.available_from || new Date(r.available_from).getTime() <= Date.now());
-    map.set(r.sku, r.kind === 'digital'
-      ? { sku: r.sku, kind: 'digital', name: r.name, price: r.price_vnd, available: null, active }
+    map.set(r.sku, r.kind !== 'print'   // digital and tip: price from the database, no stock
+      ? { sku: r.sku, kind: r.kind, name: r.name, price: r.price_vnd, available: null, active }
       : { sku: r.sku, kind: 'print', name: r.name, price: s?.price ?? null, available: s?.available ?? 0, active });
   }
   memo = { at: Date.now(), map };

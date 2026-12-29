@@ -20,7 +20,7 @@ const sess = () => ({ access_token: 'tok', token_type: 'bearer', expires_in: 360
     if (r.method() === 'OPTIONS') return route.fulfill({ status: 200, headers: { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Headers': '*', 'Access-Control-Allow-Methods': '*' } });
     if (path.endsWith('/functions/v1/catalog')) { cat++; return J({ ship_fee: 30000, free_ship_from: 300000, items: {
       'DIG-WALL': { price: 90300, kind: 'digital', in_stock: true }, 'DIG-BUNDLE': { price: 257800, kind: 'digital', in_stock: true },
-      'DIG-CARDS': { price: 147900, kind: 'digital', in_stock: true } } }); }
+      'DIG-CARDS': { price: 147900, kind: 'digital', in_stock: true }, 'TIP-COFFEE': { price: 97898, kind: 'tip', in_stock: true } } }); }
     if (path.endsWith('/auth/v1/otp')) return J({});
     if (path.endsWith('/auth/v1/verify')) return J(sess());
     if (path.endsWith('/auth/v1/user')) return J(user);
@@ -48,12 +48,14 @@ const sess = () => ({ access_token: 'tok', token_type: 'bearer', expires_in: 360
   assert((await p.textContent('[data-vnd] b')).includes('90.300'), 'wallpaper shows 90.300đ'); await p.click('[data-add]');
   await p.goto(base + 'product-digital-bundle.html'); await p.waitForSelector('[data-vnd]:not([hidden])');
   assert((await p.textContent('[data-vnd] b')).includes('257.800'), 'bundle shows 257.800đ'); await p.click('[data-add]');
+  await p.goto(base + 'product-coffee.html'); await p.waitForSelector('[data-vnd]:not([hidden])');
+  assert((await p.textContent('[data-vnd] b')).includes('97.898'), 'coffee shows 97.898đ'); await p.fill('input[name=qty]', '2'); await p.click('[data-add]');
   await p.goto(base + 'product-digital-stickers.html'); await p.click('[data-add]');   // not in the server catalog: not payable by VietQR
   await snap('product');
   // checkout, signed out
   await p.goto(base + 'checkout.html'); await p.waitForSelector('.vqr');
   const box = await p.textContent('.vqr');
-  assert(box.includes('348.100'), 'total 90.300 + 257.800 = 348.100đ, no shipping');
+  assert(box.includes('543.896'), 'total 90.300 + 257.800 + 2×97.898 = 543.896đ, no shipping');
   assert(box.includes('Chưa mua được bằng VietQR'), 'item missing from the catalog listed as not payable');
   assert(await p.locator('.vqr a[href="account?next=checkout"]').count() === 1, 'asks to sign in first');
   await snap('checkout_signed_out');
@@ -71,14 +73,14 @@ const sess = () => ({ access_token: 'tok', token_type: 'bearer', expires_in: 360
   await p.waitForURL(/account\?order=100001/);
   assert(created && created.consent === true && created.lang === 'vi', 'create-order got consent and lang');
   const skus = created.items.map((i) => i.sku + 'x' + i.qty).sort().join(',');
-  assert(skus === 'DIG-BUNDLE x1,DIG-WALL x1'.replace(/ /g, ''), 'create-order got only payable SKUs: ' + JSON.stringify(created.items));
+  assert(skus === 'DIG-BUNDLEx1,DIG-WALLx1,TIP-COFFEEx2', 'create-order got only payable SKUs: ' + JSON.stringify(created.items));
   assert(!('total' in created) && !JSON.stringify(created).includes('price'), 'browser sends no prices');
   // order page after payOS returns
   await p.waitForSelector('.dl a'); await snap('order_paid');
   const op = await p.textContent('[data-view]');
   assert(op.includes('BH-100001') && op.includes('348.100'), 'order page shows code and total');
   const left = await p.evaluate(() => JSON.parse(localStorage.getItem('bh_cart')).map((i) => i.sku || i.slug));
-  assert(left.includes('digital-stickers') && !left.includes('phone-wallpapers') && !left.includes('digital-bundle'), 'paid items left the cart, others stay: ' + left);
+  assert(left.includes('digital-stickers') && !left.includes('phone-wallpapers') && !left.includes('digital-bundle') && !left.includes('coffee'), 'paid items left the cart, others stay: ' + left);
   // account home
   await p.goto(base + 'account.html'); await p.waitForSelector('.orders'); await snap('account');
   assert((await p.textContent('.orders')).includes('BH-100001'), 'order listed in account');

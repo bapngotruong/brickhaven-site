@@ -69,7 +69,7 @@
     var lines = [], skipped = [];
     cart().forEach(function (i) {
       var p = D.products[i.slug], s = skuOf(i), it = s && cat.items[s];
-      if (it && it.price != null && it.in_stock && (p.category === 'digital' || p.category === 'print')) lines.push({sku: s, name: nameOf(i), qty: it.kind === 'digital' ? 1 : i.qty, price: it.price, kind: it.kind});
+      if (it && it.price != null && it.in_stock && (p.category === 'digital' || p.category === 'print' || it.kind === 'tip')) lines.push({sku: s, name: nameOf(i), qty: it.kind === 'digital' ? 1 : i.qty, price: it.price, kind: it.kind});
       else if (p.category === 'digital' || p.category === 'print') skipped.push(nameOf(i) + (it && !it.in_stock ? ' (' + T.out + ')' : ''));
     });
     if (!lines.length) { box.innerHTML = skipped.length ? '<div class="group vqr"><h2>' + esc(T.group) + '</h2><p class="hint">' + esc(T.not_vqr) + ': ' + esc(skipped.join(', ')) + '</p></div>' : ''; return; }

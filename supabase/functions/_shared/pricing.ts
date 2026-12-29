@@ -1,7 +1,7 @@
 // Pure order maths: the server never trusts a price or a total sent by the browser.
-export type CatalogEntry = { sku: string; kind: 'digital' | 'print'; name: string; price: number | null; available: number | null; active: boolean };
+export type CatalogEntry = { sku: string; kind: 'digital' | 'print' | 'tip'; name: string; price: number | null; available: number | null; active: boolean };
 export type Settings = { shipFee: number; freeShipFrom: number };
-export type Line = { sku: string; name: string; kind: 'digital' | 'print'; qty: number; unit_price: number };
+export type Line = { sku: string; name: string; kind: 'digital' | 'print' | 'tip'; qty: number; unit_price: number };
 export type Shipping = { name: string; phone: string; address: string; province: string; note?: string };
 export type Quote = { lines: Line[]; subtotal: number; printSubtotal: number; shipping: number; total: number; hasPrint: boolean };
 
@@ -35,7 +35,7 @@ export function quote(items: { sku: string; qty: number }[], catalog: Map<string
     const c = catalog.get(sku);
     if (!c || !c.active) throw new OrderError('unknown_sku', sku);
     if (c.price == null || !Number.isInteger(c.price) || c.price <= 0) throw new OrderError('no_price', sku);
-    const qty = c.kind === 'digital' ? 1 : qty0;                 // a download is bought once
+    const qty = c.kind === 'digital' ? 1 : qty0;                 // a download is bought once; tips (coffees) keep their count
     if (qty > 20) throw new OrderError('bad_item', sku);
     if (c.kind === 'print' && (c.available ?? 0) < qty) throw new OrderError('out_of_stock', sku);
     lines.push({ sku, name: c.name, kind: c.kind, qty, unit_price: c.price });

@@ -266,12 +266,18 @@ def pages(root, S, L, lang, now, VN):
                 for i, v in enumerate(p['variants'])) + '</fieldset>')
         elif p['variants']:
             vpick = f'<input type="hidden" name="variant" value="{E(p["variants"][0]["sku"])}">'
+        vq = pay_on and p['platform'] != 'free' and (p['category'] in ('digital', 'print') or (p.get('kind') == 'support' and bool(p.get('sku'))))   # sold here by VietQR
         perks = ''
         if p.get('kind') == 'membership':
             perks = f'<h2>{E(U["perks"])}</h2>' + ''.join(f'<div class="tier"><h3>{E(v["name"])} · {E(price(v["price"], "per month"))}</h3><ul>' + ''.join(f'<li>{E(x)}</li>' for x in v['perks']) + '</ul></div>' for v in p['variants'])
         L = links(p)
         if p['platform'] == 'free':
             action = f'<a class="btn" href="{P}{E(p["download"])}" download>{E(U["download_free"])}</a>'
+        elif p.get('kind') == 'support' and pay_on and p.get('sku'):   # coffees by VietQR: into the cart like any item; Ko-fi stays for cards from abroad
+            action = (f'<label class="qty">{E(U["coffees"])} <input type="number" name="qty" min="1" max="20" value="1"></label>'
+                      f'<button type="button" class="btn" data-add>{E(U["add"])}</button>' +
+                      (f' <button type="button" class="btn ghost" data-direct data-href="{E(L["kofi"])}">{E(U["tip_on"].format(store=st))}</button>' if L.get('kofi') else '') +
+                      f'<p class="addmsg" role="status" hidden>{E(U["added"])} · <a href="cart.html">{E(U["go_cart"])}</a></p>')
         elif p.get('kind') in ('support', 'membership'):
             label = U['join_on' if p.get('kind') == 'membership' else 'tip_on'].format(store=st)
             qty = f'<label class="qty">{E(U["coffees"])} <input type="number" name="qty" min="1" max="20" value="1"></label>' if p.get('kind') == 'support' else ''
@@ -290,8 +296,8 @@ def pages(root, S, L, lang, now, VN):
         crumb = '' if p.get('unlisted') else f' › <a href="shop-{cat["id"]}.html">{E(cat["name"])}</a>'   # an unlisted item's category may have no page
         body = (subnav('' if p.get('unlisted') else f'shop-{cat["id"]}.html') + f'<p class="crumbs"><a href="shop.html">{E(U["shop"])}</a>{crumb}</p>'
                 f'<section class="product" data-slug="{E(p["slug"])}"><div class="gallery">{img(p["image"], p["name"], "mainimg", 900, 900, lazy=False)}<div class="thumbs">{thumbs}</div>{extra}</div>'
-                f'<div class="pinfo"><span class="store">{E(U["pay"]["sold_vqr"].format(store=st) if pay_on and p["category"] in ("digital", "print") and p["platform"] != "free" else U["sold_on"] + " " + st)}</span><h1>{E(p["name"])}</h1><p class="lead">{E(p["summary"])}</p>'
-                f'<p class="price big" data-price data-usd="{"" if p["price"] is None else p["price"]}">{E(pr)}{cmp}</p>' + (f'<p class="vnd" data-vnd hidden><span>{E(U["pay"]["vnd_label"])}:</span> <b></b></p>' if pay_on and p['category'] in ('digital', 'print') and p['platform'] != 'free' else '') + f'<form class="buy" onsubmit="return false">{vpick}{action}</form>'
+                f'<div class="pinfo"><span class="store">{E(U["pay"]["sold_vqr"].format(store=st) if vq else U["sold_on"] + " " + st)}</span><h1>{E(p["name"])}</h1><p class="lead">{E(p["summary"])}</p>'
+                f'<p class="price big" data-price data-usd="{"" if p["price"] is None else p["price"]}">{E(pr)}{cmp}</p>' + (f'<p class="vnd" data-vnd hidden><span>{E(U["pay"]["vnd_label"])}:</span> <b></b></p>' if vq else '') + f'<form class="buy" onsubmit="return false">{vpick}{action}</form>'
                 f'<h2>{E(U["details"])}</h2><ul>' + ''.join(f'<li>{E(x)}</li>' for x in p['details']) + f'</ul>{perks}<h2>{E(U["delivery"])}</h2><p>{E(delivery)}</p>{skus}</div></section>' + legal + data_tag)
         og = (f'<meta property="og:image" content="{S["url"].rstrip("/")}/{E(p["image"])}"><meta property="og:image:width" content="900"><meta property="og:image:height" content="900">'
               if os.path.exists(os.path.join(root, p['image'])) else '')   # share previews show the product

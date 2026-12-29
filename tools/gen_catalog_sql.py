@@ -11,6 +11,8 @@ for p in D['products']:
     if p.get('retired'): continue   # retired products are switched off in the database by the update at the end
     if p['category'] == 'digital' and p.get('sku'):
         rows.append((p['sku'], p['slug'], 'digital', p['name'], str(p['price_vnd']), 'array[' + ','.join(q(f) for f in p['files']) + ']::text[]', when(p.get('available_from'))))
+    if p.get('kind') == 'support' and p.get('sku') and p.get('price_vnd'):   # tip by VietQR (coffees): any number, nothing to download
+        rows.append((p['sku'], p['slug'], 'tip', p['name'], str(p['price_vnd']), "'{}'::text[]", when(p.get('available_from'))))
     if p['category'] == 'print':
         for v in p.get('variants', []):
             rows.append((v['sku'], p['slug'], 'print', f"{p['name']} · {v['name']}" if v['name'] != p['name'] else p['name'], 'null', "'{}'::text[]", when(v.get('available_from') or p.get('available_from'))))

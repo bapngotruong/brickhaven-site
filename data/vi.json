@@ -521,13 +521,13 @@
       },
       "coffee": {
         "name": "Mời thị trấn một ly cà phê",
-        "summary": "Ủng hộ một lần trên Ko-fi. Chọn số ly, mỗi ly $3.25.",
+        "summary": "Ủng hộ một lần. Chọn số ly: quét VietQR ở Việt Nam (97.898đ mỗi ly) hoặc trả trên Ko-fi từ nước ngoài ($3.25 mỗi ly).",
         "details": [
-          "Trả một lần trên Ko-fi, mỗi ly $3.25.",
+          "Ở Việt Nam: thêm vào giỏ rồi quét VietQR, 97.898đ mỗi ly. Ở nước ngoài: trả trên Ko-fi, $3.25 mỗi ly.",
           "Tiền ủng hộ dùng để làm thêm tập mới.",
-          "Không cần tài khoản Ko-fi."
+          "Không cần tài khoản Ko-fi. Trả bằng VietQR thì đăng nhập bằng mã gửi qua email."
         ],
-        "delivery": "Ko-fi thu tiền và gửi biên nhận cho bạn."
+        "delivery": "Trả xong bạn nhận email biên nhận kèm thư cảm ơn của thị trấn."
       },
       "membership": {
         "name": "Thành viên Brickhaven",

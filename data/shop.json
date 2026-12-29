@@ -25,24 +25,6 @@
   ],
   "products": [
     {
-      "slug": "test-ship",
-      "unlisted": true,
-      "category": "print",
-      "platform": "marketplace",
-      "name": "Test Sticker (shipping test)",
-      "summary": "A test item for trying a VietQR order with delivery. Not for sale.",
-      "price": null,
-      "image": "assets/shop/digital-stickers/main.jpg",
-      "details": [
-        "Test item only: it checks the order form, the delivery address and the payment.",
-        "Price and stock come from the order sheet."
-      ],
-      "variants": [
-        {"sku": "TEST-SHIP", "name": "Test Sticker (shipping test)"}
-      ],
-      "links": {}
-    },
-    {
       "slug": "lie-or-not",
       "retired": true,
       "category": "game",
@@ -482,16 +464,18 @@
       "platform": "kofi",
       "kind": "support",
       "name": "Buy the town a coffee",
-      "summary": "A one-time tip on Ko-fi. Pick how many coffees ($3.25 each).",
+      "summary": "A one-time tip. Pick how many coffees: VietQR in Vietnam (97,898đ each) or Ko-fi from abroad ($3.25 each).",
       "price": 3.25,
       "price_note": "per coffee",
       "image": "assets/shop/coffee/main.jpg",
       "details": [
-        "One-time payment on Ko-fi, $3.25 per coffee.",
+        "In Vietnam: add to cart and pay by VietQR, 97,898đ per coffee. From abroad: pay on Ko-fi, $3.25 per coffee.",
         "Every coffee goes into making more episodes.",
-        "No account needed on Ko-fi."
+        "No Ko-fi account needed. VietQR asks you to sign in with an email code."
       ],
-      "delivery": "Ko-fi takes the payment and sends you a receipt.",
+      "delivery": "You get a receipt by email with a thank-you card from the town.",
+      "sku": "TIP-COFFEE",
+      "price_vnd": 97898,
       "links": {}
     },
     {
