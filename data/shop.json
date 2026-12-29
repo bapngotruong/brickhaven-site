@@ -26,6 +26,7 @@
   "products": [
     {
       "slug": "lie-or-not",
+      "retired": true,
       "category": "game",
       "platform": "itch",
       "name": "Brickhaven: Lie or Not?",
@@ -148,6 +149,7 @@
     },
     {
       "slug": "die-cut-stickers",
+      "retired": true,
       "category": "print",
       "platform": "marketplace",
       "name": "Die-Cut Vinyl Stickers",
@@ -214,6 +216,7 @@
     },
     {
       "slug": "sticker-sheet",
+      "retired": true,
       "category": "print",
       "platform": "marketplace",
       "name": "Sticker Sheet A5",
@@ -234,6 +237,7 @@
     },
     {
       "slug": "acrylic-keychains",
+      "retired": true,
       "category": "print",
       "platform": "marketplace",
       "name": "Acrylic Keychains",
@@ -274,6 +278,7 @@
     },
     {
       "slug": "acrylic-standees",
+      "retired": true,
       "category": "print",
       "platform": "marketplace",
       "name": "Acrylic Standees",
@@ -314,6 +319,7 @@
     },
     {
       "slug": "postcards",
+      "retired": true,
       "category": "print",
       "platform": "marketplace",
       "name": "Postcards",
@@ -354,6 +360,7 @@
     },
     {
       "slug": "mugs",
+      "retired": true,
       "category": "print",
       "platform": "marketplace",
       "name": "Mugs",
@@ -383,6 +390,7 @@
     },
     {
       "slug": "notebooks",
+      "retired": true,
       "category": "print",
       "platform": "marketplace",
       "name": "A5 Notebooks",
@@ -407,6 +415,7 @@
     },
     {
       "slug": "posters",
+      "retired": true,
       "category": "print",
       "platform": "marketplace",
       "name": "A3 Posters",

@@ -14,16 +14,16 @@ E = html.escape
 EN = {
     'shop': 'Shop', 'cart': 'Cart', 'checkout': 'Checkout', 'order': 'Order summary', 'download': 'Your downloads', 'track': 'Track a printed order', 'email': 'Sample confirmation email',
     'banner_alt': 'The Brickhaven Shop: the six characters of Brickhaven Tales on product cards',
-    'title': 'The Brickhaven Shop', 'intro': 'Games, wallpapers, stickers and keepsakes from the town where every lie becomes a block.',
+    'title': 'The Brickhaven Shop', 'intro': 'Wallpapers, stickers and character cards from the town where every lie becomes a block.',
     'browse': 'Browse the shop', 'see_all': 'See all', 'view': 'View',
     'sl': {'label': 'Featured products', 'prev': 'Previous product', 'next': 'Next product', 'pause': 'Pause the slideshow', 'play': 'Play the slideshow',
            'goto': 'Show product {n}', 'view': 'See this'},
     'photo': 'Show photo: {name}', 'from': 'from {price}', 'need_js': 'JavaScript is needed for the cart.', 'closed': 'The shop is closed for now. You can still look around, but nothing can be bought at the moment.', 'need_js_page': 'JavaScript is needed here.',
-    'soon_note': 'The shop is opening soon. You can look around and fill a cart; payment happens on itch.io, Ko-fi, Shopee or TikTok Shop once those stores are live. This website never takes payment and never asks for your name, email or address.',
+    'soon_note': 'Payment opens soon. You can look around and fill a cart already; downloads, tips and memberships will be paid on Ko-fi once the store is live. This website never takes payment and never asks for your name, email or address.',
     'how_title': 'How buying works', 'how': [
         'Add things to your cart. The cart is saved only in this browser.',
-        'At checkout your cart is split by store: the game on itch.io, digital downloads and memberships on Ko-fi, printed goods on Shopee or TikTok Shop.',
-        'You pay on that store, and it sends your receipt, your download or your parcel.'],
+        'At checkout you are sent to Ko-fi, which sells the downloads, tips and memberships.',
+        'You pay on Ko-fi, and it sends your receipt and your download.'],
     'free': 'Free', 'price_soon': 'Price coming soon', 'per': {'per coffee': 'per coffee', 'per month': 'per month'},
     'add': 'Add to cart', 'added': 'Added to cart', 'qty': 'Quantity', 'choose': 'Choose', 'coffees': 'Coffees',
     'buy_on': 'Buy on {store}', 'join_on': 'Join on {store}', 'tip_on': 'Support on {store}', 'download_free': 'Download free', 'go_cart': 'Go to cart',
@@ -69,10 +69,10 @@ EN = {
         'account': 'My account', 'admin': 'Orders (owner)', 'privacy': 'Privacy policy', 'terms': 'Shipping, returns and terms',
         'vnd_label': 'VietQR (Vietnam)', 'sold_vqr': 'Sold here by VietQR (Vietnam) and on {store}',
         'how': ['Add things to your cart. The cart is saved only in this browser.',
-                'In Vietnam: pay for downloads and printed items right here by VietQR. Sign in with your email first; your account keeps your orders and downloads.',
-                'Elsewhere, or for the game and memberships: you pay on itch.io or Ko-fi, and they send your receipt and download.'], 'print_delivery_vqr': 'Pay by VietQR on this website (customers in Vietnam), or buy on Shopee or TikTok Shop. We ship within {days} working days.',
+                'In Vietnam: pay for downloads right here by VietQR. Sign in with your email first; your account keeps your orders and downloads.',
+                'Elsewhere, or for tips and memberships: you pay on Ko-fi, and it sends your receipt and download.'], 'print_delivery_vqr': 'Pay by VietQR on this website (customers in Vietnam), or buy on Shopee or TikTok Shop. We ship within {days} working days.',
         'js': {
-            'checkout_intro': 'Customers in Vietnam can pay for downloads and printed items right here by VietQR. The game, tips and memberships are paid on itch.io or Ko-fi.',
+            'checkout_intro': 'Customers in Vietnam can pay for downloads right here by VietQR. Tips and memberships are paid on Ko-fi.',
             'group': 'Pay by VietQR (Vietnam)', 'group_note': 'Scan the QR with any Vietnamese banking app. The money goes straight to our bank account through payOS; this website never sees your bank details.',
             'intl': 'Outside Vietnam? Use the Ko-fi button for digital items.', 'not_vqr': 'Not available by VietQR',
             'login_first': 'Sign in to pay by VietQR. Your account keeps your orders and downloads.', 'login_btn': 'Sign in or create an account',
@@ -162,8 +162,8 @@ def pages(root, S, L, lang, now, VN):
             L['tiktok'] = own.get('tiktok') or shop_cfg.get('tiktok', '')
         return {k: v for k, v in L.items() if v}
 
-    prods = [loc(p) for p in D['products'] if opens(p, now, VN)]
-    cats = [loc_cat(c) for c in D['categories']]
+    prods = [loc(p) for p in D['products'] if opens(p, now, VN) and not p.get('retired')]   # retired: kept in data/shop.json, not shown or sold
+    cats = [loc_cat(c) for c in D['categories'] if any(p['category'] == c['id'] for p in prods)]
     by_cat = {c['id']: [p for p in prods if p['category'] == c['id']] for c in cats}
     any_link = bool(itch or any(shop_cfg.get(k) for k in ('kofi', 'shopee', 'tiktok')) or any(links(p) for p in prods))
 
@@ -211,7 +211,7 @@ def pages(root, S, L, lang, now, VN):
     out = []
     # ---------------------------------------------------------------- home of the shop
     # featured slider (same look as the characters page; assets/shop.js runs it). Without JavaScript the cards are a plain scroll row.
-    FEAT = ['acrylic-keychains', 'acrylic-standees', 'character-cards', 'posters', 'die-cut-stickers', 'mugs', 'phone-wallpapers', 'lie-or-not']
+    FEAT = ['character-cards', 'phone-wallpapers', 'digital-stickers', 'digital-bundle', 'membership', 'coffee', 'free-wallpaper']   # missing or retired ones are skipped
     COLS = ['#ffd84d', '#c7b3ff', '#9fe0c3', '#ffb3d1', '#a9d8ff', '#ffc38a']
     by_slug = {p['slug']: p for p in prods}
     feat = [by_slug[x] for x in FEAT if x in by_slug and os.path.exists(os.path.join(root, by_slug[x]['image']))]

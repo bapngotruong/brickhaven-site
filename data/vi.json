@@ -121,7 +121,7 @@
       "email": "Email xác nhận mẫu",
       "banner_alt": "Cửa hàng Brickhaven: sáu nhân vật của Brickhaven Tales trên các tấm thẻ",
       "title": "Cửa hàng Brickhaven",
-      "intro": "Game, hình nền, sticker và đồ lưu niệm từ thị trấn nơi mỗi lời nói dối thành một khối.",
+      "intro": "Hình nền, sticker và thẻ nhân vật từ thị trấn nơi mỗi lời nói dối thành một khối.",
       "browse": "Xem cửa hàng",
       "photo": "Xem ảnh: {name}",
       "closed": "Cửa hàng đang tạm đóng. Bạn vẫn xem sản phẩm được, nhưng hiện chưa mua được.",
@@ -131,12 +131,12 @@
       "sl": {"label": "Sản phẩm nổi bật", "prev": "Sản phẩm trước", "next": "Sản phẩm sau", "pause": "Tạm dừng trình chiếu", "play": "Chạy tiếp trình chiếu", "goto": "Xem sản phẩm {n}", "view": "Xem món này"},
       "see_all": "Xem hết",
       "view": "Xem",
-      "soon_note": "Cửa hàng sắp mở. Bạn cứ xem và bỏ đồ vào giỏ; khi các cửa hàng trên itch.io, Ko-fi, Shopee và TikTok Shop mở, bạn sẽ thanh toán ở đó. Trang web này không bao giờ thu tiền, cũng không hỏi tên, email hay địa chỉ của bạn.",
+      "soon_note": "Thanh toán sắp mở. Bạn cứ xem và bỏ đồ vào giỏ trước; đồ tải về, tiền ủng hộ và gói thành viên sẽ trả trên Ko-fi khi cửa hàng ở đó mở. Trang web này không bao giờ thu tiền, cũng không hỏi tên, email hay địa chỉ của bạn.",
       "how_title": "Mua hàng thế nào",
       "how": [
         "Bỏ món muốn mua vào giỏ. Giỏ chỉ lưu trong trình duyệt này.",
-        "Tới bước thanh toán, giỏ được chia theo nơi bán: game ở itch.io, đồ tải về và gói thành viên ở Ko-fi, đồ in ở Shopee hoặc TikTok Shop.",
-        "Bạn trả tiền trên nền tảng đó. Nền tảng gửi biên nhận, link tải hoặc giao hàng cho bạn."
+        "Tới bước thanh toán, bạn được chuyển sang Ko-fi, nơi bán đồ tải về, nhận ủng hộ và gói thành viên.",
+        "Bạn trả tiền trên Ko-fi. Ko-fi gửi biên nhận và link tải cho bạn."
       ],
       "free": "Miễn phí",
       "price_soon": "Giá sẽ có sau",
@@ -239,11 +239,11 @@
         "print_delivery_vqr": "Trả bằng VietQR ngay trên web (khách ở Việt Nam), hoặc mua trên Shopee, TikTok Shop. Hàng gửi trong {days} ngày làm việc.",
         "how": [
           "Bỏ món muốn mua vào giỏ. Giỏ chỉ lưu trong trình duyệt này.",
-          "Ở Việt Nam: đồ tải về và đồ in trả bằng VietQR ngay tại đây. Bạn đăng nhập bằng email trước; tài khoản giữ đơn hàng và link tải của bạn.",
-          "Ở nước ngoài, hoặc mua game và gói thành viên: bạn trả trên itch.io hay Ko-fi, họ gửi biên nhận và file cho bạn."
+          "Ở Việt Nam: đồ tải về trả bằng VietQR ngay tại đây. Bạn đăng nhập bằng email trước; tài khoản giữ đơn hàng và link tải của bạn.",
+          "Ở nước ngoài, hoặc ủng hộ và mua gói thành viên: bạn trả trên Ko-fi, Ko-fi gửi biên nhận và file cho bạn."
         ],
         "js": {
-          "checkout_intro": "Khách ở Việt Nam trả tiền đồ tải về và đồ in ngay tại đây bằng VietQR. Game, tiền ủng hộ và gói thành viên trả trên itch.io hoặc Ko-fi.",
+          "checkout_intro": "Khách ở Việt Nam trả tiền đồ tải về ngay tại đây bằng VietQR. Tiền ủng hộ và gói thành viên trả trên Ko-fi.",
           "group": "Thanh toán VietQR (Việt Nam)",
           "group_note": "Quét mã bằng app ngân hàng nào cũng được. Tiền đi thẳng vào tài khoản ngân hàng của shop qua payOS; trang này không thấy thông tin ngân hàng của bạn.",
           "intl": "Ở nước ngoài? Đồ tải về mua bằng nút Ko-fi.",

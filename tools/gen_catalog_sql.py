@@ -8,6 +8,7 @@ q = lambda s: "'" + str(s).replace("'", "''") + "'"
 when = lambda d: q(d + 'T07:00:00+07:00') if d else 'null'   # same 07:00 GMT+7 rule as the website
 rows = []
 for p in D['products']:
+    if p.get('retired'): continue   # retired products are switched off in the database by the update at the end
     if p['category'] == 'digital' and p.get('sku'):
         rows.append((p['sku'], p['slug'], 'digital', p['name'], str(p['price_vnd']), 'array[' + ','.join(q(f) for f in p['files']) + ']::text[]', when(p.get('available_from'))))
     if p['category'] == 'print':
