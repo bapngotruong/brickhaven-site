@@ -476,7 +476,7 @@
       "delivery": "You get a receipt by email with a thank-you card from the town.",
       "sku": "TIP-COFFEE",
       "price_vnd": 97898,
-      "links": {}
+      "links": {"kofi": "https://ko-fi.com/brickhaventales"}
     },
     {
       "slug": "membership",
