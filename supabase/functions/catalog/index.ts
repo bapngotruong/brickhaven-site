@@ -8,7 +8,7 @@ Deno.serve(async (req) => {
     const db = admin();
     const cat = await loadCatalog(db);
     const items: Record<string, { price: number | null; in_stock: boolean; kind: string }> = {};
-    for (const [sku, c] of cat) if (c.active) items[sku] = { price: c.price, kind: c.kind, in_stock: c.kind === 'digital' || (c.available ?? 0) > 0 };
+    for (const [sku, c] of cat) if (c.active) items[sku] = { price: c.price, kind: c.kind, in_stock: c.kind !== 'print' || (c.available ?? 0) > 0 };
     return json(req, {
       ship_fee: Number(await setting(db, 'ship_fee_vnd', 30000)),
       free_ship_from: Number(await setting(db, 'free_ship_from_vnd', 300000)),
