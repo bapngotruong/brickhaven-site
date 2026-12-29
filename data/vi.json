@@ -391,11 +391,11 @@
       },
       "character-cards": {
         "name": "Bộ thẻ nhân vật",
-        "summary": "Sáu thẻ nhân vật độ phân giải cao, render bằng Blender, thêm một thẻ ngang cả nhóm.",
+        "summary": "Sáu thẻ sưu tầm nhân vật render bằng Blender, một mặt sau chung và một thẻ ngang cả nhóm.",
         "details": [
-          "6 thẻ nhân vật PNG 2400 x 3600 px, góc bo trong suốt.",
-          "1 thẻ cả nhóm PNG 4800 x 2400 px.",
-          "Render từ đúng mô hình 3D dùng trong phim.",
+          "6 thẻ nhân vật PNG 2400 x 3600 px, góc bo trong suốt, mỗi thẻ có số thẻ, tên, câu đặc trưng và tập ra mắt.",
+          "1 mặt sau chung PNG 2400 x 3600 px, để in thẻ hai mặt.",
+          "1 thẻ cả nhóm PNG 4800 x 2400 px. Render từ đúng mô hình 3D dùng trong phim.",
           "Chỉ dùng cá nhân, vui lòng không bán lại hay chia sẻ file."
         ],
         "delivery": "Ko-fi gửi link tải qua email ngay sau khi bạn trả tiền, link cũng nằm trong mục Purchases trên Ko-fi."
@@ -407,7 +407,7 @@
         "details": [
           "Gói hình nền (10 file).",
           "Gói sticker số (18 sticker).",
-          "Bộ thẻ nhân vật (7 file).",
+          "Bộ thẻ nhân vật (8 file).",
           "Chỉ dùng cá nhân, vui lòng không bán lại hay chia sẻ file."
         ],
         "delivery": "Ko-fi gửi link tải qua email ngay sau khi bạn trả tiền, link cũng nằm trong mục Purchases trên Ko-fi."

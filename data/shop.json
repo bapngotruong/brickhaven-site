@@ -88,13 +88,13 @@
       "category": "digital",
       "platform": "kofi",
       "name": "Character Card Set",
-      "summary": "Six high-resolution character cards rendered in Blender, plus the whole cast in one wide card.",
+      "summary": "Six collectible character cards rendered in Blender, one shared card back, and the whole cast in one wide card.",
       "price": 5.65,
       "image": "assets/shop/character-cards/main.jpg",
       "details": [
-        "6 character cards, 2400 x 3600 px PNG with rounded transparent corners.",
-        "1 cast card, 4800 x 2400 px PNG.",
-        "Rendered from the same 3D models as the episodes.",
+        "6 character cards, 2400 x 3600 px PNG with rounded transparent corners: number, name, tagline and first episode on each.",
+        "1 card back for all six, 2400 x 3600 px PNG, if you want to print them double-sided.",
+        "1 cast card, 4800 x 2400 px PNG. Rendered from the same 3D models as the episodes.",
         "For personal use. Please don't resell or share the files."
       ],
       "delivery": "Ko-fi emails you a download link right after payment. It also stays in your Ko-fi purchases.",
@@ -118,7 +118,7 @@
       "details": [
         "Wallpaper Pack (10 files).",
         "Digital Sticker Pack (18 stickers).",
-        "Character Card Set (7 files).",
+        "Character Card Set (8 files).",
         "For personal use. Please don't resell or share the files."
       ],
       "delivery": "Ko-fi emails you a download link right after payment. It also stays in your Ko-fi purchases.",
