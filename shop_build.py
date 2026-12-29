@@ -201,55 +201,35 @@ def pages(root, S, L, lang, now, VN):
         a = ''.join(f'<a href="{h}"{" aria-current=page" if h == cur else ""}>{E(t)}</a>' for h, t in items)
         return (f'<nav class="shopnav" aria-label="{E(U["shop"])}">{a}<a class="cartlink" href="cart.html"{" aria-current=page" if cur == "cart.html" else ""}>'
                 f'{E(U["cart"])} <span class="cartcount" data-cart-count>0</span></a></nav>' + (f'<p class="shopclosed" role="status">{E(U["closed"])}</p>' if closed else ''))
+    def sells_vq(p): return pay_on and p['platform'] != 'free' and (p['category'] in ('digital', 'print') or (p.get('kind') == 'support' and bool(p.get('sku'))))
     def card(p):
         pr = price(p['price'], p.get('price_note'))
         if p.get('kind') == 'membership': pr = U['from'].format(price=pr)
-        return (f'<a class="pcard" href="product-{p["slug"]}.html">{img(p["image"], p["name"])}<div class="pcb"><span class="store">{E(U["stores"][p["platform"]])}</span>'
+        st = U['stores'][p['platform']]
+        if sells_vq(p) and p.get('price_vnd'):
+            st = 'VietQR · ' + st
+            if vi: pr = f'{p["price_vnd"]:,}'.replace(',', '.') + 'đ' + (' ' + U['per'].get(p['price_note'], p['price_note']) if p.get('price_note') else '')
+        return (f'<a class="pcard" href="product-{p["slug"]}.html">{img(p["image"], p["name"])}<div class="pcb"><span class="store">{E(st)}</span>'
                 f'<h3>{E(p["name"])}</h3><p>{E(p["summary"])}</p><span class="price">{E(pr)}</span></div></a>')
     def grid(ps): return '<div class="pgrid">' + ''.join(card(p) for p in ps) + '</div>'
+    def stall(c, ps, h='h2', more=True):   # one market stall: striped awning, sign, shelf of cards
+        a = f'<a href="shop-{c["id"]}.html">{E(U["see_all"])} →</a>' if more else ''
+        return (f'<section class="stall"><div class="awn" aria-hidden="true"></div><div class="stall-in"><div class="sign"><div><{h}>{E(c["name"])}</{h}>'
+                f'<p>{E(c["blurb"])}</p></div>{a}</div>{grid(ps)}</div></section>')
     note = '' if (any_link or pay_on or closed) else f'<p class="shopnote">{E(U["soon_note"])}</p>'
     if pay_on: U['how'] = U['pay']['how']
 
     out = []
     # ---------------------------------------------------------------- home of the shop
-    # featured slider (same look as the characters page; assets/shop.js runs it). Without JavaScript the cards are a plain scroll row.
-    FEAT = ['character-cards', 'phone-wallpapers', 'digital-stickers', 'digital-bundle', 'membership', 'coffee', 'free-wallpaper']   # missing or retired ones are skipped
-    COLS = ['#ffd84d', '#c7b3ff', '#9fe0c3', '#ffb3d1', '#a9d8ff', '#ffc38a']
-    by_slug = {p['slug']: p for p in listed}
-    feat = [by_slug[x] for x in FEAT if x in by_slug and os.path.exists(os.path.join(root, by_slug[x]['image']))]
-    SL = U['sl']; catname = {c['id']: c['name'] for c in cats}
-    # how many trailing words of each name are set in italics ("Acrylic <i>keychains</i>", "Bộ thẻ <i>nhân vật</i>")
-    TAIL = ({'character-cards': 2, 'die-cut-stickers': 2, 'phone-wallpapers': 2} if vi else {'character-cards': 2, 'die-cut-stickers': 2})
-    def two(slug, n):
-        if intl: return E(n)   # Chinese, Japanese and Korean have no word spaces and no real italics: the name stays whole
-        w = n.replace('Brickhaven: ', '').split(' ')
-        k = min(TAIL.get(slug, 1), len(w) - 1) if len(w) > 1 else 0
-        head, tail = ' '.join(w[:len(w) - k]), ' '.join(w[len(w) - k:])
-        return f'{E(head)} <i>{E(tail)}</i>' if tail else f'<i>{E(head)}</i>'
-    cards_html = ''.join(
-        f'<a class="sl-card" href="product-{p["slug"]}.html" data-i="{i}" style="--c:{COLS[i % len(COLS)]}" aria-label="{E(p["name"])}">'
-        f'<img src="{P}{E(p["image"])}" alt="" width="600" height="600" draggable="false"{"" if i < 3 else " loading=lazy"}></a>' for i, p in enumerate(feat))
-    titles_html = ''.join(
-        f'<a class="sl-title" href="product-{p["slug"]}.html" data-i="{i}"><span class="sl-meta">{E(catname.get(p["category"], ""))} · {E(U["stores"][p["platform"]])}</span>'
-        f'<span class="sl-name">{two(p["slug"], p["name"])}</span><span class="sl-go">{E(SL["view"])} →</span></a>' for i, p in enumerate(feat))
-    dots_html = ''.join(f'<button type="button" data-i="{i}" aria-label="{E(SL["goto"].format(n=i + 1))}"></button>' for i in range(len(feat)))
-    banner = (f'<section class="sl" aria-roledescription="carousel" aria-label="{E(SL["label"])}" data-pause="{E(SL["pause"])}" data-play="{E(SL["play"])}">'
-              f'<div class="sl-head"><div><h1>{E(U["title"])}</h1><p>{E(U["intro"])}</p></div>'
-              f'<picture class="sl-town"><source srcset="{P}assets/img/anim/town.webp" media="(prefers-reduced-motion: no-preference)">'
-              f'<img src="{P}assets/img/anim/town-still.webp" alt="" width="640" height="230"></picture></div>'
-              f'<div class="sl-stage"><span class="sl-deco d1"></span><span class="sl-deco d2"></span><span class="sl-deco d3"></span>{cards_html}</div>'
-              f'<div class="sl-foot"><div class="sl-titles" aria-live="off">{titles_html}</div>'
-              f'<div class="sl-ctrl"><button type="button" class="sl-prev" aria-label="{E(SL["prev"])}">←</button><div class="sl-dots">{dots_html}</div>'
-              f'<button type="button" class="sl-next" aria-label="{E(SL["next"])}">→</button>'
-              f'<button type="button" class="sl-play" aria-label="{E(SL["pause"])}"><span aria-hidden="true"></span></button></div></div></section>') if feat else ''
-    tiles = '<div class="cattiles" id="cats">' + ''.join(
-        f'<a class="cattile" href="shop-{c["id"]}.html">{img(by_cat[c["id"]][0]["image"], "", w=300, h=300) if by_cat[c["id"]] else ""}<h3>{E(c["name"])}</h3><p>{E(c["blurb"])}</p></a>' for c in cats) + '</div>'
-    how = '' if closed else f'<section><h2>{E(U["how_title"])}</h2><ol class="how">' + ''.join(f'<li>{E(x)}</li>' for x in U['how']) + '</ol></section>'
-    secs = ''.join(f'<section><div class="sechead"><h2>{E(c["name"])}</h2><a href="shop-{c["id"]}.html">{E(U["see_all"])} →</a></div>{grid(by_cat[c["id"]][:4])}</section>' for c in cats if by_cat[c['id']])
-    out.append(('shop.html', U['title'], subnav('shop.html') + banner + note + f'<section>{tiles}</section>' + secs + how + data_tag, head))
+    hero = (f'<div class="awn awn-top" aria-hidden="true"></div><section class="shophero"><div><h1>{E(U["title"])}</h1><p>{E(U["intro"])}</p></div>'
+            f'<div class="shophero-art"><picture><source srcset="{P}assets/img/anim/town.webp" media="(prefers-reduced-motion: no-preference)">'
+            f'<img src="{P}assets/img/anim/town-still.webp" alt="" width="640" height="230"></picture></div></section>')
+    how = '' if closed else (f'<section class="howsec"><h2>{E(U["how_title"])}</h2><ol class="how">' + ''.join(f'<li><b>{n}</b><p>{E(x)}</p></li>' for n, x in enumerate(U['how'], 1)) + '</ol></section>')
+    secs = ''.join(stall(c, by_cat[c['id']]) for c in cats if by_cat[c['id']])
+    out.append(('shop.html', U['title'], subnav('shop.html') + hero + note + secs + how + data_tag, head))
     # ---------------------------------------------------------------- category pages
     for c in cats:
-        body = subnav(f'shop-{c["id"]}.html') + f'<section><h1>{E(c["name"])}</h1><p>{E(c["blurb"])}</p>{note}{grid(by_cat[c["id"]])}</section>' + data_tag
+        body = subnav(f'shop-{c["id"]}.html') + note + stall(c, by_cat[c['id']], 'h1', False) + data_tag
         out.append((f'shop-{c["id"]}.html', c['name'], body, head))
     # ---------------------------------------------------------------- product pages
     for p in prods:

@@ -181,3 +181,39 @@ button.btn{font:inherit;font-weight:900;cursor:pointer}
 .shopclosed{margin:14px 0 0;padding:12px 16px;border:2px solid var(--line);border-radius:14px;background:#fff3c4;font-weight:800;box-shadow:3px 3px 0 var(--line)}
 /* Vietnamese tone marks: Luckiest Guy has none, so the slider name uses Baloo 2 like the other Vietnamese headings */
 html[lang=vi] .sl-name{font-family:"Baloo 2","Nunito",sans-serif;font-weight:800;letter-spacing:0;line-height:1.1}
+
+/* ---------- "Hoạt hình đậm" market look (owner's design, 29/12/2026, made on the shop design board) ----------
+   Applies to the shop home, category and product pages. Tune the variables below. */
+body[class^="p-shop"],body[class^="p-product-"]{--sbg:#ffe066;--sacc:#7fd6c2;--aw1:#ff5c8a;--aw2:#ffffff;--aw3:#d79be0;--stripe:46px;
+ --sr:26px;--sbw:5px;--ssh:8px;--tilt:3deg;background:var(--sbg);overflow-x:clip}
+body[class^="p-shop"] h1{font-size:clamp(2.2rem,5vw,52px);line-height:1.05}
+.awn{height:calc(var(--stripe)*1.6);background:repeating-linear-gradient(90deg,var(--aw1) 0 var(--stripe),var(--aw2) var(--stripe) calc(var(--stripe)*2));
+ -webkit-mask:radial-gradient(calc(var(--stripe)/2) at 50% 100%,#0000 98%,#000) 0 0/var(--stripe) 100%;mask:radial-gradient(calc(var(--stripe)/2) at 50% 100%,#0000 98%,#000) 0 0/var(--stripe) 100%}
+.awn-top{width:100vw;margin-left:calc(50% - 50vw);border-top:var(--sbw) solid var(--ink)}
+.shophero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px;align-items:center;padding:20px 0 6px}
+.shophero p{font-weight:700;color:var(--muted);max-width:52ch}
+.shophero-art{border:var(--sbw) solid var(--ink);border-radius:var(--sr);background:var(--bg2);box-shadow:var(--ssh) var(--ssh) 0 var(--ink);padding:10px;overflow:hidden}
+.shophero-art img{width:100%;height:auto;display:block}
+.stall{margin:34px 0 0;background:var(--surface);border:var(--sbw) solid var(--ink);border-radius:var(--sr);box-shadow:var(--ssh) var(--ssh) 0 var(--ink);overflow:hidden}
+.stall:nth-of-type(even){--aw1:var(--aw3)}
+.stall-in{padding:16px clamp(12px,2vw,22px) 22px}
+.sign{display:flex;align-items:end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 18px}
+.sign h1,.sign h2{margin:0}.sign p{margin:4px 0 0;color:var(--muted);font-weight:700}.sign a{font-weight:900;color:var(--ink)}
+.stall .pgrid{border-bottom:calc(var(--sbw)*3) solid #a86e40;padding:4px 4px 22px;gap:22px}
+.pcard{position:relative;border:var(--sbw) solid var(--ink);border-radius:var(--sr);box-shadow:var(--ssh) var(--ssh) 0 var(--ink)}
+.pcard img{border-bottom:var(--sbw) solid var(--ink)}
+.stall .pcard:nth-child(odd){transform:rotate(calc(var(--tilt)*-1))}.stall .pcard:nth-child(even){transform:rotate(var(--tilt))}
+.pcard .price{position:absolute;top:10px;right:10px;margin:0;background:var(--sacc);border:3px solid var(--ink);border-radius:10px;padding:2px 10px;transform:rotate(6deg);box-shadow:2px 2px 0 var(--ink);font-size:1.02rem}
+.howsec{margin-top:40px}
+.how{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+.how li{background:var(--surface);border:var(--sbw) solid var(--ink);border-radius:var(--sr);box-shadow:var(--ssh) var(--ssh) 0 var(--ink);padding:16px;margin:0}
+.how li b{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--sacc);border:3px solid var(--ink);font-size:1.1rem;margin-bottom:6px}
+.how li p{margin:0;font-weight:600}
+body[class^="p-product-"] .gallery .mainimg{border:var(--sbw) solid var(--ink);border-radius:var(--sr);box-shadow:var(--ssh) var(--ssh) 0 var(--ink)}
+@media (hover:hover){.stall .pcard:hover{transform:translate(-3px,-4px) rotate(0)}}
+@media (max-width:760px){.shophero{grid-template-columns:1fr}.shophero-art{order:-1}:root{--stripe:34px}}
+@media (prefers-reduced-motion:reduce){.stall .pcard{transform:none!important}}
+body[class^="p-shop"]::before,body[class^="p-product-"]::before{background:var(--sbg)}
+body[class^="p-shop"]::after,body[class^="p-product-"]::after{display:none}
+.shophero,.stall,.howsec{border-bottom:0}.shophero{padding:20px 0 6px}.stall{padding:0}.howsec{padding:40px 0 60px}
+.stall .sign h1,.stall .sign h2{margin:0}
