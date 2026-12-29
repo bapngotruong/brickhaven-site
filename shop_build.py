@@ -169,10 +169,14 @@ def pages(root, S, L, lang, now, VN):
     by_cat = {c['id']: [p for p in listed if p['category'] == c['id']] for c in cats}
     any_link = bool(itch or any(shop_cfg.get(k) for k in ('kofi', 'shopee', 'tiktok')) or any(links(p) for p in listed))
 
+    def ver(path):   # cache-busting: a changed picture gets a new URL, so browsers don't keep showing the old one
+        import hashlib
+        fp = os.path.join(root, path)
+        return f'{path}?v={hashlib.md5(open(fp, "rb").read()).hexdigest()[:8]}' if os.path.exists(fp) else path
     def img(path, alt='', cls='', w=600, h=600, lazy=True):
         if not os.path.exists(os.path.join(root, path)):   # image not made yet: striped placeholder, no broken link
             return f'<div class="ph shopph{" " + cls if cls else ""}" role="img" aria-label="{E(alt)}"></div>'
-        return f'<img src="{P}{E(path)}" alt="{E(alt)}"{" class=" + chr(34) + cls + chr(34) if cls else ""} width="{w}" height="{h}"{" loading=lazy" if lazy else ""}>'
+        return f'<img src="{P}{E(ver(path))}" alt="{E(alt)}"{" class=" + chr(34) + cls + chr(34) if cls else ""} width="{w}" height="{h}"{" loading=lazy" if lazy else ""}>'
     def vimg(p, v):   # variant image if it exists
         path = f'assets/shop/{p["slug"]}/{v["sku"]}.jpg'
         return path if os.path.exists(os.path.join(root, path)) else p['image']
@@ -186,8 +190,8 @@ def pages(root, S, L, lang, now, VN):
             'pay': ({'url': PAY['supabase_url'].rstrip('/'), 'key': PAY['supabase_anon_key'], 'ui': PJ, 'base': P, 'ship_days': PAY.get('ship_days', 2), 'google': bool(PAY.get('google'))} if pay_on else None)}
     for p in prods:
         data['products'][p['slug']] = {
-            'name': p['name'], 'platform': p['platform'], 'price': p['price'], 'image': P + p['image'], 'url': f'product-{p["slug"]}',
-            'links': links(p), 'variants': {v['sku']: {'name': v['name'], 'price': v.get('price', p['price']), 'image': P + vimg(p, v), 'links': links(p, v)} for v in p['variants']},
+            'name': p['name'], 'platform': p['platform'], 'price': p['price'], 'image': P + ver(p['image']), 'url': f'product-{p["slug"]}',
+            'links': links(p), 'variants': {v['sku']: {'name': v['name'], 'price': v.get('price', p['price']), 'image': P + ver(vimg(p, v)), 'links': links(p, v)} for v in p['variants']},
             'vsku': p.get('sku'), 'category': p['category']}
     data_tag = '<script id="shop-data" type="application/json">' + json.dumps(data, ensure_ascii=False).replace('</', '<\\/') + '</script>'
     head = f'<link rel="stylesheet" href="{P}assets/shop.css"><script src="{P}assets/shop.js" defer></script>'
@@ -237,7 +241,7 @@ def pages(root, S, L, lang, now, VN):
         st = U['stores'][p['platform']]
         gallery = [(p['image'], p['name'])] + [(vimg(p, v), v['name']) for v in p['variants'] if vimg(p, v) != p['image']]
         gallery += [(f'assets/shop/{p["slug"]}/{g}', p['name']) for g in sorted(os.listdir(os.path.join(root, 'assets', 'shop', p['slug']))) if re.fullmatch(r'g\d+\.jpg', g)] if os.path.isdir(os.path.join(root, 'assets', 'shop', p['slug'])) else []   # extra scenes g1.jpg, g2.jpg
-        thumbs = ''.join(f'<button type="button" class="thumb" data-img="{P}{E(g)}" aria-label="{E(U["photo"].format(name=n))}">{img(g, "", w=120, h=120)}</button>' for g, n in gallery) if len(gallery) > 1 else ''
+        thumbs = ''.join(f'<button type="button" class="thumb" data-img="{P}{E(ver(g))}" aria-label="{E(U["photo"].format(name=n))}">{img(g, "", w=120, h=120)}</button>' for g, n in gallery) if len(gallery) > 1 else ''
         pr = price(p['price'], p.get('price_note'))
         cmp = f' <s class="compare">{E(price(p["compare_at"]))}</s> <span class="cmpnote">{E(p.get("compare_note", ""))}</span>' if p.get('compare_at') else ''
         vpick = ''
@@ -280,7 +284,7 @@ def pages(root, S, L, lang, now, VN):
                 f'<div class="pinfo"><span class="store">{E(U["pay"]["sold_vqr"].format(store=st) if vq else U["sold_on"] + " " + st)}</span><h1>{E(p["name"])}</h1><p class="lead">{E(p["summary"])}</p>'
                 f'<p class="price big" data-price data-usd="{"" if p["price"] is None else p["price"]}">{E(pr)}{cmp}</p>' + (f'<p class="vnd" data-vnd hidden><span>{E(U["pay"]["vnd_label"])}:</span> <b></b></p>' if vq else '') + f'<form class="buy" onsubmit="return false">{vpick}{action}</form>'
                 f'<h2>{E(U["details"])}</h2><ul>' + ''.join(f'<li>{E(x)}</li>' for x in p['details']) + f'</ul>{perks}<h2>{E(U["delivery"])}</h2><p>{E(delivery)}</p>{skus}</div></section>' + legal + data_tag)
-        og = (f'<meta property="og:image" content="{S["url"].rstrip("/")}/{E(p["image"])}"><meta property="og:image:width" content="900"><meta property="og:image:height" content="900">'
+        og = (f'<meta property="og:image" content="{S["url"].rstrip("/")}/{E(ver(p["image"]))}"><meta property="og:image:width" content="900"><meta property="og:image:height" content="900">'
               if os.path.exists(os.path.join(root, p['image'])) else '')   # share previews show the product
         out.append((f'product-{p["slug"]}.html', p['name'], body, ('<meta name="robots" content="noindex">' if p.get('unlisted') else og) + head))
     # ---------------------------------------------------------------- browser-only pages (filled in by assets/shop.js)
