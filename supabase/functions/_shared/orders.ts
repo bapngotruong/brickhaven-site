@@ -51,11 +51,12 @@ async function receipt(o: { email: string; lang: string; order_code: number; tot
   if (!key || !from || !o.email) return;
   const vi = o.lang === 'vi', vnd = (n: number) => n.toLocaleString('vi-VN') + 'đ';
   const page = siteUrl() + (vi ? 'vi/' : '') + `account?order=${o.order_code}`;
+  const card = `<p><img src="${siteUrl()}assets/email/thanks.jpg" width="600" alt="${vi ? 'Cảm ơn bạn đã ủng hộ Brickhaven Tales' : 'Thank you for supporting Brickhaven Tales'}" style="display:block;width:100%;max-width:600px;height:auto;border:0;border-radius:12px"></p>`;   // thank-you card served by the website
   const lines = o.order_items.map((l) => `<li>${esc(l.name)} × ${l.qty}: ${vnd(l.qty * l.unit_price)}</li>`).join('');
   const html = vi
-    ? `<p>Cảm ơn bạn đã ủng hộ Brickhaven Tales. Đơn <b>${code(o.order_code)}</b> đã được thanh toán.</p><ul>${lines}</ul>${o.shipping ? `<p>Phí ship: ${vnd(o.shipping)}</p>` : ''}<p>Tổng: <b>${vnd(o.total)}</b></p>` +
+    ? card + `<p>Cảm ơn bạn đã ủng hộ Brickhaven Tales. Đơn <b>${code(o.order_code)}</b> đã được thanh toán.</p><ul>${lines}</ul>${o.shipping ? `<p>Phí ship: ${vnd(o.shipping)}</p>` : ''}<p>Tổng: <b>${vnd(o.total)}</b></p>` +
       `<p>${o.has_print ? 'Đồ in sẽ được đóng gói và gửi đi; mã vận đơn hiện trong trang đơn hàng.' : ''} Đồ tải về nằm trong trang đơn hàng:</p><p><a href="${page}">${page}</a></p><p>Brickhaven Tales</p>`
-    : `<p>Thank you for supporting Brickhaven Tales. Order <b>${code(o.order_code)}</b> is paid.</p><ul>${lines}</ul>${o.shipping ? `<p>Shipping: ${vnd(o.shipping)}</p>` : ''}<p>Total: <b>${vnd(o.total)}</b></p>` +
+    : card + `<p>Thank you for supporting Brickhaven Tales. Order <b>${code(o.order_code)}</b> is paid.</p><ul>${lines}</ul>${o.shipping ? `<p>Shipping: ${vnd(o.shipping)}</p>` : ''}<p>Total: <b>${vnd(o.total)}</b></p>` +
       `<p>${o.has_print ? 'We will pack and ship your printed items; the tracking number appears on your order page.' : ''} Downloads are on your order page:</p><p><a href="${page}">${page}</a></p><p>Brickhaven Tales</p>`;
   await fetch('https://api.resend.com/emails', {
     method: 'POST', headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
