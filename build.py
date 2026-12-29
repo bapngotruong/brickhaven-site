@@ -106,7 +106,7 @@ def build(lang):
         if head and not SHOP_ON: head='<meta name="robots" content="noindex">'+head
         if fn in NOINDEX and 'noindex' not in head: head='<meta name="robots" content="noindex">'+head   # carts, orders, downloads: nothing for search engines
         url=S['url'].rstrip('/')+'/'; pre='' if not loc else lang+'/'
-        def rel(l): return (P if l=='en' else f'{P}{l}/')+fn   # this page in language l, relative to here
+        def rel(l): return (P if l=='en' else f'{P}{l}/')+('shop.html' if fn in ('account.html','admin.html') and l in ('zh','ja','ko') else fn)   # this page in language l (VietQR account pages exist only in en and vi: the others go to their shop)
         sw=(f'<details class="langs"><summary class="lang" aria-label="{E(U["language"])}: {LANG_NAMES[lang]}"><span aria-hidden="true">🌐</span> {LANG_NAMES[lang]}</summary><ul>'
             +''.join(f'<li><a href="{rel(l)}" hreflang="{l}" lang="{l}"{" aria-current=\"true\"" if l==lang else ""}>{LANG_NAMES[l]}</a></li>' for l in LANGS)+'</ul></details>')
         alts=''.join(f'<link rel="alternate" hreflang="{l}" href="{url}{"" if l=="en" else l+"/"}{fn}">' for l in LANGS)

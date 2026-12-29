@@ -163,9 +163,11 @@ def pages(root, S, L, lang, now, VN):
         return {k: v for k, v in L.items() if v}
 
     prods = [loc(p) for p in D['products'] if opens(p, now, VN) and not p.get('retired')]   # retired: kept in data/shop.json, not shown or sold
-    cats = [loc_cat(c) for c in D['categories'] if any(p['category'] == c['id'] for p in prods)]
-    by_cat = {c['id']: [p for p in prods if p['category'] == c['id']] for c in cats}
-    any_link = bool(itch or any(shop_cfg.get(k) for k in ('kofi', 'shopee', 'tiktok')) or any(links(p) for p in prods))
+    listed = [p for p in prods if not p.get('unlisted')]   # unlisted: own page by direct link only (noindex), in no list, category or slider
+    allcats = {c['id']: loc_cat(c) for c in D['categories']}
+    cats = [allcats[c['id']] for c in D['categories'] if any(p['category'] == c['id'] for p in listed)]
+    by_cat = {c['id']: [p for p in listed if p['category'] == c['id']] for c in cats}
+    any_link = bool(itch or any(shop_cfg.get(k) for k in ('kofi', 'shopee', 'tiktok')) or any(links(p) for p in listed))
 
     def img(path, alt='', cls='', w=600, h=600, lazy=True):
         if not os.path.exists(os.path.join(root, path)):   # image not made yet: striped placeholder, no broken link
@@ -213,7 +215,7 @@ def pages(root, S, L, lang, now, VN):
     # featured slider (same look as the characters page; assets/shop.js runs it). Without JavaScript the cards are a plain scroll row.
     FEAT = ['character-cards', 'phone-wallpapers', 'digital-stickers', 'digital-bundle', 'membership', 'coffee', 'free-wallpaper']   # missing or retired ones are skipped
     COLS = ['#ffd84d', '#c7b3ff', '#9fe0c3', '#ffb3d1', '#a9d8ff', '#ffc38a']
-    by_slug = {p['slug']: p for p in prods}
+    by_slug = {p['slug']: p for p in listed}
     feat = [by_slug[x] for x in FEAT if x in by_slug and os.path.exists(os.path.join(root, by_slug[x]['image']))]
     SL = U['sl']; catname = {c['id']: c['name'] for c in cats}
     # how many trailing words of each name are set in italics ("Acrylic <i>keychains</i>", "Bộ thẻ <i>nhân vật</i>")
@@ -251,7 +253,7 @@ def pages(root, S, L, lang, now, VN):
         out.append((f'shop-{c["id"]}.html', c['name'], body, head))
     # ---------------------------------------------------------------- product pages
     for p in prods:
-        cat = next(c for c in cats if c['id'] == p['category'])
+        cat = allcats[p['category']]
         st = U['stores'][p['platform']]
         gallery = [(p['image'], p['name'])] + [(vimg(p, v), v['name']) for v in p['variants'] if vimg(p, v) != p['image']]
         thumbs = ''.join(f'<button type="button" class="thumb" data-img="{P}{E(g)}" aria-label="{E(U["photo"].format(name=n))}">{img(g, "", w=120, h=120)}</button>' for g, n in gallery) if len(gallery) > 1 else ''
@@ -285,14 +287,15 @@ def pages(root, S, L, lang, now, VN):
         else:
             delivery = p.get('delivery', '')
         skus = f'<p class="skus">{E(U["sku"])}: ' + ', '.join(E(v['sku']) for v in p['variants']) + '</p>' if p['platform'] == 'marketplace' else ''
-        body = (subnav(f'shop-{cat["id"]}.html') + f'<p class="crumbs"><a href="shop.html">{E(U["shop"])}</a> › <a href="shop-{cat["id"]}.html">{E(cat["name"])}</a></p>'
+        crumb = '' if p.get('unlisted') else f' › <a href="shop-{cat["id"]}.html">{E(cat["name"])}</a>'   # an unlisted item's category may have no page
+        body = (subnav('' if p.get('unlisted') else f'shop-{cat["id"]}.html') + f'<p class="crumbs"><a href="shop.html">{E(U["shop"])}</a>{crumb}</p>'
                 f'<section class="product" data-slug="{E(p["slug"])}"><div class="gallery">{img(p["image"], p["name"], "mainimg", 900, 900, lazy=False)}<div class="thumbs">{thumbs}</div>{extra}</div>'
                 f'<div class="pinfo"><span class="store">{E(U["pay"]["sold_vqr"].format(store=st) if pay_on and p["category"] in ("digital", "print") and p["platform"] != "free" else U["sold_on"] + " " + st)}</span><h1>{E(p["name"])}</h1><p class="lead">{E(p["summary"])}</p>'
                 f'<p class="price big" data-price data-usd="{"" if p["price"] is None else p["price"]}">{E(pr)}{cmp}</p>' + (f'<p class="vnd" data-vnd hidden><span>{E(U["pay"]["vnd_label"])}:</span> <b></b></p>' if pay_on and p['category'] in ('digital', 'print') and p['platform'] != 'free' else '') + f'<form class="buy" onsubmit="return false">{vpick}{action}</form>'
                 f'<h2>{E(U["details"])}</h2><ul>' + ''.join(f'<li>{E(x)}</li>' for x in p['details']) + f'</ul>{perks}<h2>{E(U["delivery"])}</h2><p>{E(delivery)}</p>{skus}</div></section>' + legal + data_tag)
         og = (f'<meta property="og:image" content="{S["url"].rstrip("/")}/{E(p["image"])}"><meta property="og:image:width" content="900"><meta property="og:image:height" content="900">'
               if os.path.exists(os.path.join(root, p['image'])) else '')   # share previews show the product
-        out.append((f'product-{p["slug"]}.html', p['name'], body, og + head))
+        out.append((f'product-{p["slug"]}.html', p['name'], body, ('<meta name="robots" content="noindex">' if p.get('unlisted') else og) + head))
     # ---------------------------------------------------------------- browser-only pages (filled in by assets/shop.js)
     for fn, key, title in [('cart.html', 'cart', U['cart']), ('checkout.html', 'checkout', U['checkout']), ('order.html', 'order', U['order']),
                            ('download.html', 'download', U['download']), ('track.html', 'track', U['track']), ('email-sample.html', 'email', U['email'])]:

@@ -25,6 +25,24 @@
   ],
   "products": [
     {
+      "slug": "test-ship",
+      "unlisted": true,
+      "category": "print",
+      "platform": "marketplace",
+      "name": "Test Sticker (shipping test)",
+      "summary": "A test item for trying a VietQR order with delivery. Not for sale.",
+      "price": null,
+      "image": "assets/shop/digital-stickers/main.jpg",
+      "details": [
+        "Test item only: it checks the order form, the delivery address and the payment.",
+        "Price and stock come from the order sheet."
+      ],
+      "variants": [
+        {"sku": "TEST-SHIP", "name": "Test Sticker (shipping test)"}
+      ],
+      "links": {}
+    },
+    {
       "slug": "lie-or-not",
       "retired": true,
       "category": "game",
