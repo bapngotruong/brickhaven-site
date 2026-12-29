@@ -31,7 +31,7 @@
       "platform": "itch",
       "name": "Brickhaven: Lie or Not?",
       "summary": "The full game: 30 levels of truth or lie in the town where every lie becomes a block.",
-      "price": 3.99,
+      "price": 4.35,
       "image": "assets/shop/lie-or-not/main.jpg",
       "details": [
         "30 levels. A townsperson says one thing; you decide whether it is true or a lie.",
@@ -47,7 +47,7 @@
       "platform": "kofi",
       "name": "Wallpaper Pack",
       "summary": "Ten wallpapers: six for your phone, one per character, and four 4K ones for your computer.",
-      "price": 3,
+      "price": 3.45,
       "image": "assets/shop/phone-wallpapers/main.jpg",
       "details": [
         "6 phone wallpapers, 1440 x 3120 px: Milo, Juno, Rex, Viv, Mayor Plumb, Old Gus.",
@@ -68,7 +68,7 @@
       "platform": "kofi",
       "name": "Digital Sticker Pack",
       "summary": "Twelve transparent PNG stickers for notes, chats and video edits.",
-      "price": 3,
+      "price": 3.35,
       "image": "assets/shop/digital-stickers/main.jpg",
       "details": [
         "12 PNG files with transparent backgrounds.",
@@ -89,7 +89,7 @@
       "platform": "kofi",
       "name": "Character Card Set",
       "summary": "Six high-resolution character cards rendered in Blender, plus the whole cast in one wide card.",
-      "price": 5,
+      "price": 5.65,
       "image": "assets/shop/character-cards/main.jpg",
       "details": [
         "6 character cards, 2400 x 3600 px PNG with rounded transparent corners.",
@@ -111,9 +111,9 @@
       "platform": "kofi",
       "name": "Brickhaven Digital Bundle",
       "summary": "All three digital packs together: wallpapers, stickers and character cards.",
-      "price": 9,
+      "price": 9.85,
       "compare_at": 11,
-      "compare_note": "$11 if bought separately",
+      "compare_note": "$12.45 if bought separately",
       "image": "assets/shop/digital-bundle/main.jpg",
       "details": [
         "Wallpaper Pack (10 files).",
@@ -464,12 +464,12 @@
       "platform": "kofi",
       "kind": "support",
       "name": "Buy the town a coffee",
-      "summary": "A one-time tip on Ko-fi. Pick how many coffees ($3 each).",
-      "price": 3,
+      "summary": "A one-time tip on Ko-fi. Pick how many coffees ($3.25 each).",
+      "price": 3.25,
       "price_note": "per coffee",
       "image": "assets/shop/coffee/main.jpg",
       "details": [
-        "One-time payment on Ko-fi, $3 per coffee.",
+        "One-time payment on Ko-fi, $3.25 per coffee.",
         "Every coffee goes into making more episodes.",
         "No account needed on Ko-fi."
       ],
@@ -483,7 +483,7 @@
       "kind": "membership",
       "name": "Brickhaven membership",
       "summary": "A monthly membership on Ko-fi. Cancel any time on Ko-fi.",
-      "price": 3,
+      "price": 3.15,
       "price_note": "per month",
       "image": "assets/shop/membership/main.jpg",
       "details": [
@@ -493,7 +493,7 @@
         {
           "sku": "KOFI-TOWNSFOLK",
           "name": "Townsfolk",
-          "price": 3,
+          "price": 3.15,
           "perks": [
             "Watch each new episode 24 hours early (members-only post on Ko-fi).",
             "Members-only posts."
@@ -502,7 +502,7 @@
         {
           "sku": "KOFI-SWEEPER",
           "name": "Block Sweeper",
-          "price": 6,
+          "price": 6.45,
           "perks": [
             "Everything in Townsfolk.",
             "One behind-the-scenes post a month: sets, rigs and script drafts from episodes already out.",
