@@ -128,7 +128,7 @@
   function loginView(msg) {
     var mode = qs.get('mode') === 'password' ? 'password' : 'code';
     var h = (msg ? '<p class="okmsg" role="status">' + esc(msg) + '</p>' : '') + '<div class="authbox">' +
-      '<button type="button" class="btn google" data-google>' + esc(T.google) + '</button><p class="or"><span>' + esc(T.or) + '</span></p>';
+      (P.google ? '<button type="button" class="btn google" data-google>' + esc(T.google) + '</button><p class="or"><span>' + esc(T.or) + '</span></p>' : '');   // site.pay.google: only once Google sign-in is set up in Supabase
     if (mode === 'code') h += '<form data-code-form><label class="fld">' + esc(T.email) + '<input type="email" name="email" autocomplete="email" required></label><button class="btn" type="submit">' + esc(T.send_code) + '</button></form>' +
       '<form data-verify-form hidden><p class="hint" data-sent></p><label class="fld">' + esc(T.code) + '<input name="token" inputmode="numeric" autocomplete="one-time-code" maxlength="10" required></label><button class="btn" type="submit">' + esc(T.verify) + '</button></form>' +
       '<p><a href="?mode=password' + (qs.get('next') ? '&next=' + encodeURIComponent(qs.get('next')) : '') + '">' + esc(T.with_password) + '</a></p>';
@@ -140,7 +140,8 @@
     view.innerHTML = h;
     var err = view.querySelector('.perr'), fail = function (e) { err.textContent = f(T.err_auth, {msg: e.message || e}); err.hidden = false; };
     var back = location.origin + location.pathname + (qs.get('next') ? '?next=' + encodeURIComponent(qs.get('next')) : '');
-    view.querySelector('[data-google]').addEventListener('click', async function () {
+    var gb = view.querySelector('[data-google]');
+    if (gb) gb.addEventListener('click', async function () {
       var r = await sb.auth.signInWithOAuth({provider: 'google', options: {redirectTo: back}}); if (r.error) fail(r.error);
     });
     var cf = view.querySelector('[data-code-form]');

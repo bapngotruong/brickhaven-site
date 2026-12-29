@@ -181,7 +181,7 @@ def pages(root, S, L, lang, now, VN):
     pay_on = bool(PAY.get('supabase_url') and PAY.get('supabase_anon_key')) and not intl and not closed   # VietQR needs a Vietnamese bank app
     PJ = U['pay']['js']
     data = {'lang': lang, 'stores': U['stores'], 'ui': J, 'products': {}, 'closed': U['closed'] if closed else None,
-            'pay': ({'url': PAY['supabase_url'].rstrip('/'), 'key': PAY['supabase_anon_key'], 'ui': PJ, 'base': P, 'ship_days': PAY.get('ship_days', 2)} if pay_on else None)}
+            'pay': ({'url': PAY['supabase_url'].rstrip('/'), 'key': PAY['supabase_anon_key'], 'ui': PJ, 'base': P, 'ship_days': PAY.get('ship_days', 2), 'google': bool(PAY.get('google'))} if pay_on else None)}
     for p in prods:
         data['products'][p['slug']] = {
             'name': p['name'], 'platform': p['platform'], 'price': p['price'], 'image': P + p['image'], 'url': f'product-{p["slug"]}',
