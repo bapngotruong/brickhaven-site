@@ -136,12 +136,12 @@
       "category": "digital",
       "platform": "free",
       "name": "Free Wallpaper: The Cast",
-      "summary": "A small phone wallpaper of the whole cast, free to download here.",
+      "summary": "A phone wallpaper of the whole cast together, free to download here.",
       "price": 0,
       "image": "assets/shop/free-wallpaper/main.jpg",
-      "download": "assets/shop/free-wallpaper/brickhaven_cast_720x1560.jpg",
+      "download": "assets/shop/free-wallpaper/brickhaven_cast_1440x3120.jpg",
       "details": [
-        "1 JPG file, 720 x 1560 px.",
+        "1 JPG file, 1440 x 3120 px.",
         "Free for personal use."
       ],
       "delivery": "Downloads straight from this page.",
