@@ -388,10 +388,10 @@
    },
    "digital-stickers": {
     "name": "デジタルステッカーパック",
-    "summary": "メモ、チャット、動画編集に使える透明PNGステッカー12枚。",
+    "summary": "メモ、チャット、動画編集に使える透明ステッカー18枚。",
     "details": [
-     "背景が透明なPNGファイル12枚。",
-     "キャラクターカード6枚とバッジ6枚。ZERO BLOCKS、313、POP!、I'M NOT CRYINGなど。",
+     "ステッカー18枚：6人のキャラクターがそれぞれ2つの表情、さらにZERO BLOCKS、313、POP!、I'M NOT CRYINGなど文字ステッカー6枚。",
+     "1枚ごとに背景透明の大きなPNGと512 x 512のWebP付き。TelegramやWhatsAppのステッカーセットにそのまま使えます。",
      "個人利用のみ。ファイルの転売や共有はご遠慮ください。"
     ],
     "delivery": "支払い後すぐにKo-fiからダウンロードリンクがメールで届きます。Ko-fiの購入履歴にも残ります。"
@@ -413,7 +413,7 @@
     "compare_note": "個別に買うと$12.45",
     "details": [
      "壁紙パック（10ファイル）。",
-     "デジタルステッカーパック（12ファイル）。",
+     "デジタルステッカーパック（ステッカー18枚）。",
      "キャラクターカードセット（7ファイル）。",
      "個人利用のみ。ファイルの転売や共有はご遠慮ください。"
     ],
@@ -430,21 +430,31 @@
    },
    "die-cut-stickers": {
     "name": "ダイカットビニールステッカー",
-    "summary": "ラミネート加工のビニールステッカー、約6〜7cm：キャラクターカード6枚とバッジ6枚。",
+    "summary": "ラミネート加工のビニールステッカー、約6〜7cm：6人のキャラクターがそれぞれ2つの表情、文字ステッカー6枚。",
     "details": [
      "ビニール素材、ラミネート加工、白フチつきで形に沿ってカット。",
      "長い辺で約6〜7cm。",
      "ノートパソコン、スマホケース、ボトル、手帳に。"
     ],
     "variants": {
-     "STK-MAYOR": "Plumb町長",
+     "STK-MILO-HAPPY": "Milo（にっこり）",
+     "STK-MILO-SCARED": "Milo（びっくり）",
+     "STK-JUNO-WINK": "Juno（ウインク）",
+     "STK-JUNO-SUS": "Juno（うたがい）",
+     "STK-REX-CHEER": "Rex（ばんざい）",
+     "STK-REX-CRY": "Rex（なみだ）",
+     "STK-VIV-SMIRK": "Viv（ドヤ顔）",
+     "STK-VIV-ANGRY": "Viv（ぷんぷん）",
+     "STK-MAYOR-LAUGH": "Plumb町長（大笑い）",
+     "STK-MAYOR-SURPRISED": "Plumb町長（おどろき）",
+     "STK-GUS-HAPPY": "Gusじいさん（にっこり）",
+     "STK-GUS-SAD": "Gusじいさん（しょんぼり）",
      "STK-313": "「313」バッジ",
      "STK-LIE": "「Every Lie = 1 Block」バッジ",
      "STK-CRY": "「I'm Not Crying」バッジ",
      "STK-POP": "「POP!」バッジ",
      "STK-ZERO": "「Zero Blocks」バッジ",
-     "STK-DOOR": "「Never Open」バッジ",
-     "STK-GUS": "Gusじいさん"
+     "STK-DOOR": "「Never Open」バッジ"
     }
    },
    "sticker-sheet": {

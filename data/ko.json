@@ -388,10 +388,10 @@
    },
    "digital-stickers": {
     "name": "디지털 스티커 팩",
-    "summary": "메모, 채팅, 영상 편집에 쓸 수 있는 투명 PNG 스티커 12장.",
+    "summary": "메모, 채팅, 영상 편집에 쓸 수 있는 투명 스티커 18장.",
     "details": [
-     "배경이 투명한 PNG 파일 12개.",
-     "캐릭터 카드 6장과 배지 6개. ZERO BLOCKS, 313, POP!, I'M NOT CRYING 포함.",
+     "스티커 18장: 여섯 캐릭터가 각각 두 가지 표정, 그리고 ZERO BLOCKS, 313, POP!, I'M NOT CRYING 같은 글자 스티커 6장.",
+     "스티커마다 배경이 투명한 큰 PNG와 512 x 512 WebP가 들어 있어 텔레그램이나 왓츠앱 스티커 세트로 바로 쓸 수 있습니다.",
      "개인 용도로만 사용해 주시고, 파일을 재판매하거나 공유하지 말아 주세요."
     ],
     "delivery": "결제 직후 Ko-fi가 다운로드 링크를 이메일로 보내 줍니다. Ko-fi 구매 내역에도 남아 있습니다."
@@ -413,7 +413,7 @@
     "compare_note": "따로 사면 $12.45",
     "details": [
      "배경화면 팩(파일 10개).",
-     "디지털 스티커 팩(파일 12개).",
+     "디지털 스티커 팩(스티커 18장).",
      "캐릭터 카드 세트(파일 7개).",
      "개인 용도로만 사용해 주시고, 파일을 재판매하거나 공유하지 말아 주세요."
     ],
@@ -430,21 +430,31 @@
    },
    "die-cut-stickers": {
     "name": "다이컷 비닐 스티커",
-    "summary": "라미네이팅한 비닐 스티커, 약 6–7cm: 캐릭터 카드 6장과 배지 6개.",
+    "summary": "라미네이팅한 비닐 스티커, 약 6–7cm: 여섯 캐릭터가 각각 두 가지 표정, 글자 스티커 6장.",
     "details": [
      "비닐 소재, 라미네이팅, 흰 테두리를 두고 모양대로 재단.",
      "긴 쪽 기준 약 6–7cm.",
      "노트북, 휴대폰 케이스, 물병, 다이어리에 붙이기 좋습니다."
     ],
     "variants": {
-     "STK-MAYOR": "Plumb 시장",
+     "STK-MILO-HAPPY": "Milo (신남)",
+     "STK-MILO-SCARED": "Milo (깜짝)",
+     "STK-JUNO-WINK": "Juno (윙크)",
+     "STK-JUNO-SUS": "Juno (의심)",
+     "STK-REX-CHEER": "Rex (환호)",
+     "STK-REX-CRY": "Rex (눈물)",
+     "STK-VIV-SMIRK": "Viv (으쓱)",
+     "STK-VIV-ANGRY": "Viv (뾰로통)",
+     "STK-MAYOR-LAUGH": "Plumb 시장 (폭소)",
+     "STK-MAYOR-SURPRISED": "Plumb 시장 (놀람)",
+     "STK-GUS-HAPPY": "Gus 할아버지 (신남)",
+     "STK-GUS-SAD": "Gus 할아버지 (시무룩)",
      "STK-313": "“313” 배지",
      "STK-LIE": "“Every Lie = 1 Block” 배지",
      "STK-CRY": "“I'm Not Crying” 배지",
      "STK-POP": "“POP!” 배지",
      "STK-ZERO": "“Zero Blocks” 배지",
-     "STK-DOOR": "“Never Open” 배지",
-     "STK-GUS": "Gus 할아버지"
+     "STK-DOOR": "“Never Open” 배지"
     }
    },
    "sticker-sheet": {

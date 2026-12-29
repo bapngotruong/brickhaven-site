@@ -67,12 +67,12 @@
       "category": "digital",
       "platform": "kofi",
       "name": "Digital Sticker Pack",
-      "summary": "Twelve transparent PNG stickers for notes, chats and video edits.",
+      "summary": "Eighteen transparent stickers for notes, chats and video edits.",
       "price": 3.35,
       "image": "assets/shop/digital-stickers/main.jpg",
       "details": [
-        "12 PNG files with transparent backgrounds.",
-        "Six character cards and six badges, including ZERO BLOCKS, 313, POP! and I'M NOT CRYING.",
+        "18 stickers: the six characters in two moods each, and six word stickers such as ZERO BLOCKS, 313, POP! and I'M NOT CRYING.",
+        "Each one comes as a large transparent PNG and as a 512 x 512 WebP, ready for a Telegram or WhatsApp sticker set.",
         "For personal use. Please don't resell or share the files."
       ],
       "delivery": "Ko-fi emails you a download link right after payment. It also stays in your Ko-fi purchases.",
@@ -117,7 +117,7 @@
       "image": "assets/shop/digital-bundle/main.jpg",
       "details": [
         "Wallpaper Pack (10 files).",
-        "Digital Sticker Pack (12 files).",
+        "Digital Sticker Pack (18 stickers).",
         "Character Card Set (7 files).",
         "For personal use. Please don't resell or share the files."
       ],
@@ -153,7 +153,7 @@
       "category": "print",
       "platform": "marketplace",
       "name": "Die-Cut Vinyl Stickers",
-      "summary": "Laminated vinyl stickers, about 6-7 cm: the six character cards and six badges.",
+      "summary": "Laminated vinyl stickers, about 6-7 cm: the six characters in two moods each, and six word stickers.",
       "price": null,
       "image": "assets/shop/die-cut-stickers/main.jpg",
       "details": [
@@ -163,28 +163,52 @@
       ],
       "variants": [
         {
-          "sku": "STK-MILO",
-          "name": "Milo"
+          "sku": "STK-MILO-HAPPY",
+          "name": "Milo (happy)"
         },
         {
-          "sku": "STK-JUNO",
-          "name": "Juno"
+          "sku": "STK-MILO-SCARED",
+          "name": "Milo (scared)"
         },
         {
-          "sku": "STK-REX",
-          "name": "Rex"
+          "sku": "STK-JUNO-WINK",
+          "name": "Juno (wink)"
         },
         {
-          "sku": "STK-VIV",
-          "name": "Viv"
+          "sku": "STK-JUNO-SUS",
+          "name": "Juno (suspicious)"
         },
         {
-          "sku": "STK-MAYOR",
-          "name": "Mayor Plumb"
+          "sku": "STK-REX-CHEER",
+          "name": "Rex (cheering)"
         },
         {
-          "sku": "STK-GUS",
-          "name": "Old Gus"
+          "sku": "STK-REX-CRY",
+          "name": "Rex (crying)"
+        },
+        {
+          "sku": "STK-VIV-SMIRK",
+          "name": "Viv (smirk)"
+        },
+        {
+          "sku": "STK-VIV-ANGRY",
+          "name": "Viv (angry)"
+        },
+        {
+          "sku": "STK-MAYOR-LAUGH",
+          "name": "Mayor Plumb (laughing)"
+        },
+        {
+          "sku": "STK-MAYOR-SURPRISED",
+          "name": "Mayor Plumb (surprised)"
+        },
+        {
+          "sku": "STK-GUS-HAPPY",
+          "name": "Old Gus (happy)"
+        },
+        {
+          "sku": "STK-GUS-SAD",
+          "name": "Old Gus (sad)"
         },
         {
           "sku": "STK-313",

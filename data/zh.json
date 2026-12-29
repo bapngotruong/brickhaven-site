@@ -388,10 +388,10 @@
    },
    "digital-stickers": {
     "name": "数字贴纸包",
-    "summary": "十二张透明背景 PNG 贴纸，可用于笔记、聊天和视频剪辑。",
+    "summary": "十八张透明背景贴纸，可用于笔记、聊天和视频剪辑。",
     "details": [
-     "12 个透明背景 PNG 文件。",
-     "六张角色卡和六个徽章，包括 ZERO BLOCKS、313、POP! 和 I'M NOT CRYING。",
+     "18 张贴纸：六个角色各有两种表情，另有六张文字贴纸，包括 ZERO BLOCKS、313、POP! 和 I'M NOT CRYING。",
+     "每张都有一个透明背景的大尺寸 PNG 和一个 512 x 512 的 WebP，可直接做成 Telegram 或 WhatsApp 贴纸包。",
      "仅供个人使用，请勿转售或分享文件。"
     ],
     "delivery": "付款后 Ko-fi 会马上用邮件发送下载链接，也会保留在你的 Ko-fi 购买记录里。"
@@ -413,7 +413,7 @@
     "compare_note": "单独购买共 $12.45",
     "details": [
      "壁纸包（10 个文件）。",
-     "数字贴纸包（12 个文件）。",
+     "数字贴纸包（18 张贴纸）。",
      "角色卡套装（7 个文件）。",
      "仅供个人使用，请勿转售或分享文件。"
     ],
@@ -430,21 +430,31 @@
    },
    "die-cut-stickers": {
     "name": "异形切割乙烯贴纸",
-    "summary": "覆膜乙烯贴纸，约 6–7 厘米：六张角色卡和六个徽章。",
+    "summary": "覆膜乙烯贴纸，约 6–7 厘米：六个角色各两种表情，另有六张文字贴纸。",
     "details": [
      "乙烯材质，覆膜，沿形状切割并留白边。",
      "最长边约 6–7 厘米。",
      "适合贴在笔记本电脑、手机壳、水瓶和手账上。"
     ],
     "variants": {
-     "STK-MAYOR": "Plumb 镇长",
+     "STK-MILO-HAPPY": "Milo（开心）",
+     "STK-MILO-SCARED": "Milo（害怕）",
+     "STK-JUNO-WINK": "Juno（眨眼）",
+     "STK-JUNO-SUS": "Juno（怀疑）",
+     "STK-REX-CHEER": "Rex（欢呼）",
+     "STK-REX-CRY": "Rex（哭）",
+     "STK-VIV-SMIRK": "Viv（得意）",
+     "STK-VIV-ANGRY": "Viv（生气）",
+     "STK-MAYOR-LAUGH": "Plumb 镇长（大笑）",
+     "STK-MAYOR-SURPRISED": "Plumb 镇长（惊讶）",
+     "STK-GUS-HAPPY": "Gus 老爷爷（开心）",
+     "STK-GUS-SAD": "Gus 老爷爷（难过）",
      "STK-313": "“313”徽章",
      "STK-LIE": "“Every Lie = 1 Block”徽章",
      "STK-CRY": "“I'm Not Crying”徽章",
      "STK-POP": "“POP!”徽章",
      "STK-ZERO": "“Zero Blocks”徽章",
-     "STK-DOOR": "“Never Open”徽章",
-     "STK-GUS": "Gus 老爷爷"
+     "STK-DOOR": "“Never Open”徽章"
     }
    },
    "sticker-sheet": {
