@@ -19,21 +19,21 @@ const sess = () => ({ access_token: 'tok', token_type: 'bearer', expires_in: 360
     const J = (body, status = 200) => route.fulfill({ status, contentType: 'application/json', headers: { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Headers': '*' }, body: JSON.stringify(body) });
     if (r.method() === 'OPTIONS') return route.fulfill({ status: 200, headers: { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Headers': '*', 'Access-Control-Allow-Methods': '*' } });
     if (path.endsWith('/functions/v1/catalog')) { cat++; return J({ ship_fee: 30000, free_ship_from: 300000, items: {
-      'DIG-WALL': { price: 41700, kind: 'digital', in_stock: true }, 'DIG-BUNDLE': { price: 123600, kind: 'digital', in_stock: true },
-      'DIG-CARDS': { price: 68400, kind: 'digital', in_stock: true } } }); }
+      'DIG-WALL': { price: 90300, kind: 'digital', in_stock: true }, 'DIG-BUNDLE': { price: 257800, kind: 'digital', in_stock: true },
+      'DIG-CARDS': { price: 147900, kind: 'digital', in_stock: true } } }); }
     if (path.endsWith('/auth/v1/otp')) return J({});
     if (path.endsWith('/auth/v1/verify')) return J(sess());
     if (path.endsWith('/auth/v1/user')) return J(user);
     if (path.endsWith('/auth/v1/logout')) return route.fulfill({ status: 204, headers: { 'Access-Control-Allow-Origin': '*' } });
-    if (path.endsWith('/rest/v1/orders')) return J(created ? [{ order_code: 100001, status: 'completed', total: 165300, created_at: new Date().toISOString() }] : []);
+    if (path.endsWith('/rest/v1/orders')) return J(created ? [{ order_code: 100001, status: 'completed', total: 348100, created_at: new Date().toISOString() }] : []);
     if (path.endsWith('/functions/v1/create-order')) {
       const body = JSON.parse(r.postData());
       if (body.shipping) return J({ error: 'no shipping for downloads' }, 400);
-      created = body; return J({ order_code: 100001, checkout_url: 'http://127.0.0.1:8765/vi/account?order=100001', total: 165300 });
+      created = body; return J({ order_code: 100001, checkout_url: 'http://127.0.0.1:8765/vi/account?order=100001', total: 348100 });
     }
     if (path.endsWith('/functions/v1/my-order')) return J({ link_hours: 24, downloads: [{ sku: 'DIG-WALL', name: 'Wallpaper Pack', file: 'brickhaven_wallpapers.zip', url: 'https://test.supabase.co/storage/v1/object/sign/digital/x.zip?token=t' }],
-      order: { order_code: 100001, status: 'completed', has_print: false, subtotal: 165300, shipping: 0, total: 165300, tracking: null, created_at: new Date().toISOString(), late_payment: false,
-        order_items: [{ sku: 'DIG-WALL', name: 'Wallpaper Pack', kind: 'digital', qty: 1, unit_price: 41700 }, { sku: 'DIG-BUNDLE', name: 'Brickhaven Digital Bundle', kind: 'digital', qty: 1, unit_price: 123600 }] } });
+      order: { order_code: 100001, status: 'completed', has_print: false, subtotal: 348100, shipping: 0, total: 348100, tracking: null, created_at: new Date().toISOString(), late_payment: false,
+        order_items: [{ sku: 'DIG-WALL', name: 'Wallpaper Pack', kind: 'digital', qty: 1, unit_price: 90300 }, { sku: 'DIG-BUNDLE', name: 'Brickhaven Digital Bundle', kind: 'digital', qty: 1, unit_price: 257800 }] } });
     if (path.endsWith('/functions/v1/admin-orders')) {
       const body = JSON.parse(r.postData());
       if (body.action === 'update') return J(body.tracking || body.status !== 'shipped' ? { ok: true } : { error: 'tracking' }, body.tracking || body.status !== 'shipped' ? 200 : 400);
@@ -45,15 +45,15 @@ const sess = () => ({ access_token: 'tok', token_type: 'bearer', expires_in: 360
   const base = 'http://127.0.0.1:8765/vi/';
   // product pages show the VND price, per design (printed goods and the game are off sale: downloads only)
   await p.goto(base + 'product-phone-wallpapers.html'); await p.waitForSelector('[data-vnd]:not([hidden])');
-  assert((await p.textContent('[data-vnd] b')).includes('41.700'), 'wallpaper shows 41.700đ'); await p.click('[data-add]');
+  assert((await p.textContent('[data-vnd] b')).includes('90.300'), 'wallpaper shows 90.300đ'); await p.click('[data-add]');
   await p.goto(base + 'product-digital-bundle.html'); await p.waitForSelector('[data-vnd]:not([hidden])');
-  assert((await p.textContent('[data-vnd] b')).includes('123.600'), 'bundle shows 123.600đ'); await p.click('[data-add]');
+  assert((await p.textContent('[data-vnd] b')).includes('257.800'), 'bundle shows 257.800đ'); await p.click('[data-add]');
   await p.goto(base + 'product-digital-stickers.html'); await p.click('[data-add]');   // not in the server catalog: not payable by VietQR
   await snap('product');
   // checkout, signed out
   await p.goto(base + 'checkout.html'); await p.waitForSelector('.vqr');
   const box = await p.textContent('.vqr');
-  assert(box.includes('165.300'), 'total 41.700 + 123.600 = 165.300đ, no shipping');
+  assert(box.includes('348.100'), 'total 90.300 + 257.800 = 348.100đ, no shipping');
   assert(box.includes('Chưa mua được bằng VietQR'), 'item missing from the catalog listed as not payable');
   assert(await p.locator('.vqr a[href="account?next=checkout"]').count() === 1, 'asks to sign in first');
   await snap('checkout_signed_out');
@@ -76,7 +76,7 @@ const sess = () => ({ access_token: 'tok', token_type: 'bearer', expires_in: 360
   // order page after payOS returns
   await p.waitForSelector('.dl a'); await snap('order_paid');
   const op = await p.textContent('[data-view]');
-  assert(op.includes('BH-100001') && op.includes('165.300'), 'order page shows code and total');
+  assert(op.includes('BH-100001') && op.includes('348.100'), 'order page shows code and total');
   const left = await p.evaluate(() => JSON.parse(localStorage.getItem('bh_cart')).map((i) => i.sku || i.slug));
   assert(left.includes('digital-stickers') && !left.includes('phone-wallpapers') && !left.includes('digital-bundle'), 'paid items left the cart, others stay: ' + left);
   // account home
