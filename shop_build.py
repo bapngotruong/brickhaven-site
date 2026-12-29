@@ -7,7 +7,7 @@ The website is only a shop window. It never takes payment and never collects cus
 Store links: site.json (site.game.itch, site.shop.*). Per-product links: data/shop.json ("links").
 While site.shop_enabled is false the pages are still built (reachable by direct link) with noindex,
 and Shop stays out of the menu (build.py)."""
-import json, os, html, re
+import json, re, os, html
 from datetime import datetime
 
 E = html.escape
@@ -256,6 +256,7 @@ def pages(root, S, L, lang, now, VN):
         cat = allcats[p['category']]
         st = U['stores'][p['platform']]
         gallery = [(p['image'], p['name'])] + [(vimg(p, v), v['name']) for v in p['variants'] if vimg(p, v) != p['image']]
+        gallery += [(f'assets/shop/{p["slug"]}/{g}', p['name']) for g in sorted(os.listdir(os.path.join(root, 'assets', 'shop', p['slug']))) if re.fullmatch(r'g\d+\.jpg', g)] if os.path.isdir(os.path.join(root, 'assets', 'shop', p['slug'])) else []   # extra scenes g1.jpg, g2.jpg
         thumbs = ''.join(f'<button type="button" class="thumb" data-img="{P}{E(g)}" aria-label="{E(U["photo"].format(name=n))}">{img(g, "", w=120, h=120)}</button>' for g, n in gallery) if len(gallery) > 1 else ''
         pr = price(p['price'], p.get('price_note'))
         cmp = f' <s class="compare">{E(price(p["compare_at"]))}</s> <span class="cmpnote">{E(p.get("compare_note", ""))}</span>' if p.get('compare_at') else ''
