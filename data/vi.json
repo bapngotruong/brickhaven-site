@@ -1,6 +1,6 @@
 {
   "site": {
-    "slogan": "Thị trấn khối vuông. Luật lạ. Cú lật lớn.",
+    "slogan": "Tập mới mỗi sáng 07:00. Milo bắt đầu với 0 khối.",
     "rule": "Ở Brickhaven, mỗi lời nói dối sẽ biến thành một khối phát sáng trên đầu bạn. Mãi mãi."
   },
   "ui": {
@@ -15,7 +15,7 @@
     "episode": "Tập {n}",
     "meet": "Làm quen với thị trấn",
     "more_chars": "Xem thêm về các nhân vật →",
-    "three_kinds": "Ba kiểu chuyện",
+    "three_kinds": "Các mạch truyện",
     "newest": "Tập mới nhất",
     "soon": "Sắp ra", "long_title": "Video dài", "long_label": "Video dài · {len}",
     "birthday": "Sinh nhật",

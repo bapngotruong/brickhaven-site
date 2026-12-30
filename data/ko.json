@@ -1,6 +1,6 @@
 {
  "site": {
-  "slogan": "블록 마을. 이상한 규칙. 큰 반전.",
+  "slogan": "매일 아침 7:00(GMT+7) 새 에피소드. Milo는 블록 0개로 시작했어요.",
   "rule": "Brickhaven에서는 거짓말을 할 때마다 빛나는 블록이 하나씩 머리 위에 쌓인다. 영원히."
  },
  "ui": {
@@ -18,7 +18,7 @@
   "episode": "{n}화",
   "meet": "마을 사람들",
   "more_chars": "캐릭터 더 보기 →",
-  "three_kinds": "세 가지 이야기",
+  "three_kinds": "시리즈",
   "newest": "최신 에피소드",
   "soon": "공개 예정",
   "long_title": "긴 영상",

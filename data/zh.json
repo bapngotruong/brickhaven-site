@@ -1,6 +1,6 @@
 {
  "site": {
-  "slogan": "方块小镇。怪规矩。大反转。",
+  "slogan": "每天早上7:00(GMT+7)更新一集。Milo一开始一块方块都没有。",
   "rule": "在 Brickhaven，你说的每一句谎话，都会变成一块发光的方块，压在你头上。永远。"
  },
  "ui": {
@@ -18,7 +18,7 @@
   "episode": "第 {n} 集",
   "meet": "认识小镇居民",
   "more_chars": "了解更多角色 →",
-  "three_kinds": "三种故事",
+  "three_kinds": "系列",
   "newest": "最新剧集",
   "soon": "即将上线",
   "long_title": "长视频",

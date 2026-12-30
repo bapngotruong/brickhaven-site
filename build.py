@@ -44,7 +44,7 @@ NAV=[p for p in PAGES if SHOP_ON or p!='shop.html']
 SOCIAL=[('youtube','YouTube'),('tiktok','TikTok'),('instagram','Instagram'),('threads','Threads')]
 EN_UI={'nav':dict(zip(PAGES,['Home','Episodes','Characters','Game','Shop','About'])),'switch_label':'Tiếng Việt','watch':'Watch on YouTube',
  'all_eps':'All episodes','latest':'Latest: Episode {n}, {title}','episode':'Episode {n}','meet':'Meet the town','more_chars':'More about the characters →',
- 'three_kinds':'Three kinds of story','long_title':'Long videos','long_label':'Long video · {len}','birthday':'Birthday','newest':'Newest episodes','soon':'Coming soon','time':'07:00 (GMT+7)','eps_title':'Episodes',
+ 'three_kinds':'The series','long_title':'Long videos','long_label':'Long video · {len}','birthday':'Birthday','newest':'Newest episodes','soon':'Coming soon','time':'07:00 (GMT+7)','eps_title':'Episodes',
  'eps_intro':'New episodes every day at 07:00 (GMT+7) on YouTube Shorts, then on TikTok, Instagram and Threads. On YouTube, subtitles in English, Vietnamese, Filipino, Indonesian, Hindi and Portuguese.','chars_title':'Characters',
  'chars_intro':'Everyone in Brickhaven carries their lies on their head. Some carry towers.','shop_title':'Shop',
  'shop_soon':'The Brickhaven shop is being built: wallpapers, stickers, colouring pages, a comic book and more. Follow the channel to hear when it opens.',
