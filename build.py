@@ -262,4 +262,15 @@ _nf=re.sub(r' aria-current="page"','',_nf)   # no menu item is the current page
 _nf=re.sub(r'<link rel="(canonical|alternate)"[^>]*>|<meta property="og:url"[^>]*>','',_nf)   # a 404 has no address of its own
 open(os.path.join(OUT,'404.html'),'w',encoding='utf-8').write(_nf)
 shutil.copy(os.path.join(ROOT,'assets','img','favicon.ico'),os.path.join(OUT,'favicon.ico'))   # browsers also ask for /favicon.ico
+# Visitor counts: Cloudflare Web Analytics (free, no cookies). Off until site.json has "cf_beacon": "<the site's public token>".
+_tok=str(S.get('cf_beacon') or '')
+if re.fullmatch(r'[0-9a-f]{32}',_tok):
+    _beacon=f'<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon=\'{{"token":"{_tok}"}}\'></script>'
+    for _d,_,_fs in os.walk(OUT):
+        for _f in _fs:
+            if not _f.endswith('.html'): continue
+            _p=os.path.join(_d,_f); _h=open(_p,encoding='utf-8').read()
+            if 'cloudflareinsights' in _h or '</body>' not in _h or 'http-equiv="refresh"' in _h: continue
+            open(_p,'w',encoding='utf-8').write(_h.replace('</body>',_beacon+'</body>',1))
+elif _tok: print('cf_beacon in site.json is not a 32-character hex token: analytics left off')
 print(f'built {OUT} ({" + ".join(LANGS)}): {len(OUTS)} public episodes, {len(SOON)} upcoming, {len(SP_OUT)}+{len(SP_SOON)} long videos (as of {now:%Y-%m-%d %H:%M} GMT+7)')
