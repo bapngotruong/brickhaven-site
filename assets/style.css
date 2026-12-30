@@ -229,8 +229,8 @@ html[lang="vi"] .hero h1{line-height:1.12}
 @media (prefers-reduced-motion:reduce){.cz-card[data-pos="0"] img{animation:none}}
 
 /* ---------- Bright daytime look (whole site) ---------- */
-.hero{background:url(img/home/town-v1.webp) center bottom/cover no-repeat}
-@media (max-width:700px){.hero{background-image:url(img/home/town-v1-900.webp)}}
+.hero{background:#b5ebff url(img/home/town-v2.webp) center bottom/max(100%,1280px) auto no-repeat}
+@media (max-width:700px){.hero{background-image:url(img/home/town-v2-m.webp);background-size:cover}}
 .globe{vertical-align:-3px;margin-right:2px}
 .hero .slogan,.hero .player p{display:inline-block;background:rgba(255,250,240,.92);border:2px solid var(--line);border-radius:12px;padding:4px 12px;color:var(--line);font-weight:800}
 .hero .player p{display:table;margin-inline:auto}
