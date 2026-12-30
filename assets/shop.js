@@ -101,9 +101,12 @@
           var st = subtotal(g.lines);
           h += '<div class="group"><h2>' + esc(gname(g.key)) + '</h2><ul class="lines">' + g.lines.map(function (l) { return lineHtml(l, false); }).join('') + '</ul>' +
             '<p class="sub">' + T.subtotal + ': <b>' + (st.unknown && !st.s ? T.price_soon : fmt(st.s) + (st.unknown ? ' + ' + T.price_soon : '')) + '</b></p><p class="next">' + T['next_' + (g.key === 'marketplace' ? 'print' : g.key)] + '</p>' +
-            (g.key === 'kofi' ? storeLinks(g).map(function (x) { return '<a class="btn" href="' + esc(x.href) + '" target="_blank" rel="noopener">' + f(T.pay_on, {store: ST[x.store]}) + '</a>'; }).join(' ') : '') + '</div>';   // foreign buyers pay here; no extra "Place order" step
+            (function (L) {   // pay right here, one button per store; no "Place order" step
+              return L.length ? L.map(function (x) { return '<a class="btn" href="' + esc(x.href) + '" target="_blank" rel="noopener">' + f(T.pay_on, {store: ST[x.store]}) + '</a>'; }).join(' ')
+                : (D.pay ? '' : '<div class="soonbox" role="status"><b>' + T.soon + '</b><p>' + f(T.soon_long, {store: g.key === 'marketplace' ? ST.marketplace : ST[g.key]}) + '</p></div>');
+            })(storeLinks(g)) + '</div>';
         });
-        h += '<p><button type="button" class="btn" data-place>' + T.place + '</button> <a class="btn ghost" href="cart">' + T.back_cart + '</a></p>';
+        h += '<p><a class="btn ghost" href="cart">' + T.back_cart + '</a></p>';
       }
     }
     if (page === 'order') {

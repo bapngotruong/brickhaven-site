@@ -7,7 +7,7 @@ The website is only a shop window. It never takes payment and never collects cus
 Store links: site.json (site.game.itch, site.shop.*). Per-product links: data/shop.json ("links").
 While site.shop_enabled is false the pages are still built (reachable by direct link) with noindex,
 and Shop stays out of the menu (build.py)."""
-import json, re, os, html
+import json, re, os, html, hashlib
 from datetime import datetime
 
 E = html.escape
@@ -197,9 +197,10 @@ def pages(root, S, L, lang, now, VN):
             'links': links(p), 'variants': {v['sku']: {'name': v['name'], 'price': v.get('price', p['price']), 'image': P + ver(vimg(p, v)), 'links': links(p, v)} for v in p['variants']},
             'vsku': p.get('sku'), 'category': p['category']}
     data_tag = '<script id="shop-data" type="application/json">' + json.dumps(data, ensure_ascii=False).replace('</', '<\\/') + '</script>'
-    head = f'<link rel="stylesheet" href="{P}assets/shop.css"><script src="{P}assets/shop.js" defer></script>'
-    head_auth = head + (f'<script src="{P}assets/vendor/supabase.js" defer></script><script src="{P}assets/pay.js" defer></script>' if pay_on else '')   # library first: deferred scripts run in order
-    if pay_on: head += f'<script src="{P}assets/pay.js" defer></script>'
+    V = {f: hashlib.sha1(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'assets', f), 'rb').read()).hexdigest()[:8] for f in ('shop.css', 'shop.js', 'pay.js')}   # ?v= so a new version shows at once (Pages caches 10 min)
+    head = f'<link rel="stylesheet" href="{P}assets/shop.css?v={V["shop.css"]}"><script src="{P}assets/shop.js?v={V["shop.js"]}" defer></script>'
+    head_auth = head + (f'<script src="{P}assets/vendor/supabase.js" defer></script><script src="{P}assets/pay.js?v={V["pay.js"]}" defer></script>' if pay_on else '')   # library first: deferred scripts run in order
+    if pay_on: head += f'<script src="{P}assets/pay.js?v={V["pay.js"]}" defer></script>'
     legal = ('<p class="shoplegal">' + (f'<a href="account.html">{E(U["pay"]["account"])}</a> · ' if pay_on else '') +
              f'<a href="terms.html">{E(U["pay"]["terms"])}</a> · <a href="privacy.html">{E(U["pay"]["privacy"])}</a></p>' if PAY else '')
 
