@@ -1,6 +1,6 @@
 {
   "site": {
-    "slogan": "Tập mới mỗi sáng 07:00. Milo bắt đầu với 0 khối.",
+    "slogan": "Ở đây ai cũng đội lời nói dối của mình trên đầu.",
     "rule": "Ở Brickhaven, mỗi lời nói dối sẽ biến thành một khối phát sáng trên đầu bạn. Mãi mãi."
   },
   "ui": {
@@ -132,6 +132,9 @@
       "see_all": "Xem hết",
       "view": "Xem",
       "soon_note": "Thanh toán sắp mở. Bạn cứ xem và bỏ đồ vào giỏ trước; đồ tải về, tiền ủng hộ và gói thành viên sẽ trả trên Ko-fi khi cửa hàng ở đó mở. Trang web này không bao giờ thu tiền, cũng không hỏi tên, email hay địa chỉ của bạn.",
+      "stall_alt": "Ông Gus bên quầy hàng, chỉ cho Milo và Juno xem hình nền điện thoại và thẻ nhân vật",
+      "faq_title": "Hỏi nhanh",
+      "faq": [["Trả tiền xong, file ở đâu?", "Ko-fi gửi link tải qua email ngay sau khi bạn trả. Link cũng nằm trong mục Purchases trên tài khoản Ko-fi của bạn."], ["Giỏ hàng lưu ở đâu?", "Chỉ trong trình duyệt này. Mở trên máy khác, hoặc xóa dữ liệu trình duyệt, giỏ sẽ trống."], ["File dùng vào việc gì được?", "Dùng cá nhân: làm hình nền điện thoại, máy tính, dán sticker vào ghi chú, tin nhắn, video của bạn. Đừng bán lại hay chia sẻ file nhé."], ["Hủy gói thành viên thế nào?", "Hủy trên Ko-fi, lúc nào cũng được. Hủy rồi thì không bị trừ tiền nữa."]],
       "how_title": "Mua hàng thế nào",
       "how": [
         "Bỏ món muốn mua vào giỏ. Giỏ chỉ lưu trong trình duyệt này.",
@@ -236,6 +239,7 @@
         "terms": "Giao hàng, đổi trả và điều khoản",
         "vnd_label": "VietQR (Việt Nam)",
         "sold_vqr": "Bán tại đây bằng VietQR (Việt Nam) và trên {store}",
+        "faq": [["Trả bằng VietQR xong, file ở đâu?", "Bạn đăng nhập bằng email trước khi trả. Tiền vào xong, link tải nằm trong mục Tài khoản trên trang này, sau này mở lại vẫn được."], ["Ở nước ngoài thì mua sao?", "Bấm nút Ko-fi trên trang sản phẩm. Ko-fi gửi link tải qua email ngay sau khi bạn trả."], ["Giỏ hàng lưu ở đâu?", "Chỉ trong trình duyệt này. Mở trên máy khác, hoặc xóa dữ liệu trình duyệt, giỏ sẽ trống."], ["File dùng vào việc gì được?", "Dùng cá nhân: làm hình nền điện thoại, máy tính, dán sticker vào ghi chú, tin nhắn, video của bạn. Đừng bán lại hay chia sẻ file nhé."]],
         "print_delivery_vqr": "Trả bằng VietQR ngay trên web (khách ở Việt Nam), hoặc mua trên Shopee, TikTok Shop. Hàng gửi trong {days} ngày làm việc.",
         "how": [
           "Bỏ món muốn mua vào giỏ. Giỏ chỉ lưu trong trình duyệt này.",

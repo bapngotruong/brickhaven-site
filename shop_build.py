@@ -14,12 +14,14 @@ E = html.escape
 EN = {
     'shop': 'Shop', 'cart': 'Cart', 'checkout': 'Checkout', 'order': 'Order summary', 'download': 'Your downloads', 'track': 'Track a printed order', 'email': 'Sample confirmation email',
     'banner_alt': 'The Brickhaven Shop: the six characters of Brickhaven Tales on product cards',
+    'stall_alt': 'Old Gus at his market stall, showing phone wallpapers and character cards to Milo and Juno',
     'title': 'The Brickhaven Shop', 'intro': 'Wallpapers, stickers and character cards from the town where every lie becomes a block.',
     'browse': 'Browse the shop', 'see_all': 'See all', 'view': 'View',
     'sl': {'label': 'Featured products', 'prev': 'Previous product', 'next': 'Next product', 'pause': 'Pause the slideshow', 'play': 'Play the slideshow',
            'goto': 'Show product {n}', 'view': 'See this'},
     'photo': 'Show photo: {name}', 'from': 'from {price}', 'need_js': 'JavaScript is needed for the cart.', 'closed': 'The shop is closed for now. You can still look around, but nothing can be bought at the moment.', 'need_js_page': 'JavaScript is needed here.',
     'soon_note': 'Payment opens soon. You can look around and fill a cart already; downloads, tips and memberships will be paid on Ko-fi once the store is live. This website never takes payment and never asks for your name, email or address.',
+    'faq_title': 'Questions', 'faq': [['After I pay, where are the files?', 'Ko-fi emails your download link right after you pay. The link also stays under Purchases in your Ko-fi account.'], ['Where is my cart saved?', 'Only in this browser. On another device, or after you clear your browser data, the cart starts empty.'], ['What can I use the files for?', "Personal use: your phone or computer wallpaper, stickers in your notes, messages and videos. Please don't resell or share the files."], ['How do I cancel a membership?', 'On Ko-fi, any time. No more payments are taken after you cancel.']],
     'how_title': 'How buying works', 'how': [
         'Add things to your cart. The cart is saved only in this browser.',
         'At checkout you are sent to Ko-fi, which sells the downloads, tips and memberships.',
@@ -68,6 +70,7 @@ EN = {
     'pay': {
         'account': 'My account', 'admin': 'Orders (owner)', 'privacy': 'Privacy policy', 'terms': 'Shipping, returns and terms',
         'vnd_label': 'VietQR (Vietnam)', 'sold_vqr': 'Sold here by VietQR (Vietnam) and on {store}',
+        'faq': [['I paid with VietQR. Where are the files?', 'Sign in with your email before you pay. Once the payment comes through, your download links are under Account on this site, and you can open them again later.'], ['Buying from outside Vietnam?', 'Use the Ko-fi button on the product page. Ko-fi emails your download link right after you pay.'], ['Where is my cart saved?', 'Only in this browser. On another device, or after you clear your browser data, the cart starts empty.'], ['What can I use the files for?', "Personal use: your phone or computer wallpaper, stickers in your notes, messages and videos. Please don't resell or share the files."]],
         'how': ['Add things to your cart. The cart is saved only in this browser.',
                 'In Vietnam: pay for downloads right here by VietQR. Sign in with your email first; your account keeps your orders and downloads.',
                 'Elsewhere, or for tips and memberships: you pay on Ko-fi, and it sends your receipt and download.'], 'print_delivery_vqr': 'Pay by VietQR on this website (customers in Vietnam), or buy on Shopee or TikTok Shop. We ship within {days} working days.',
@@ -213,22 +216,25 @@ def pages(root, S, L, lang, now, VN):
         if sells_vq(p) and p.get('price_vnd'):
             st = 'VietQR · ' + st
             if vi: pr = f'{p["price_vnd"]:,}'.replace(',', '.') + 'đ' + (' ' + U['per'].get(p['price_note'], p['price_note']) if p.get('price_note') else '')
-        return (f'<a class="pcard" href="product-{p["slug"]}.html">{img(p["image"], p["name"])}<div class="pcb"><span class="store">{E(st)}</span>'
+        cls = 'pcard feat' if 'bundle' in p['slug'] else 'pcard slim' if p['platform'] == 'free' else 'pcard'   # the bundle leads, the free download is a thin strip
+        return (f'<a class="{cls}" href="product-{p["slug"]}.html">{img(p["image"], p["name"])}<div class="pcb"><span class="store">{E(st)}</span>'
                 f'<h3>{E(p["name"])}</h3><p>{E(p["summary"])}</p><span class="price">{E(pr)}</span></div></a>')
-    def grid(ps): return '<div class="pgrid">' + ''.join(card(p) for p in ps) + '</div>'
+    def grid(ps):
+        rank = lambda p: 0 if 'bundle' in p['slug'] else 2 if p['platform'] == 'free' else 1
+        return '<div class="pgrid">' + ''.join(card(p) for p in sorted(ps, key=rank)) + '</div>'
     def stall(c, ps, h='h2', more=True):   # one market stall: striped awning, sign, shelf of cards
         a = f'<a href="shop-{c["id"]}.html">{E(U["see_all"])} →</a>' if more else ''
         return (f'<section class="stall"><div class="awn" aria-hidden="true"></div><div class="stall-in"><div class="sign"><div><{h}>{E(c["name"])}</{h}>'
                 f'<p>{E(c["blurb"])}</p></div>{a}</div>{grid(ps)}</div></section>')
     note = '' if (any_link or pay_on or closed) else f'<p class="shopnote">{E(U["soon_note"])}</p>'
-    if pay_on: U['how'] = U['pay']['how']
+    if pay_on: U['how'] = U['pay']['how']; U['faq'] = U['pay']['faq']
 
     out = []
     # ---------------------------------------------------------------- home of the shop
-    hero = (f'<div class="awn awn-top" aria-hidden="true"></div><section class="shophero"><div><h1>{E(U["title"])}</h1><p>{E(U["intro"])}</p></div>'
-            f'<div class="shophero-art"><picture><source srcset="{P}assets/img/anim/town.webp" media="(prefers-reduced-motion: no-preference)">'
-            f'<img src="{P}assets/img/anim/town-still.webp" alt="" width="640" height="230"></picture></div></section>')
-    how = '' if closed else (f'<section class="howsec"><h2>{E(U["how_title"])}</h2><ol class="how">' + ''.join(f'<li><b>{n}</b><p>{E(x)}</p></li>' for n, x in enumerate(U['how'], 1)) + '</ol></section>')
+    hero = (f'<section class="shophero"><picture class="shophero-art"><source media="(max-width:700px)" srcset="{P}{ver("assets/shop/stall-800.webp")}">'
+            f'<img src="{P}{ver("assets/shop/stall.webp")}" alt="{E(U["stall_alt"])}" width="1600" height="640"></picture>'
+            f'<div class="shophero-txt"><h1>{E(U["title"])}</h1><p>{E(U["intro"])}</p></div></section>')   # 3D market stall render (shop/render/render_stall.py)
+    how = '' if closed else (f'<section class="howsec"><h2>{E(U["faq_title"])}</h2><div class="faq">' + ''.join(f'<details><summary>{E(q)}</summary><p>{E(x)}</p></details>' for q, x in U['faq']) + '</div></section>')   # short questions, open on tap (owner, 30/12/2026)
     secs = ''.join(stall(c, by_cat[c['id']]) for c in cats if by_cat[c['id']])
     out.append(('shop.html', U['title'], subnav('shop.html') + hero + note + secs + how + data_tag, head))
     # ---------------------------------------------------------------- category pages
