@@ -54,7 +54,7 @@ nav a:active,.lang:active{transform:scale(.96)}
 nav a:focus-visible,.lang:focus-visible{border-radius:999px}
 
 main{max-width:1180px;margin:0 auto;padding:0 clamp(16px,4vw,48px)}
-section{padding:clamp(40px,7vw,80px) 0;border-bottom:1px solid var(--faint)}
+section{padding:clamp(40px,7vw,80px) 0;border-bottom:0}
 section:last-child{border-bottom:0}
 section>h1:first-child,section>h2:first-child{margin-top:0}
 section h2,section h3{margin-top:.9em}
@@ -97,7 +97,7 @@ button.btn:disabled,.btn[aria-disabled=true]{opacity:.55;cursor:not-allowed;tran
 
 /* characters: each one stands in a pool of lamplight */
 .castrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;align-items:end}
-.castrow .cast{background:radial-gradient(60% 22% at 50% 88%,rgba(255,200,40,.28),transparent 70%);border:0;box-shadow:none;padding:8px 6px 4px}
+.castrow .cast{background:none;border:0;box-shadow:none;padding:8px 6px 4px}
 .castrow .cast img{height:200px}
 .castrow .cast h3{font-size:1.15rem}
 .castgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:24px}
@@ -112,11 +112,13 @@ button.btn:disabled,.btn[aria-disabled=true]{opacity:.55;cursor:not-allowed;tran
 .more{text-align:right;font-weight:800}
 
 /* three kinds of story */
-.series{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.series div{border:3px solid var(--line);border-radius:var(--radius);padding:20px 22px;box-shadow:var(--shadow);color:var(--line)}
-.series div h3{color:var(--line)}
-.series div:nth-child(1){background:var(--amber)}.series div:nth-child(2){background:var(--plum)}.series div:nth-child(3){background:var(--teal)}
-.series div p{margin:0;font-weight:700}
+.series{display:grid;gap:0}
+.srow{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:18px 0;border-top:2px dashed rgba(27,24,56,.18)}
+.srow:first-child{border-top:0}
+.stxt h3{margin:0 0 .2em}.stxt p{margin:0;font-weight:700;color:var(--muted);max-width:46ch}
+.sthumbs{display:flex;gap:10px;flex:none}
+.sthumbs img{width:84px;height:auto;aspect-ratio:9/16;object-fit:cover;border:3px solid var(--line);border-radius:12px;display:block;background:var(--surface2)}
+@media (hover:hover){.sthumbs a:hover img{border-color:var(--orange)}}
 
 /* episodes */
 .eps{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:24px}
@@ -153,7 +155,7 @@ footer a{color:var(--amber);font-weight:800;margin:0 10px}footer p{color:var(--m
 
 @media (max-width:900px){
  .hero{grid-template-columns:1fr;align-items:start}.player{width:min(100%,280px)}
- .series{grid-template-columns:1fr}
+ .srow{flex-direction:column;align-items:flex-start}.sthumbs img{width:76px}
 }
 @media (max-width:520px){
  .top{justify-content:center}
@@ -227,6 +229,11 @@ html[lang="vi"] .hero h1{line-height:1.12}
 @media (prefers-reduced-motion:reduce){.cz-card[data-pos="0"] img{animation:none}}
 
 /* ---------- Bright daytime look (whole site) ---------- */
+.hero{background:url(img/home/town-v1.webp) center bottom/cover no-repeat}
+@media (max-width:700px){.hero{background-image:url(img/home/town-v1-900.webp)}}
+.globe{vertical-align:-3px;margin-right:2px}
+.hero .slogan,.hero .player p{display:inline-block;background:rgba(255,250,240,.92);border:2px solid var(--line);border-radius:12px;padding:4px 12px;color:var(--line);font-weight:800}
+.hero .player p{display:table;margin-inline:auto}
 body{background:#ffe9e4}
 body::before{background:radial-gradient(60% 45% at 50% 30%,rgba(255,255,255,.9),transparent 70%),linear-gradient(165deg,#fff3d1 0%,#ffe0ec 48%,#d9efff 100%)}
 /* candy dots only along the left and right edges, so they never sit next to text */

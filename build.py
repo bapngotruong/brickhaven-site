@@ -107,7 +107,7 @@ def build(lang):
         if fn in NOINDEX and 'noindex' not in head: head='<meta name="robots" content="noindex">'+head   # carts, orders, downloads: nothing for search engines
         url=S['url'].rstrip('/')+'/'; pre='' if not loc else lang+'/'
         def rel(l): return (P if l=='en' else f'{P}{l}/')+('shop.html' if fn in ('account.html','admin.html') and l in ('zh','ja','ko') else fn)   # this page in language l (VietQR account pages exist only in en and vi: the others go to their shop)
-        sw=(f'<details class="langs"><summary class="lang" aria-label="{E(U["language"])}: {LANG_NAMES[lang]}"><span aria-hidden="true">🌐</span> {LANG_NAMES[lang]}</summary><ul>'
+        sw=(f'<details class="langs"><summary class="lang" aria-label="{E(U["language"])}: {LANG_NAMES[lang]}"><svg class="globe" aria-hidden="true" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.8 3.9 5.8 3.9 9s-1.3 6.2-3.9 9c-2.6-2.8-3.9-5.8-3.9-9S9.4 5.8 12 3z"/></svg> {LANG_NAMES[lang]}</summary><ul>'
             +''.join(f'<li><a href="{rel(l)}" hreflang="{l}" lang="{l}"{" aria-current=\"true\"" if l==lang else ""}>{LANG_NAMES[l]}</a></li>' for l in LANGS)+'</ul></details>')
         alts=''.join(f'<link rel="alternate" hreflang="{l}" href="{url}{"" if l=="en" else l+"/"}{fn}">' for l in LANGS)
         soc=''.join(f'<a href="{E(S["links"][k])}" rel="noopener">{t}</a>' for k,t in SOCIAL if S['links'].get(k))
@@ -159,6 +159,10 @@ def build(lang):
 <p><a class="btn" href="{E(S["links"]["youtube"])}" rel="noopener">{U["watch"]}</a> <a class="btn ghost" href="episodes.html">{U["all_eps"]}</a></p></div>
 {player}</section>'''
     blurb=lambda s: L.get('series',{}).get(s['name'],s['blurb']) if loc else s['blurb']
+    def series_row(x):   # one row per series: name, blurb, the newest aired episodes of that series (owner, 30/12/2026: no three matching colour cards)
+        es=[ep(e) for e in OUTS if e.get('series')==x['name']][::-1][:3]
+        th=''.join(f'<a href="https://www.youtube.com/shorts/{E(e["youtube"])}" rel="noopener" title="{E(U["episode"].format(n=e["n"]))}: {E(e["title"])}"><img src="{P}{thumb(e["n"])}" alt="{E(U["episode"].format(n=e["n"]))}: {E(e["title"])}" loading="lazy" width="96" height="171"></a>' for e in es if thumb(e['n']))
+        return f'<div class="srow"><div class="stxt"><h3>{E(x["name"])}</h3><p>{E(blurb(x))}</p></div><div class="sthumbs">{th}</div></div>'
     soonlist=lambda xs,h: (f'<{h}>{U["soon"]}</{h}><ul class="soon">'+''.join(soon_row(e) for e in xs)+'</ul>') if xs else ''
     def promo_video():   # square promo clip: muted autoplay loop while on screen, sound toggle; poster only under reduced motion
         v='vi' if lang=='vi' else 'en'
@@ -171,7 +175,7 @@ def build(lang):
                 "new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){load();v.play().catch(function(){})}else v.pause()})},{threshold:.25}).observe(v);"
                 "b.onclick=function(){v.muted=!v.muted;var on=!v.muted;b.setAttribute('aria-pressed',on);b.setAttribute('aria-label',on?b.dataset.off:b.dataset.on);b.firstChild.textContent=on?'🔊':'🔇';if(on)v.play().catch(function(){})}})()</script>")
     home=hero+f'''<section><h2>{U["meet"]}</h2>{promo_video()}<div class="castrow">{''.join(cast_card(c) for c in CAST)}</div><p class="more"><a href="characters.html">{U["more_chars"]}</a></p></section>
-<section><h2>{U["three_kinds"]}</h2><div class="series">{''.join(f'<div><h3>{E(s["name"])}</h3><p>{E(blurb(s))}</p></div>' for s in D["series"])}</div></section>
+<section><h2>{U["three_kinds"]}</h2><div class="series">{''.join(series_row(x) for x in D["series"])}</div></section>
 <section><h2>{U["newest"]}</h2><div class="eps">{''.join(ep_card(e) for e in OUTS[::-1][:4])}</div>{soonlist(SOON[:3],'h3')}</section>'''
     eps=f'''<section><h1>{U["eps_title"]}</h1><p>{E(U["eps_intro"])}</p>
 <div class="eps">{''.join(ep_card(e) for e in OUTS)}</div>{soonlist(SOON,'h2')}</section>'''
