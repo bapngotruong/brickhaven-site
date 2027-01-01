@@ -21,19 +21,22 @@ def deep(a,b):   # b over a, dict by dict, so a translation may leave keys out
     return a if b is None else b
 now=datetime.now(VN)
 if '--now' in sys.argv: now=datetime.fromisoformat(sys.argv[sys.argv.index('--now')+1]).replace(tzinfo=VN)
+HOLD=D['site'].get('hold_from','')   # releases on hold (owner, 01/01/2027): everything dated on or after this day is left out, also from Coming soon
+def held(e): return bool(HOLD) and e['date']>=HOLD
 def public_at(e): return datetime.fromisoformat(e['date']+'T07:00').replace(tzinfo=VN)
-OUTS=[e for e in D['episodes'] if e['youtube'] and public_at(e)<=now]
-SOON=[e for e in D['episodes'] if e not in OUTS]   # not yet public, or past its date but still waiting for its YouTube ID
-SP_OUT=[e for e in D.get('specials',[]) if e['youtube'] and public_at(e)<=now]   # long videos, same rule
+OUTS=[e for e in D['episodes'] if e['youtube'] and public_at(e)<=now and not held(e)]
+SOON=[e for e in D['episodes'] if e not in OUTS and not held(e)]   # not yet public, or past its date but still waiting for its YouTube ID
+SP_OUT=[e for e in D.get('specials',[]) if e['youtube'] and public_at(e)<=now and not held(e)]   # long videos, same rule
 def _cast_now(c):   # before 07:00 on their debut day a new character shows as a black silhouette with a question mark: no name, face or bio
-    if 'from' not in c or public_at({'date':c['from']})<=now: return c
-    return dict(id=c['id'],img='mystery',name='???',tag='',bio='',series=c['series'],mystery=c['from'])
+    d={'date':c.get('from','')}
+    if 'from' not in c or (public_at(d)<=now and not held(d)): return c
+    return dict(id=c['id'],img='mystery',name='???',tag='',bio='',series=c['series'],mystery='soon' if held(d) else c['from'])   # on hold: no arrival date
 CAST=[_cast_now(c) for c in D['cast']]
 import hashlib   # ?v=<content hash> on our CSS/JS so browsers fetch the new file right after a deploy instead of a cached old one
 VER={f:hashlib.sha1(open(os.path.join(ROOT,'assets',f),'rb').read()).hexdigest()[:8] for f in ('style.css','chars.js')}
 CAST_COLORS={'milo':'#ffe27a','juno':'#d2b3f5','rex':'#97e0b0','viv':'#ffc1dc','mayor':'#eab0dd','gus':'#9fdbe6','truong':'#a9cdff','mystery':'#3a3670'}   # card colour per character (from their clothes)
 CAST_HEAD={'milo':19,'juno':26,'rex':31,'viv':33,'mayor':14,'gus':6,'truong':4,'mystery':4}   # % from the top of each render where the head starts: the list thumbnails centre on the face
-SP_SOON=[e for e in D.get('specials',[]) if e not in SP_OUT]
+SP_SOON=[e for e in D.get('specials',[]) if e not in SP_OUT and not held(e)]
 E=html.escape; S=D['site']
 def thumb(n):
     p=f'assets/img/eps/ep{n:02d}.jpg'; return p if os.path.exists(os.path.join(ROOT,p)) else None
@@ -140,7 +143,7 @@ def build(lang):
         e=ep(e); return f'<li><span class="num">{U["episode"].format(n=e["n"])}</span> <b>{E(e["title"])}</b> <span class="date">{U["date_time"].format(date=fmt(e["date"]),time=U["time"])}</span></li>'
     def cast_card(c,full=False):
         if c.get('mystery'):
-            d=fmt(c['mystery']); tg=U['arrives'].format(date=d)
+            tg=U['soon'] if c['mystery']=='soon' else U['arrives'].format(date=fmt(c['mystery']))
             return (f'<div class="cast"><img src="{P}assets/img/cast/mystery.png" alt="???" loading="lazy"><h3>???</h3>'
                     f'<p class="tagline">{E(tg)}</p>{"<p>"+E(U["someone_new"])+"</p>" if full else ""}</div>')
         c=cast(c); bio=f'<p>{E(c["bio"])}</p>' if full else ''
@@ -189,7 +192,7 @@ def build(lang):
     def cz_parts(c,i):   # one character in the characters carousel: card picture, info block, list row
         col=CAST_COLORS.get('mystery' if c.get('mystery') else c['id'],'#ffd76a')
         if c.get('mystery'):
-            d=fmt(c['mystery']); name='???'; tag=U['arrives'].format(date=d); img='mystery'; alt='???'
+            name='???'; tag=U['soon'] if c['mystery']=='soon' else U['arrives'].format(date=fmt(c['mystery'])); img='mystery'; alt='???'
             body='<p>'+E(U['someone_new'])+'</p>'
         else:
             c=cast(c); name=c['name']; tag=c['tag']; img=c['id']; alt=name; body=f'<p>{E(c["bio"])}</p>'
@@ -230,14 +233,14 @@ shutil.copytree(os.path.join(ROOT,'play'),os.path.join(OUT,'play'))   # free dem
 # Keep unreleased pictures off the site until they go public: a new character's render before 07:00 on
 # their debut day, thumbnails of episodes and long videos that are not out yet, and social slides are unaffected.
 for c in D['cast']:
-    if c.get('from') and public_at({'date':c['from']})>now:
+    if c.get('from') and (public_at({'date':c['from']})>now or held({'date':c['from']})):
         for ext in ('png','jpg','webp'):
             f=os.path.join(OUT,'assets','img','cast',f"{c['id']}.{ext}")
             if os.path.exists(f): os.remove(f)
-for e in SOON:
+for e in [e for e in D['episodes'] if e not in OUTS]:
     f=os.path.join(OUT,'assets','img','eps',f"ep{e['n']:02d}.jpg")
     if os.path.exists(f): os.remove(f)
-for e in SP_SOON:
+for e in [e for e in D.get('specials',[]) if e not in SP_OUT]:
     f=os.path.join(OUT,'assets','img','specials',f"{e['id']}.jpg")
     if os.path.exists(f): os.remove(f)
 for _l in LANGS: build(_l)

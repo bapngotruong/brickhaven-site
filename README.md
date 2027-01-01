@@ -16,6 +16,10 @@ Before that, only its number, title and date are listed under "Coming soon". An 
 The repository is public, so anyone can read `data/site.json` and `data/vi.json` on GitHub even while the site hides an entry.
 Leave `logline` empty (and the Vietnamese logline out) until the episode or long video is public; a card with an empty logline shows title and thumbnail only.
 
+## Put releases on hold
+`site.hold_from` in `data/site.json` (a date such as `"2027-01-02"`) hides every episode and long video dated on or after that day: no card, no "Coming soon" line, no thumbnail file. A new character whose debut falls in the hold keeps the mystery card, without a date.
+To resume: put the new dates in, then set `hold_from` to `""`. On hold since 01/01/2027 (owner's decision).
+
 ## Add an episode
 1. Add an entry to `episodes` in `data/site.json` (leave `youtube` and `logline` empty until the video is public).
 2. Put its vertical thumbnail at `assets/img/eps/epNN.jpg` (480×853).
