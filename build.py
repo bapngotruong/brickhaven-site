@@ -38,6 +38,8 @@ VER={f:hashlib.sha1(open(os.path.join(ROOT,'assets',f),'rb').read()).hexdigest()
 CAST_COLORS={'milo':'#ffe27a','juno':'#d2b3f5','rex':'#97e0b0','viv':'#ffc1dc','mayor':'#eab0dd','gus':'#9fdbe6','truong':'#a9cdff','mystery':'#3a3670'}   # card colour per character (from their clothes)
 CAST_HEAD={'milo':19,'juno':26,'rex':31,'viv':33,'mayor':14,'gus':6,'truong':4,'mystery':4}   # % from the top of each render where the head starts: the list thumbnails centre on the face
 SP_SOON=[e for e in D.get('specials',[]) if e not in SP_OUT and not held(e)]
+CLASSIC_OFF=bool(D['site'].get('hide_classic'))   # owner, 02/01/2027: take the numbered Brickhaven episodes off the site (data kept; set false to bring them back)
+if CLASSIC_OFF: OUTS,SOON,SP_OUT,SP_SOON=[],[],[],[]
 E=html.escape; S=D['site']
 def thumb(n):
     p=f'assets/img/eps/ep{n:02d}.jpg'; return p if os.path.exists(os.path.join(ROOT,p)) else None
@@ -155,6 +157,7 @@ def build(lang):
         return (f'<div class="cast"><img src="{P}assets/img/cast/{c["id"]}.png" alt="{E(c["name"])}" loading="lazy"><h3>{E(c["name"])}</h3>'
                 f'<p class="tagline">{E(c["tag"])}</p>{bio}{"<span class=tag>"+E(c["series"])+"</span>" if full else ""}</div>')
     latest=ep(OUTS[-1]) if OUTS else None
+    if not latest and JUNO: latest={'youtube':JUNO[0]['youtube'],'title':JUNO[0]['title'],'juno':1}   # no numbered episodes shown: the hero plays the newest Juno video
     player=('<div class="player"><picture class="tower" aria-hidden="true"><source srcset="'+P+'assets/img/anim/blocks.webp" media="(prefers-reduced-motion: no-preference)"><img src="'+P+'assets/img/anim/blocks-still.webp" alt="" width="60" height="240"></picture><iframe src="https://www.youtube-nocookie.com/embed/'+E(latest["youtube"])+'" title="'+E(latest["title"])+'" allow="encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe><p>'
             +E(U['latest_juno'].format(title=latest['title']) if latest.get('juno') else U['latest'].format(n=latest['n'],title=latest['title']))+'</p></div>') if latest else ''
     def rule_html(r):   # the last sentence ("Forever." / "Mãi mãi.") glows like a lie block
@@ -185,10 +188,10 @@ def build(lang):
         return (f'<section class="juno"><div class="jtxt"><p class="kicker">{U["juno_kicker"]}</p><{h}>Juno Has to Know</{h}><p>{E(U["juno_intro"])}</p>'
                 f'<p><a class="btn" href="https://www.youtube.com/shorts/{E(JUNO[0]["youtube"])}" rel="noopener">{U["juno_watch"]}</a></p></div><div class="jvids">{cards}</div></section>')
     home=hero+f'''{juno_sec('h2')}<section><h2>{U["meet"]}</h2>{promo_video()}<div class="castrow">{''.join(cast_card(c) for c in CAST)}</div><p class="more"><a href="characters.html">{U["more_chars"]}</a></p></section>
-<section><h2>{U["three_kinds"]}</h2><div class="series">{''.join(series_row(x) for x in D["series"])}</div></section>
-<section><h2>{U["newest"]}</h2><div class="eps">{''.join(ep_card(e) for e in OUTS[::-1][:4])}</div>{soonlist(SOON[:3],'h3')}</section>'''
-    eps=f'''<section class="epshead"><h1>{U["eps_title"]}</h1></section>{juno_sec('h2')}<section><h2>{U["classic_title"]}</h2><p>{E(U["eps_intro"])}</p>
-<div class="eps">{''.join(ep_card(e) for e in OUTS)}</div>{soonlist(SOON,'h2')}</section>'''
+'''+('' if CLASSIC_OFF else f'''<section><h2>{U["three_kinds"]}</h2><div class="series">{''.join(series_row(x) for x in D["series"])}</div></section>
+<section><h2>{U["newest"]}</h2><div class="eps">{''.join(ep_card(e) for e in OUTS[::-1][:4])}</div>{soonlist(SOON[:3],'h3')}</section>''')
+    eps=f'''<section class="epshead"><h1>{U["eps_title"]}</h1></section>{juno_sec('h2')}'''+('' if CLASSIC_OFF else f'''<section><h2>{U["classic_title"]}</h2><p>{E(U["eps_intro"])}</p>
+<div class="eps">{''.join(ep_card(e) for e in OUTS)}</div>{soonlist(SOON,'h2')}</section>''')
     if SP_OUT or SP_SOON:
         eps+=(f'<section><h2>{U["long_title"]}</h2>'+(f'<div class="eps wide">{"".join(sp_card(e) for e in SP_OUT)}</div>' if SP_OUT else '')
               +(f'<h3>{U["soon"]}</h3><ul class="soon">'+''.join(sp_soon_row(e) for e in SP_SOON)+'</ul>' if SP_SOON else '')+'</section>')
