@@ -26,6 +26,7 @@ def held(e): return bool(HOLD) and e['date']>=HOLD
 def public_at(e): return datetime.fromisoformat(e['date']+'T07:00').replace(tzinfo=VN)
 OUTS=[e for e in D['episodes'] if e['youtube'] and public_at(e)<=now and not held(e)]
 SOON=[e for e in D['episodes'] if e not in OUTS and not held(e)]   # not yet public, or past its date but still waiting for its YouTube ID
+JUNO=[e for e in D.get('juno',[]) if e['youtube'] and public_at(e)<=now][::-1]   # Juno Has to Know (new series from 01/01/2027, one world per video, no numbers): public videos only, newest first
 SP_OUT=[e for e in D.get('specials',[]) if e['youtube'] and public_at(e)<=now and not held(e)]   # long videos, same rule
 def _cast_now(c):   # before 07:00 on their debut day a new character shows as a black silhouette with a question mark: no name, face or bio
     d={'date':c.get('from','')}
@@ -48,7 +49,8 @@ SOCIAL=[('youtube','YouTube'),('tiktok','TikTok'),('instagram','Instagram'),('th
 EN_UI={'nav':dict(zip(PAGES,['Home','Episodes','Characters','Game','Shop','About'])),'switch_label':'Tiếng Việt','watch':'Watch on YouTube',
  'all_eps':'All episodes','latest':'Latest: Episode {n}, {title}','episode':'Episode {n}','meet':'Meet the town','more_chars':'More about the characters →',
  'three_kinds':'The series','long_title':'Long videos','long_label':'Long video · {len}','birthday':'Birthday','newest':'Newest episodes','soon':'Coming soon','time':'07:00 (GMT+7)','eps_title':'Episodes',
- 'eps_intro':'New episodes every day at 07:00 (GMT+7) on YouTube Shorts, then on TikTok, Instagram and Threads. On YouTube, subtitles in English, Vietnamese, Filipino, Indonesian, Hindi and Portuguese.','chars_title':'Characters',
+ 'juno_kicker':'New series','juno_intro':'Every video is a different world with one strange rule, and Juno has to know the truth.','juno_watch':'Watch on YouTube','latest_juno':'Newest: {title}','classic_title':'Brickhaven episodes',
+ 'eps_intro':'Every episode is on YouTube Shorts, TikTok, Instagram and Threads. On YouTube, subtitles in English, Vietnamese, Filipino, Indonesian, Hindi and Portuguese.','chars_title':'Characters',
  'chars_intro':'Everyone in Brickhaven carries their lies on their head. Some carry towers.','shop_title':'Shop',
  'shop_soon':'The Brickhaven shop is being built: wallpapers, stickers, colouring pages, a comic book and more. Follow the channel to hear when it opens.',
  'about_title':'About Brickhaven Tales','about':[f'Brickhaven Tales is an original animated series of short stories set in Brickhaven, a blocky little town with one strange rule: {S["rule"][len("In Brickhaven, "):]}',
@@ -154,7 +156,7 @@ def build(lang):
                 f'<p class="tagline">{E(c["tag"])}</p>{bio}{"<span class=tag>"+E(c["series"])+"</span>" if full else ""}</div>')
     latest=ep(OUTS[-1]) if OUTS else None
     player=('<div class="player"><picture class="tower" aria-hidden="true"><source srcset="'+P+'assets/img/anim/blocks.webp" media="(prefers-reduced-motion: no-preference)"><img src="'+P+'assets/img/anim/blocks-still.webp" alt="" width="60" height="240"></picture><iframe src="https://www.youtube-nocookie.com/embed/'+E(latest["youtube"])+'" title="'+E(latest["title"])+'" allow="encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe><p>'
-            +E(U['latest'].format(n=latest['n'],title=latest['title']))+'</p></div>') if latest else ''
+            +E(U['latest_juno'].format(title=latest['title']) if latest.get('juno') else U['latest'].format(n=latest['n'],title=latest['title']))+'</p></div>') if latest else ''
     def rule_html(r):   # the last sentence ("Forever." / "Mãi mãi.") glows like a lie block
         m=re.match(r'^(.*(?:\. |。))(.+)$',r)   # also the Chinese/Japanese full stop, which has no space after it
         return E(r) if not m else E(m.group(1).rstrip(' '))+(' ' if m.group(1).endswith(' ') else '')+'<span class="glow">'+E(m.group(2))+'</span>'
@@ -177,10 +179,15 @@ def build(lang):
                 "if(rm){v.controls=true;v.preload='none';v.addEventListener('play',load,{once:true});b.hidden=true;return}"
                 "new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){load();v.play().catch(function(){})}else v.pause()})},{threshold:.25}).observe(v);"
                 "b.onclick=function(){v.muted=!v.muted;var on=!v.muted;b.setAttribute('aria-pressed',on);b.setAttribute('aria-label',on?b.dataset.off:b.dataset.on);b.firstChild.textContent=on?'🔊':'🔇';if(on)v.play().catch(function(){})}})()</script>")
-    home=hero+f'''<section><h2>{U["meet"]}</h2>{promo_video()}<div class="castrow">{''.join(cast_card(c) for c in CAST)}</div><p class="more"><a href="characters.html">{U["more_chars"]}</a></p></section>
+    def juno_sec(h):   # the new series: text, then its videos as tall cards (YouTube thumbnail cropped to 9:16, kept in assets/img/juno)
+        if not JUNO: return ''
+        cards=''.join(f'<a class="jcard" href="https://www.youtube.com/shorts/{E(e["youtube"])}" rel="noopener"><img src="{P}assets/img/juno/{E(e["youtube"])}.jpg" alt="" loading="lazy" width="480" height="853"><span>{E(e["title"])}</span></a>' for e in JUNO)
+        return (f'<section class="juno"><div class="jtxt"><p class="kicker">{U["juno_kicker"]}</p><{h}>Juno Has to Know</{h}><p>{E(U["juno_intro"])}</p>'
+                f'<p><a class="btn" href="https://www.youtube.com/shorts/{E(JUNO[0]["youtube"])}" rel="noopener">{U["juno_watch"]}</a></p></div><div class="jvids">{cards}</div></section>')
+    home=hero+f'''{juno_sec('h2')}<section><h2>{U["meet"]}</h2>{promo_video()}<div class="castrow">{''.join(cast_card(c) for c in CAST)}</div><p class="more"><a href="characters.html">{U["more_chars"]}</a></p></section>
 <section><h2>{U["three_kinds"]}</h2><div class="series">{''.join(series_row(x) for x in D["series"])}</div></section>
 <section><h2>{U["newest"]}</h2><div class="eps">{''.join(ep_card(e) for e in OUTS[::-1][:4])}</div>{soonlist(SOON[:3],'h3')}</section>'''
-    eps=f'''<section><h1>{U["eps_title"]}</h1><p>{E(U["eps_intro"])}</p>
+    eps=f'''<section class="epshead"><h1>{U["eps_title"]}</h1></section>{juno_sec('h2')}<section><h2>{U["classic_title"]}</h2><p>{E(U["eps_intro"])}</p>
 <div class="eps">{''.join(ep_card(e) for e in OUTS)}</div>{soonlist(SOON,'h2')}</section>'''
     if SP_OUT or SP_SOON:
         eps+=(f'<section><h2>{U["long_title"]}</h2>'+(f'<div class="eps wide">{"".join(sp_card(e) for e in SP_OUT)}</div>' if SP_OUT else '')
